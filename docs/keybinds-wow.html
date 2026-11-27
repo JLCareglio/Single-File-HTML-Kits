@@ -11,15 +11,19 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],wow:['Cinzel','serif'],mono:['JetBrains Mono','monospace']},colors:{wow:{gold:'#FFD100',rogue:'#FFF569',panel:'#121318',border:'#3a3222',slot:'#0b0c0f'}}}}}</script>
 <style>
-:root{--wow-bg:#0c0e12}
+:root{--wow-bg:#0c0e12;--slot-size:46px;--slot-gap:6px}
+@media (min-width:640px){:root{--slot-size:56px;--slot-gap:8px}}
+@media (min-width:1024px){:root{--slot-size:62px;--slot-gap:8px}}
 body{background-color:var(--wow-bg);background-image:radial-gradient(circle at 50% 0%,rgba(30,58,95,.25) 0%,transparent 60%),radial-gradient(circle at 50% 100%,rgba(120,82,25,.15) 0%,transparent 60%);color:#e2e8f0;user-select:none;min-height:100vh}
 .font-wow{font-family:'Cinzel',serif}
-.wow-bar-frame{background:linear-gradient(180deg,#1b1c22 0%,#101115 100%);border:2px solid #4a4131;box-shadow:0 10px 30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,215,0,.15);cursor:pointer}
+.wow-bar-frame{background:linear-gradient(180deg,#1b1c22 0%,#101115 100%);border:2px solid #4a4131;box-shadow:0 10px 30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,215,0,.15);cursor:pointer;min-width:0;max-width:100%}
 .wow-bar-frame.bar-selected{border-color:#ffd100;box-shadow:0 0 18px rgba(255,209,0,.22),0 10px 30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,215,0,.25)}
-.wow-slot{position:relative;aspect-ratio:1/1;background:#08090c;border:2px solid #3c362a;border-radius:6px;box-shadow:inset 0 0 10px rgba(0,0,0,.9),0 2px 4px rgba(0,0,0,.6);transition:all .15s cubic-bezier(.2,0,0,1);cursor:pointer;overflow:hidden;contain:content}
-.wow-slot:hover{border-color:#FFD100;transform:translateY(-2px) scale(1.04);box-shadow:0 0 15px rgba(255,209,0,.45),inset 0 0 8px rgba(255,209,0,.3);z-index:20}
+.wow-bar-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:10px;padding:0 2px;min-width:0}
+.wow-slots-row{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--slot-gap);overflow-x:auto;overflow-y:hidden;padding-bottom:8px;max-width:100%;scrollbar-gutter:stable}
+.wow-slot{position:relative;flex:0 0 var(--slot-size);width:var(--slot-size);height:var(--slot-size);min-width:var(--slot-size);min-height:var(--slot-size);max-width:var(--slot-size);max-height:var(--slot-size);background:#08090c;border:2px solid #3c362a;border-radius:6px;box-shadow:inset 0 0 10px rgba(0,0,0,.9),0 2px 4px rgba(0,0,0,.6);transition:border-color .15s cubic-bezier(.2,0,0,1),box-shadow .15s cubic-bezier(.2,0,0,1),opacity .15s ease;cursor:pointer;overflow:hidden;contain:strict}
+.wow-slot:hover{border-color:#FFD100;box-shadow:0 0 15px rgba(255,209,0,.45),inset 0 0 8px rgba(255,209,0,.3);z-index:20}
 .wow-slot.selected{border-color:#FFF569;box-shadow:0 0 18px rgba(255,245,105,.7),inset 0 0 10px rgba(255,245,105,.4)}
-.wow-slot.drag-over{border-color:#38bdf8;box-shadow:0 0 18px rgba(56,189,248,.8);transform:scale(1.06)}
+.wow-slot.drag-over{border-color:#38bdf8;box-shadow:0 0 18px rgba(56,189,248,.8)}
 .wow-icon-gloss{position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 48%,rgba(0,0,0,.45) 100%);pointer-events:none;border-radius:4px}
 .wow-key-text{text-shadow:-1.5px -1.5px 0 #000,1.5px -1.5px 0 #000,-1.5px 1.5px 0 #000,1.5px 1.5px 0 #000,0 2px 3px rgba(0,0,0,.95)}
 .wow-tooltip{background:rgba(11,13,23,.96);border:1.5px solid #6b614d;box-shadow:0 12px 32px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.08);backdrop-filter:blur(8px)}
@@ -37,7 +41,7 @@ body{background-color:var(--wow-bg);background-image:radial-gradient(circle at 5
 <div class="max-w-7xl w-full mx-auto flex-1 flex flex-col">
 <header class="bg-[#151921]/95 border border-[#4a3d28] rounded-xl p-4 md:p-6 mb-5 shadow-2xl">
 <div class="border-b border-[#2c3342] pb-5 flex flex-wrap items-start justify-between gap-3">
-<h1 id="mainTitle" class="font-wow text-xl sm:text-2xl md:text-3xl font-bold text-[#ffd100] tracking-wide leading-tight"><span id="pageTitleText">KEYBINDS, MACROS Y ROTACIONES</span> <span id="tabLongName" class="block text-base sm:text-lg md:text-xl font-semibold text-amber-200/90 tracking-wider mt-1"></span></h1>
+<h1 id="mainTitle" class="font-wow text-xl sm:text-2xl md:text-3xl font-bold text-[#ffd100] tracking-wide leading-tight min-w-0 break-words"><span id="pageTitleText">KEYBINDS, MACROS Y ROTACIONES</span> <span id="tabLongName" class="block text-base sm:text-lg md:text-xl font-semibold text-amber-200/90 tracking-wider mt-1"></span></h1>
 <div class="flex items-center gap-2 ml-auto">
 <button id="openExportBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 bg-violet-500/20 hover:bg-violet-500/30 text-violet-300 border border-violet-500/40 transition shadow-md cursor-pointer"><i class="fa-solid fa-file-code"></i><span id="importExportBtnText">Importar / Exportar</span></button>
 </div>
@@ -62,10 +66,10 @@ body{background-color:var(--wow-bg);background-image:radial-gradient(circle at 5
 </div>
 </header>
 
-<main class="w-full flex-1 flex flex-col lg:flex-row gap-6">
-<section class="flex-1 flex flex-col gap-4"><div id="barsContainer" class="flex flex-col gap-3.5"></div></section>
-<aside class="w-full lg:w-96 flex-shrink-0 flex flex-col gap-4">
-<div id="inspectorPanel" class="wow-tooltip rounded-xl p-5 sticky top-6 flex flex-col gap-4">
+<main id="workspaceMain" class="w-full flex-1 flex flex-col lg:flex-row lg:items-start gap-6 min-w-0">
+<section id="barsSection" class="flex-1 flex flex-col gap-4 min-w-0"><div id="barsContainer" class="flex flex-col gap-3.5 min-w-0"></div></section>
+<aside id="inspectorAside" class="w-full lg:w-96 flex-shrink-0 flex flex-col gap-4 min-w-0">
+<div id="inspectorPanel" class="wow-tooltip rounded-xl p-5 flex flex-col gap-4 lg:sticky lg:top-6">
 <div id="slotAdminActions" class="bg-slate-950/75 -mx-5 -mt-5 px-5 py-3 rounded-t-xl border-b border-slate-800 flex items-center justify-between gap-2">
 <button id="deleteSlotBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/40 disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-trash-can"></i><span id="deleteSlotBtnText">Eliminar slot</span></button>
 <button id="duplicateOrCreateSlotBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1.5 cursor-pointer"><i id="dupOrCreateSlotIcon" class="fa-regular fa-clone"></i><span id="dupOrCreateSlotText">Duplicar</span></button>
@@ -74,8 +78,8 @@ body{background-color:var(--wow-bg);background-image:radial-gradient(circle at 5
 <div class="relative w-16 h-16 rounded-lg border-2 border-amber-400/80 overflow-hidden flex-shrink-0 shadow-lg bg-[#14161d]"><img id="inspIcon" alt="Icon" class="w-full h-full object-cover"><div class="wow-icon-gloss"></div></div>
 <div class="flex-1 min-w-0">
 <div class="flex items-center justify-between gap-2"><span id="inspKeyBadge" class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-amber-300 font-mono font-bold text-xs"></span><span id="saveIndicator" class="text-[10px] text-emerald-400 opacity-0 transition-opacity font-mono">✓ Guardado</span></div>
-<h2 id="inspTitle" class="font-wow text-base font-bold text-white mt-1.5 leading-snug truncate"></h2>
-<p id="inspBarName" class="text-[11px] text-slate-400 truncate"></p>
+<h2 id="inspTitle" class="font-wow text-base font-bold text-white mt-1.5 leading-snug break-words"></h2>
+<p id="inspBarName" class="text-[11px] text-slate-400 break-words"></p>
 </div>
 </div>
 <div id="inspectorFields" class="flex flex-col gap-4">
@@ -146,132 +150,31 @@ body{background-color:var(--wow-bg);background-image:radial-gradient(circle at 5
 <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none"><div class="bg-slate-900 border border-amber-400/60 text-amber-200 px-4 py-2.5 rounded-xl shadow-2xl text-xs font-medium flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i><span id="toastMsg">Acción completada</span></div></div>
 
 <script>
-const JSON_FILE_NAME='./keybinds-wow.json',STORAGE_KEY='wow_keybinds_crud_v1',BADGE_CLASS='bg-amber-500/15 text-amber-300 border-amber-500/40',KEY_SEQ=['1','2','3','4','5','6','7','8','9','0','-','='];
+const JSON_FILE_NAME='./keybinds-wow.json',STORAGE_KEY='wow_keybinds_crud_v1',BADGE_CLASS='bg-amber-500/15 text-amber-300 border-amber-500/40',KEY_SEQ=['1','2','3','4','5','6','7','8','9','0','-','='],DEFAULT_BAR_COLS=12,DEFAULT_PRESET_KEY='empty0';
 const SLOT_PRESETS={
-  default12:{label:'12 slots (1–9, 0, -, =)',keys:['1','2','3','4','5','6','7','8','9','0','-','=']},
-  wasdCore12:{label:'12 slots (1–4, Q, E, R, T, F, G, C, V)',keys:['1','2','3','4','Q','E','R','T','F','G','C','V']},
-  shiftCore12:{label:'12 slots (s1–s4, sQ, sE, sR, sT, sF, sG, sC, sV)',keys:['s1','s2','s3','s4','sQ','sE','sR','sT','sF','sG','sC','sV']},
-  fKeys12:{label:'12 slots (F1–F12)',keys:['F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','F11','F12']},
-  numsShift12:{label:'12 slots (5–9, 0, s5–s9, s0)',keys:['5','6','7','8','9','0','s5','s6','s7','s8','s9','s0']},
-  altCore12:{label:'12 slots (a1–a4, aQ, aE, aR, aF, aG, aC, aV, aX)',keys:['a1','a2','a3','a4','aQ','aE','aR','aF','aG','aC','aV','aX']},
-  ctrlCore12:{label:'12 slots (c1–c4, cQ, cE, cR, cF, cG, cC, cV, cX)',keys:['c1','c2','c3','c4','cQ','cE','cR','cF','cG','cC','cV','cX']},
-  numpad12:{label:'12 slots (N1–N9, N0, N-, N+)',keys:['N1','N2','N3','N4','N5','N6','N7','N8','N9','N0','N-','N+']},
-  mouseWheel12:{label:'12 slots (MWU, MWD, sMWU, sMWD, aMWU, aMWD, M3, sM3, M4, sM4, M5, sM5)',keys:['MWU','MWD','sMWU','sMWD','aMWU','aMWD','M3','sM3','M4','sM4','M5','sM5']},
-  defensives12:{label:'12 slots (s1–s6, a1–a6)',keys:['s1','s2','s3','s4','s5','s6','a1','a2','a3','a4','a5','a6']},
-  base9:{label:'9 slots (1–9)',keys:['1','2','3','4','5','6','7','8','9']},
-  empty0:{label:'0 slots (barra vacía)',keys:[]}
+  empty0:{label:'Barra vacia',keys:[]},
+  numsRow:{label:'1-9, 0, -, =',keys:['1','2','3','4','5','6','7','8','9','0','-','=']},
+  fKeys:{label:'F1-F12',keys:['F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','F11','F12']},
+  mouseExtra:{label:'MD, MU, M3, M4, M5',keys:['MD','MU','M3','M4','M5']},
+  wasdWide:{label:'Q, E, R, T, Y, S, F, G, Z, X, C, V',keys:['Q','E','R','T','Y','S','F','G','Z','X','C','V']},
+  wasdCore:{label:'1-4, Q, E, R, T, F, G, C, V',keys:['1','2','3','4','Q','E','R','T','F','G','C','V']}
 };
 const DEFAULT_UI={
-  lang:'es',
-  pageTitle:'KEYBINDS, MACROS Y ROTACIONES',
-  defaultTabTitle:'Sin pestañas',
-  tabPrefix:'Pestaña',
-  searchPlaceholder:'Buscar hechizo o tecla...',
-  importExportBtn:'Importar / Exportar',
-  newTabBtn:'Nueva pestaña',
-  editTabBtn:'Editar pestaña',
-  deleteTabBtn:'Borrar pestaña',
-  newBarBtn:'Nueva barra',
-  moveBarUpTitle:'Subir barra seleccionada',
-  moveBarDownTitle:'Bajar barra seleccionada',
-  editBarBtn:'Editar barra',
-  deleteBarBtn:'Borrar barra',
-  defaultBarPrefix:'Barra',
+  lang:'es',pageTitle:'KEYBINDS, MACROS Y ROTACIONES',defaultTabTitle:'Sin pestañas',tabPrefix:'Pestaña',
+  searchPlaceholder:'Buscar hechizo o tecla...',importExportBtn:'Importar / Exportar',
+  newTabBtn:'Nueva pestaña',editTabBtn:'Editar pestaña',deleteTabBtn:'Borrar pestaña',
+  newBarBtn:'Nueva barra',moveBarUpTitle:'Subir barra seleccionada',moveBarDownTitle:'Bajar barra seleccionada',
+  editBarBtn:'Editar barra',deleteBarBtn:'Borrar barra',defaultBarPrefix:'Barra',
   emptyTabs:'No hay pestañas creadas. Usa "Nueva pestaña" para comenzar.',
   emptyBars:'Esta pestaña no tiene barras. Usa "Nueva barra" para crear una.',
   emptyBarSlots:'Esta barra no tiene slots. Selecciona "Crear slot" en el inspector para agregar uno.',
-  unassignedSlotName:'Sin asignar',
-  duplicateSuffix:'(copia)',
-  cancelBtn:'Cancelar',
-  tabModal:{
-    newTitle:'Nueva Pestaña',
-    editTitle:'Editar Pestaña',
-    nameLabel:'Nombre corto',
-    namePlaceholder:'ej: Mago Fuego',
-    longNameLabel:'Título largo',
-    longNamePlaceholder:'ej: MAGO FUEGO — M+ / RAID',
-    iconLabel:'Icono (nombre o URL)',
-    iconPlaceholder:'ej: classicon_mage',
-    saveBtn:'Guardar pestaña'
-  },
-  barModal:{
-    newTitle:'Nueva Barra',
-    editTitle:'Editar Barra',
-    titleLabel:'Título de la Barra (opcional)',
-    titlePlaceholder:'Vacío para ahorrar espacio',
-    badgeLabel:'Insignia / Badge',
-    badgePlaceholder:'ej: PRINCIPAL',
-    subtitleLabel:'Subtítulo / Nota',
-    subtitlePlaceholder:'ej: Rotación base',
-    slotsLabel:'Slots iniciales',
-    slots12:'12 slots (1–9, 0, -, =)',
-    slots9:'9 slots (1–9)',
-    slots0:'0 slots (barra vacía)',
-    saveBtn:'Guardar barra'
-  },
-  inspector:{
-    deleteSlotBtn:'Eliminar slot',
-    duplicateSlotBtn:'Duplicar',
-    createSlotBtn:'Crear slot',
-    savedIndicator:'✓ Guardado',
-    descLabel:'Función y Nota Táctica',
-    descPlaceholder:'Escribe la función o nota táctica...',
-    macroLabel:'Macro Recomendada',
-    copyMacroBtn:'Copiar macro',
-    macroPlaceholder:'#showtooltip\n/cast ...',
-    keyLabel:'Atajo (Tecla)',
-    keyPlaceholder:'1..9, 0, -, =',
-    nameLabel:'Habilidad / Acción',
-    iconLabel:'Icono (nombre)',
-    iconLinkText:'Buscar Iconos',
-    iconLinkUrl:'https://www.wowhead.com/icons',
-    iconPlaceholder:'ej: spell_shadow_lifedrain',
-    noSlotTitle:'Sin slot',
-    barSelectedTitle:'Barra seleccionada',
-    barEmptyTitle:'Barra vacía',
-    noTabLabel:'Sin pestaña',
-    noBarsLabel:'Sin barras',
-    noSlotSelectedMsg:'No hay ningún slot seleccionado.',
-    barSelectedMsg:'Barra seleccionada sin slot concreto. Pulsa "Crear slot" o elige un slot.',
-    barEmptyMsg:'La barra está vacía. Pulsa "Crear slot" para añadir uno.'
-  },
-  modal:{
-    title:'Importar / Exportar Configuración (.JSON)',
-    description:'Descarga keybinds-wow.json para guardar tu configuración o pega/sube un JSON para aplicarlo al instante.',
-    uploadBtn:'Subir .JSON',
-    applyBtn:'Aplicar texto',
-    copyBtn:'Copiar texto',
-    downloadBtn:'Descargar keybinds-wow.json'
-  },
-  messages:{
-    nothingToCopy:'No hay contenido para copiar',
-    loadedOk:'keybinds-wow.json cargado',
-    restoredLocal:'Configuración restaurada',
-    swapped:'Intercambiado a tecla [{key}]',
-    downloaded:'Archivo keybinds-wow.json descargado',
-    imported:'Importado: {title}',
-    invalidJson:'JSON inválido',
-    errorPrefix:'Error: {message}',
-    fileReadError:'Error al leer el archivo .JSON',
-    jsonCopied:'Configuración JSON copiada',
-    macroCopied:'Macro copiada al portapapeles',
-    tabCreated:'Pestaña creada: {title}',
-    tabUpdated:'Pestaña actualizada: {title}',
-    tabDeleted:'Pestaña eliminada',
-    barCreated:'Barra creada: {title}',
-    barUpdated:'Barra actualizada: {title}',
-    barDeleted:'Barra eliminada',
-    slotCreated:'Slot creado en {bar}',
-    slotDeleted:'Slot eliminado',
-    slotDuplicated:'Slot duplicado'
-  },
-  validation:{
-    rootNotObject:'El JSON debe ser un objeto raíz válido.',
-    missingTabs:'Falta el arreglo "tabs".',
-    missingBars:'La pestaña #{index} no tiene un arreglo "bars" válido.',
-    missingSlots:'La barra #{index} en "{tabName}" no tiene un arreglo "slots" válido.',
-    invalidSlot:'El slot #{index} en "{barTitle}" requiere "key" y "name" como texto.'
-  }
+  unassignedSlotName:'Sin asignar',duplicateSuffix:'(copia)',cancelBtn:'Cancelar',
+  tabModal:{newTitle:'Nueva Pestaña',editTitle:'Editar Pestaña',nameLabel:'Nombre corto',namePlaceholder:'ej: Mago Fuego',longNameLabel:'Título largo',longNamePlaceholder:'ej: MAGO FUEGO — M+ / RAID',iconLabel:'Icono (nombre o URL)',iconPlaceholder:'ej: classicon_mage',saveBtn:'Guardar pestaña'},
+  barModal:{newTitle:'Nueva Barra',editTitle:'Editar Barra',titleLabel:'Título de la Barra (opcional)',titlePlaceholder:'Vacío para ahorrar espacio',badgeLabel:'Insignia / Badge',badgePlaceholder:'ej: PRINCIPAL',subtitleLabel:'Subtítulo / Nota',subtitlePlaceholder:'ej: Rotación base',slotsLabel:'Slots iniciales',saveBtn:'Guardar barra'},
+  inspector:{deleteSlotBtn:'Eliminar slot',duplicateSlotBtn:'Duplicar',createSlotBtn:'Crear slot',savedIndicator:'✓ Guardado',descLabel:'Función y Nota Táctica',descPlaceholder:'Escribe la función o nota táctica...',macroLabel:'Macro Recomendada',copyMacroBtn:'Copiar macro',macroPlaceholder:'#showtooltip\n/cast ...',keyLabel:'Atajo (Tecla)',keyPlaceholder:'1..9, 0, -, =',nameLabel:'Habilidad / Acción',iconLabel:'Icono (nombre)',iconLinkText:'Buscar Iconos',iconLinkUrl:'https://www.wowhead.com/icons',iconPlaceholder:'ej: spell_shadow_lifedrain',noSlotTitle:'Sin slot',barSelectedTitle:'Barra seleccionada',barEmptyTitle:'Barra vacía',noTabLabel:'Sin pestaña',noBarsLabel:'Sin barras',noSlotSelectedMsg:'No hay ningún slot seleccionado.',barSelectedMsg:'Barra seleccionada sin slot concreto. Pulsa "Crear slot" o elige un slot.',barEmptyMsg:'La barra está vacía. Pulsa "Crear slot" para añadir uno.'},
+  modal:{title:'Importar / Exportar Configuración (.JSON)',description:'Descarga keybinds-wow.json para guardar tu configuración o pega/sube un JSON para aplicarlo al instante.',uploadBtn:'Subir .JSON',applyBtn:'Aplicar texto',copyBtn:'Copiar texto',downloadBtn:'Descargar keybinds-wow.json'},
+  messages:{nothingToCopy:'No hay contenido para copiar',loadedOk:'keybinds-wow.json cargado',restoredLocal:'Configuración restaurada',swapped:'Intercambiado a tecla [{key}]',downloaded:'Archivo keybinds-wow.json descargado',imported:'Importado: {title}',invalidJson:'JSON inválido',errorPrefix:'Error: {message}',fileReadError:'Error al leer el archivo .JSON',jsonCopied:'Configuración JSON copiada',macroCopied:'Macro copiada al portapapeles',tabCreated:'Pestaña creada: {title}',tabUpdated:'Pestaña actualizada: {title}',tabDeleted:'Pestaña eliminada',barCreated:'Barra creada: {title}',barUpdated:'Barra actualizada: {title}',barDeleted:'Barra eliminada',slotCreated:'Slot creado en {bar}',slotDeleted:'Slot eliminado',slotDuplicated:'Slot duplicado'},
+  validation:{rootNotObject:'El JSON debe ser un objeto raíz válido.',missingTabs:'Falta el arreglo "tabs".',missingBars:'La pestaña #{index} no tiene un arreglo "bars" válido.',missingSlots:'La barra #{index} en "{tabName}" no tiene un arreglo "slots" válido.',invalidSlot:'El slot #{index} en "{barTitle}" requiere "key" y "name" como texto.'}
 };
 const $=id=>document.getElementById(id),fmt=(t='',p={})=>Object.entries(p).reduce((a,[k,v])=>a.replaceAll(`{${k}}`,String(v)),t),uid=p=>`${p}_${Date.now()}_${Math.random().toString(36).slice(2,6)}`;
 let profileData={ui:structuredClone(DEFAULT_UI),tabs:[]},activeTabIndex=-1,barsData=[],selectedBarIndex=-1,selectedSlotIndex=-1,editingTabIndex=null,editingBarIndex=null,dragSource=null,saveTimer,toastTimer;
@@ -351,7 +254,7 @@ function applyUiTexts(){
   $('barSlotsLabel').textContent=bm.slotsLabel;
   const sel=$('barInitialSlotsSelect'),prevVal=sel.value;
   sel.replaceChildren(...Object.entries(SLOT_PRESETS).map(([k,{label}])=>{const opt=document.createElement('option');opt.value=k;opt.textContent=label;return opt}));
-  sel.value=SLOT_PRESETS[prevVal]?prevVal:'default12';
+  sel.value=SLOT_PRESETS[prevVal]?prevVal:DEFAULT_PRESET_KEY;
   $('cancelBarModalText').textContent=ui.cancelBtn;$('saveBarModalText').textContent=bm.saveBtn;
   $('modalTitleText').textContent=modal.title;$('modalDescription').textContent=modal.description;
   $('uploadJsonText').textContent=modal.uploadBtn;$('applyJsonText').textContent=modal.applyBtn;
@@ -473,7 +376,7 @@ function openBarModal(bIdx=null){
   if(activeTabIndex<0||!profileData.tabs?.[activeTabIndex])return;
   const ui=getUi();editingBarIndex=bIdx;const bar=bIdx!==null?barsData[bIdx]:null;
   $('barModalTitleText').textContent=bar?ui.barModal.editTitle:ui.barModal.newTitle;
-  $('barTitleInput').value=bar?.title??'';$('barBadgeInput').value=bar?.badge||'';$('barSubtitleInput').value=bar?.subtitle||'';$('barInitialSlotsSelect').value='default12';
+  $('barTitleInput').value=bar?.title??'';$('barBadgeInput').value=bar?.badge||'';$('barSubtitleInput').value=bar?.subtitle||'';$('barInitialSlotsSelect').value=DEFAULT_PRESET_KEY;
   $('barInitialSlotsRow').classList.toggle('hidden',Boolean(bar));
   toggleModal('barModal',true);$('barTitleInput').focus();
 }
@@ -486,9 +389,9 @@ function saveBarFromModal(){
     Object.assign(barsData[editingBarIndex],{title,badge,subtitle});selectedBarIndex=editingBarIndex;
     showToast(fmt(ui.messages.barUpdated,{title:labelForToast}));
   }else{
-    const preset=SLOT_PRESETS[$('barInitialSlotsSelect').value]||SLOT_PRESETS.default12;
+    const preset=SLOT_PRESETS[$('barInitialSlotsSelect').value]||SLOT_PRESETS[DEFAULT_PRESET_KEY];
     const slots=preset.keys.map(key=>({key,name:ui.unassignedSlotName,icon:'',desc:'',macro:''}));
-    barsData.push({id:uid('bar'),title,badge,subtitle,slots});
+    barsData.push({id:uid('bar'),title,badge,subtitle,cols:DEFAULT_BAR_COLS,rows:1,slots});
     selectedBarIndex=barsData.length-1;selectedSlotIndex=-1;
     showToast(fmt(ui.messages.barCreated,{title:labelForToast}));
   }
@@ -537,26 +440,31 @@ function deleteCurrentSlot(){
 
 function renderBars(){
   const ui=getUi(),container=$('barsContainer'),query=$('searchInput').value.trim().toLowerCase();
-  if(!(profileData.tabs||[]).length)return void(container.innerHTML=`<div class="wow-bar-frame rounded-xl p-6 text-center text-xs text-slate-400 cursor-default">${ui.emptyTabs}</div>`);
-  if(!barsData?.length)return void(container.innerHTML=`<div class="wow-bar-frame rounded-xl p-6 text-center text-xs text-slate-400 cursor-default">${ui.emptyBars}</div>`);
+  if(!(profileData.tabs||[]).length){
+    container.innerHTML=`<div class="wow-bar-frame rounded-xl p-6 text-center text-xs text-slate-400 cursor-default">${ui.emptyTabs}</div>`;
+    return;
+  }
+  if(!barsData?.length){
+    container.innerHTML=`<div class="wow-bar-frame rounded-xl p-6 text-center text-xs text-slate-400 cursor-default">${ui.emptyBars}</div>`;
+    return;
+  }
   const frag=document.createDocumentFragment();
   barsData.forEach((bar,bIdx)=>{
     const badge=bar.badge??'',title=bar.title??'',subtitle=bar.subtitle??'',isSelectedBar=bIdx===selectedBarIndex;
-    const wrapper=document.createElement('div');wrapper.className=`wow-bar-frame rounded-xl p-3 sm:p-3.5 transition-all${isSelectedBar?' bar-selected':''}`;
+    const wrapper=document.createElement('div');wrapper.className=`wow-bar-frame rounded-xl p-3 sm:p-3.5 transition-colors${isSelectedBar?' bar-selected':''}`;
     wrapper.addEventListener('click',()=>{if(selectedBarIndex!==bIdx||selectedSlotIndex!==-1){selectedBarIndex=bIdx;selectedSlotIndex=-1;refreshSelectionUi()}});
     if(badge||title||subtitle){
-      const head=document.createElement('div');head.className='flex flex-wrap items-center justify-between gap-2 mb-2.5 px-0.5';
-      const left=document.createElement('div');left.className='flex items-center gap-2 min-w-0';
-      if(badge){const sp=document.createElement('span');sp.className=`px-2 py-0.5 rounded text-[10px] font-mono font-bold border flex-shrink-0 ${BADGE_CLASS}`;sp.textContent=badge;left.append(sp)}
-      if(title){const h2=document.createElement('h2');h2.className='font-wow text-xs sm:text-sm font-bold text-slate-100 tracking-wide truncate';h2.textContent=title;left.append(h2)}
-      if(subtitle){const sub=document.createElement('span');sub.className='text-[11px] text-slate-400 hidden sm:inline truncate';sub.textContent=subtitle;left.append(sub)}
-      head.append(left);wrapper.append(head);
+      const head=document.createElement('div');head.className='wow-bar-header';
+      if(badge){const sp=document.createElement('span');sp.className=`px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${BADGE_CLASS}`;sp.textContent=badge;head.append(sp)}
+      if(title){const h2=document.createElement('h2');h2.className='font-wow text-xs sm:text-sm font-bold text-slate-100 tracking-wide leading-snug';h2.textContent=title;head.append(h2)}
+      if(subtitle){const sub=document.createElement('span');sub.className='text-[11px] text-slate-400 leading-snug ml-auto';sub.textContent=subtitle;head.append(sub)}
+      wrapper.append(head);
     }
-    const grid=document.createElement('div');grid.className='grid grid-cols-6 sm:grid-cols-12 gap-1.5 sm:gap-2';
+    const row=document.createElement('div');row.className='wow-slots-row';
     const slots=bar.slots||[];
     if(!slots.length){
-      const empty=document.createElement('div');empty.className='col-span-full py-3 px-4 rounded-lg border border-dashed border-slate-700/80 text-center text-[11px] text-slate-400';
-      empty.textContent=ui.emptyBarSlots;grid.append(empty);
+      const empty=document.createElement('div');empty.className='w-full py-3 px-4 rounded-lg border border-dashed border-slate-700/80 text-center text-[11px] text-slate-400';
+      empty.textContent=ui.emptyBarSlots;row.append(empty);
     }else{
       slots.forEach((slot,sIdx)=>{
         const desc=slot.desc||'',match=!query||[slot.name,slot.key,desc].some(v=>v.toLowerCase().includes(query));
@@ -575,10 +483,10 @@ function renderBars(){
         el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('drag-over')});
         el.addEventListener('dragleave',()=>el.classList.remove('drag-over'));
         el.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();el.classList.remove('drag-over');if(dragSource&&(dragSource.bIdx!==bIdx||dragSource.sIdx!==sIdx))swapSlots(dragSource,{bIdx,sIdx});dragSource=null});
-        grid.append(el);
+        row.append(el);
       });
     }
-    wrapper.append(grid);frag.append(wrapper);
+    wrapper.append(row);frag.append(wrapper);
   });
   container.replaceChildren(frag);
 }
