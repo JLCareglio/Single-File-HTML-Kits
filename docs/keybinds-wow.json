@@ -1,0 +1,651 @@
+{
+  "tabs": [
+    {
+      "id": "tab_1795896970453_0y7z",
+      "name": "KeyBinds Universales",
+      "longName": "Plantilla con los mejores KeyBinds para usar en cualquier clase",
+      "icon": "classic_temp",
+      "bars": [
+        {
+          "id": "bar_1795897075662_grpl",
+          "title": "Barra 1 · Zona Principal",
+          "badge": "ESTÁNDAR",
+          "subtitle": "Teclas Q-E-R-F-C-2-3 | Ratón (MwU/MwD/M4/M5)",
+          "cols": 12,
+          "rows": 1,
+          "slots": [
+            {
+              "key": "Q",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "E",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "R",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "F",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "C",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "2",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "3",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "MwU",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "MwD",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "M3",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "M4",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "M5",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            }
+          ]
+        },
+        {
+          "id": "bar_1795897089422_f0y4",
+          "title": "Barra 1 · Zona Principal",
+          "badge": "FORMA / POSTURA",
+          "subtitle": "Mismas teclas que Barra 1 Estándard",
+          "cols": 12,
+          "rows": 1,
+          "slots": [
+            {
+              "key": "Q",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "E",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "R",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "F",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "C",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "2",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "3",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "MwU",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "MwD",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "M3",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "M4",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "M5",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            }
+          ]
+        },
+        {
+          "id": "bar_1795897115366_vgcs",
+          "title": "Barra 2",
+          "badge": "",
+          "subtitle": "",
+          "cols": 12,
+          "rows": 1,
+          "slots": [
+            {
+              "key": "V",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "X",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "sQ",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "sE",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "sR",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "sF",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "sC",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "sMwU",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "sMwD",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "sM3",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "sM4",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "sM5",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            }
+          ]
+        },
+        {
+          "id": "bar_1795897121623_ygq6",
+          "title": "Barra 3",
+          "badge": "",
+          "subtitle": "",
+          "cols": 12,
+          "rows": 1,
+          "slots": [
+            {
+              "key": "sV",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "sX",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "aMwU",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "aMwD",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "aM3",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "aM4",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "aM5",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "cMwU",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "cMwD",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "cM3",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "cM4",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "cM5",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            }
+          ]
+        },
+        {
+          "id": "bar_1795897202494_1dt6",
+          "title": "",
+          "badge": "EXTRA",
+          "subtitle": "Teclas Adicionales (Menor velocidad / Mayor tensión)",
+          "cols": 12,
+          "rows": 1,
+          "slots": [
+            {
+              "key": "1",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "4",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "Z",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "T",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "G",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "cC",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "cV",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "cX",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "cZ",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "aE",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "aR",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "aF",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            }
+          ]
+        },
+        {
+          "id": "bar_1795897144903_3h47",
+          "title": "",
+          "badge": "",
+          "subtitle": "",
+          "cols": 12,
+          "rows": 1,
+          "slots": []
+        },
+        {
+          "id": "bar_1795898904254_2gmx",
+          "title": "",
+          "badge": "Fuera de Combate",
+          "subtitle": "Monturas, profesiones, piedra de hogar y extras sin urgencia",
+          "cols": 12,
+          "rows": 1,
+          "slots": [
+            {
+              "key": "F1",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "F2",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "F3",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "F4",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "F5",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "F6",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "F7",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "F8",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "F9",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "F10",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "F11",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "F12",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            }
+          ]
+        },
+        {
+          "id": "bar_1795897298143_47k5",
+          "title": "",
+          "badge": "Fuera de Combate",
+          "subtitle": "Monturas, profesiones, piedra de hogar y extras sin urgencia",
+          "cols": 12,
+          "rows": 1,
+          "slots": [
+            {
+              "key": "5",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "6",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "7",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "8",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "9",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "0",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "-",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            },
+            {
+              "key": "=",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
