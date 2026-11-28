@@ -18,12 +18,14 @@ body{background-color:var(--wow-bg);background-image:radial-gradient(circle at 5
 .font-wow{font-family:'Cinzel',serif}
 .wow-bar-frame{background:linear-gradient(180deg,#1b1c22 0%,#101115 100%);border:2px solid #4a4131;box-shadow:0 10px 30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,215,0,.15);cursor:pointer;min-width:0;max-width:100%}
 .wow-bar-frame.bar-selected{border-color:#ffd100;box-shadow:0 0 18px rgba(255,209,0,.22),0 10px 30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,215,0,.25)}
+.wow-bar-frame.drag-over-bar{border-color:#38bdf8;box-shadow:0 0 16px rgba(56,189,248,.35),0 10px 30px rgba(0,0,0,.8)}
 .wow-bar-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:10px;padding:0 2px;min-width:0}
 .wow-slots-row{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--slot-gap);overflow-x:auto;overflow-y:hidden;padding-bottom:8px;max-width:100%;scrollbar-gutter:stable}
-.wow-slot{position:relative;flex:0 0 var(--slot-size);width:var(--slot-size);height:var(--slot-size);min-width:var(--slot-size);min-height:var(--slot-size);max-width:var(--slot-size);max-height:var(--slot-size);background:#08090c;border:2px solid #3c362a;border-radius:6px;box-shadow:inset 0 0 10px rgba(0,0,0,.9),0 2px 4px rgba(0,0,0,.6);transition:border-color .15s cubic-bezier(.2,0,0,1),box-shadow .15s cubic-bezier(.2,0,0,1),opacity .15s ease;cursor:pointer;overflow:hidden;contain:strict}
+.wow-slot{position:relative;flex:0 0 var(--slot-size);width:var(--slot-size);height:var(--slot-size);min-width:var(--slot-size);min-height:var(--slot-size);max-width:var(--slot-size);max-height:var(--slot-size);background:#08090c;border:2px solid #3c362a;border-radius:6px;box-shadow:inset 0 0 10px rgba(0,0,0,.9),0 2px 4px rgba(0,0,0,.6);transition:border-color .15s cubic-bezier(.2,0,0,1),box-shadow .15s cubic-bezier(.2,0,0,1),opacity .15s ease,margin .15s ease;cursor:pointer;overflow:hidden;contain:strict}
 .wow-slot:hover{border-color:#FFD100;box-shadow:0 0 15px rgba(255,209,0,.45),inset 0 0 8px rgba(255,209,0,.3);z-index:20}
 .wow-slot.selected{border-color:#FFF569;box-shadow:0 0 18px rgba(255,245,105,.7),inset 0 0 10px rgba(255,245,105,.4)}
 .wow-slot.drag-over{border-color:#38bdf8;box-shadow:0 0 18px rgba(56,189,248,.8)}
+.wow-slot.drop-before{margin-left:14px;border-left:3px solid #38bdf8}
 .wow-icon-gloss{position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 48%,rgba(0,0,0,.45) 100%);pointer-events:none;border-radius:4px}
 .wow-key-text{text-shadow:-1.5px -1.5px 0 #000,1.5px -1.5px 0 #000,-1.5px 1.5px 0 #000,1.5px 1.5px 0 #000,0 2px 3px rgba(0,0,0,.95)}
 .wow-tooltip{background:rgba(11,13,23,.96);border:1.5px solid #6b614d;box-shadow:0 12px 32px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.08);backdrop-filter:blur(8px)}
@@ -46,7 +48,7 @@ body{background-color:var(--wow-bg);background-image:radial-gradient(circle at 5
 <button id="openExportBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 bg-violet-500/20 hover:bg-violet-500/30 text-violet-300 border border-violet-500/40 transition shadow-md cursor-pointer"><i class="fa-solid fa-file-code"></i><span id="importExportBtnText">Importar / Exportar</span></button>
 </div>
 </div>
-<div class="flex flex-col gap-3 pt-4 pb-3.5">
+<div class="flex flex-col gap-3 pt-4">
 <div id="tabCrudActions" class="flex flex-wrap items-center justify-end gap-2">
 <button id="addTabBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-plus"></i><span id="addTabBtnText">Nueva pestaña</span></button>
 <button id="editTabBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 transition flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:pointer-events-none"><i class="fa-solid fa-pen text-[11px]"></i><span id="editTabBtnText">Editar pestaña</span></button>
@@ -54,8 +56,12 @@ body{background-color:var(--wow-bg);background-image:radial-gradient(circle at 5
 </div>
 <nav id="tabsContainer" class="flex flex-wrap items-center gap-3.5"></nav>
 </div>
-<div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#2c3342]/70">
-<div class="relative flex-1 min-w-[200px] max-w-xs"><i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i><input type="text" id="searchInput" placeholder="Buscar hechizo o tecla..." class="w-full bg-slate-900/90 border border-slate-700/80 focus:border-amber-400 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 outline-none transition"></div>
+</header>
+
+<main id="workspaceMain" class="w-full flex-1 flex flex-col lg:flex-row lg:items-start gap-6 min-w-0">
+<section id="barsSection" class="flex-1 flex flex-col gap-3.5 min-w-0">
+<div class="bg-[#151921]/80 border border-[#3a3222]/80 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 shadow-lg">
+<div class="relative flex-1 min-w-[100px] max-w"><i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i><input type="text" id="searchInput" placeholder="Buscar hechizo o tecla..." class="w-full bg-slate-900/90 border border-slate-700/80 focus:border-amber-400 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 outline-none transition"></div>
 <div id="barModifiers" class="flex flex-wrap items-center justify-end gap-1.5 ml-auto">
 <button id="addBarBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 transition shadow-md cursor-pointer disabled:opacity-40 disabled:pointer-events-none"><i class="fa-solid fa-plus text-[11px]"></i><span id="addBarBtnText">Nueva barra</span></button>
 <button id="moveBarUpBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs bg-slate-800/85 hover:bg-slate-700 text-slate-300 border border-slate-700/80 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"><i class="fa-solid fa-chevron-up text-[11px]"></i></button>
@@ -64,10 +70,8 @@ body{background-color:var(--wow-bg);background-image:radial-gradient(circle at 5
 <button id="deleteBarBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/35 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"><i class="fa-solid fa-trash text-[11px]"></i><span id="deleteBarBtnText">Borrar barra</span></button>
 </div>
 </div>
-</header>
+<div id="barsContainer" class="flex flex-col gap-3.5 min-w-0"></div></section>
 
-<main id="workspaceMain" class="w-full flex-1 flex flex-col lg:flex-row lg:items-start gap-6 min-w-0">
-<section id="barsSection" class="flex-1 flex flex-col gap-4 min-w-0"><div id="barsContainer" class="flex flex-col gap-3.5 min-w-0"></div></section>
 <aside id="inspectorAside" class="w-full lg:w-96 flex-shrink-0 flex flex-col gap-4 min-w-0">
 <div id="inspectorPanel" class="wow-tooltip rounded-xl p-5 flex flex-col gap-4 lg:sticky lg:top-6">
 <div id="slotAdminActions" class="bg-slate-950/75 -mx-5 -mt-5 px-5 py-3 rounded-t-xl border-b border-slate-800 flex items-center justify-between gap-2">
@@ -173,7 +177,7 @@ const DEFAULT_UI={
   barModal:{newTitle:'Nueva Barra',editTitle:'Editar Barra',titleLabel:'Título de la Barra (opcional)',titlePlaceholder:'Vacío para ahorrar espacio',badgeLabel:'Insignia / Badge',badgePlaceholder:'ej: PRINCIPAL',subtitleLabel:'Subtítulo / Nota',subtitlePlaceholder:'ej: Rotación base',slotsLabel:'Slots iniciales',saveBtn:'Guardar barra'},
   inspector:{deleteSlotBtn:'Eliminar slot',duplicateSlotBtn:'Duplicar',createSlotBtn:'Crear slot',savedIndicator:'✓ Guardado',descLabel:'Función y Nota Táctica',descPlaceholder:'Escribe la función o nota táctica...',macroLabel:'Macro Recomendada',copyMacroBtn:'Copiar macro',macroPlaceholder:'#showtooltip\n/cast ...',keyLabel:'Atajo (Tecla)',keyPlaceholder:'1..9, 0, -, =',nameLabel:'Habilidad / Acción',iconLabel:'Icono (nombre)',iconLinkText:'Buscar Iconos',iconLinkUrl:'https://www.wowhead.com/icons',iconPlaceholder:'ej: spell_shadow_lifedrain',noSlotTitle:'Sin slot',barSelectedTitle:'Barra seleccionada',barEmptyTitle:'Barra vacía',noTabLabel:'Sin pestaña',noBarsLabel:'Sin barras',noSlotSelectedMsg:'No hay ningún slot seleccionado.',barSelectedMsg:'Barra seleccionada sin slot concreto. Pulsa "Crear slot" o elige un slot.',barEmptyMsg:'La barra está vacía. Pulsa "Crear slot" para añadir uno.'},
   modal:{title:'Importar / Exportar Configuración (.JSON)',description:'Descarga keybinds-wow.json para guardar tu configuración o pega/sube un JSON para aplicarlo al instante.',uploadBtn:'Subir .JSON',applyBtn:'Aplicar texto',copyBtn:'Copiar texto',downloadBtn:'Descargar keybinds-wow.json'},
-  messages:{nothingToCopy:'No hay contenido para copiar',loadedOk:'keybinds-wow.json cargado',restoredLocal:'Configuración restaurada',swapped:'Intercambiado a tecla [{key}]',downloaded:'Archivo keybinds-wow.json descargado',imported:'Importado: {title}',invalidJson:'JSON inválido',errorPrefix:'Error: {message}',fileReadError:'Error al leer el archivo .JSON',jsonCopied:'Configuración JSON copiada',macroCopied:'Macro copiada al portapapeles',tabCreated:'Pestaña creada: {title}',tabUpdated:'Pestaña actualizada: {title}',tabDeleted:'Pestaña eliminada',barCreated:'Barra creada: {title}',barUpdated:'Barra actualizada: {title}',barDeleted:'Barra eliminada',slotCreated:'Slot creado en {bar}',slotDeleted:'Slot eliminado',slotDuplicated:'Slot duplicado'},
+  messages:{nothingToCopy:'No hay contenido para copiar',loadedOk:'keybinds-wow.json cargado',restoredLocal:'Configuración restaurada',swapped:'Intercambiado a tecla [{key}]',moved:'Movido a {bar} [{key}]',downloaded:'Archivo keybinds-wow.json descargado',imported:'Importado: {title}',invalidJson:'JSON inválido',errorPrefix:'Error: {message}',fileReadError:'Error al leer el archivo .JSON',jsonCopied:'Configuración JSON copiada',macroCopied:'Macro copiada al portapapeles',tabCreated:'Pestaña creada: {title}',tabUpdated:'Pestaña actualizada: {title}',tabDeleted:'Pestaña eliminada',barCreated:'Barra creada: {title}',barUpdated:'Barra actualizada: {title}',barDeleted:'Barra eliminada',slotCreated:'Slot creado en {bar}',slotDeleted:'Slot eliminado',slotDuplicated:'Slot duplicado'},
   validation:{rootNotObject:'El JSON debe ser un objeto raíz válido.',missingTabs:'Falta el arreglo "tabs".',missingBars:'La pestaña #{index} no tiene un arreglo "bars" válido.',missingSlots:'La barra #{index} en "{tabName}" no tiene un arreglo "slots" válido.',invalidSlot:'El slot #{index} en "{barTitle}" requiere "key" y "name" como texto.'}
 };
 const $=id=>document.getElementById(id),fmt=(t='',p={})=>Object.entries(p).reduce((a,[k,v])=>a.replaceAll(`{${k}}`,String(v)),t),uid=p=>`${p}_${Date.now()}_${Math.random().toString(36).slice(2,6)}`;
@@ -333,6 +337,20 @@ async function initData(){
   renderAll();
 }
 
+function clearDragIndicators(){
+  document.querySelectorAll('.wow-slot.drag-over,.wow-slot.drop-before').forEach(el=>el.classList.remove('drag-over','drop-before'));
+  document.querySelectorAll('.wow-bar-frame.drag-over-bar').forEach(el=>el.classList.remove('drag-over-bar'));
+}
+
+function calcDropIndex(rowEl,clientX){
+  const slotEls=[...rowEl.querySelectorAll('.wow-slot')];
+  for(let i=0;i<slotEls.length;i++){
+    const rect=slotEls[i].getBoundingClientRect();
+    if(clientX<rect.left+rect.width/2)return i;
+  }
+  return slotEls.length;
+}
+
 function swapSlots(from,to){
   const a=barsData[from.bIdx]?.slots?.[from.sIdx],b=barsData[to.bIdx]?.slots?.[to.sIdx];
   if(!a||!b)return;
@@ -340,6 +358,19 @@ function swapSlots(from,to){
   fields.forEach(k=>{a[k]=b[k]||'';b[k]=tmp[k]});
   selectedBarIndex=to.bIdx;selectedSlotIndex=to.sIdx;dragSource=null;
   persist();renderBars();updateInspector();showToast(fmt(getUi().messages.swapped,{key:b.key}));
+}
+
+function moveSlotToBar(from,toBIdx,rawInsertIdx){
+  const srcBar=barsData[from.bIdx],dstBar=barsData[toBIdx];
+  if(!srcBar||!dstBar)return;
+  if(!Array.isArray(srcBar.slots)||!srcBar.slots[from.sIdx])return;
+  if(!Array.isArray(dstBar.slots))dstBar.slots=[];
+  const[moved]=srcBar.slots.splice(from.sIdx,1);
+  let idx=Math.max(0,Math.min(rawInsertIdx,dstBar.slots.length));
+  if(from.bIdx===toBIdx&&from.sIdx<rawInsertIdx)idx=Math.max(0,idx-1);
+  dstBar.slots.splice(idx,0,moved);
+  selectedBarIndex=toBIdx;selectedSlotIndex=idx;dragSource=null;
+  persist();refreshSelectionUi();showToast(fmt(getUi().messages.moved,{bar:barLabel(dstBar,toBIdx),key:moved.key}));
 }
 
 function openTabModal(tIdx=null){
@@ -453,6 +484,22 @@ function renderBars(){
     const badge=bar.badge??'',title=bar.title??'',subtitle=bar.subtitle??'',isSelectedBar=bIdx===selectedBarIndex;
     const wrapper=document.createElement('div');wrapper.className=`wow-bar-frame rounded-xl p-3 sm:p-3.5 transition-colors${isSelectedBar?' bar-selected':''}`;
     wrapper.addEventListener('click',()=>{if(selectedBarIndex!==bIdx||selectedSlotIndex!==-1){selectedBarIndex=bIdx;selectedSlotIndex=-1;refreshSelectionUi()}});
+    wrapper.addEventListener('dragover',e=>{
+      if(!dragSource)return;
+      e.preventDefault();e.dataTransfer.dropEffect='move';
+      clearDragIndicators();wrapper.classList.add('drag-over-bar');
+      const rowEl=wrapper.querySelector('.wow-slots-row'),slotEls=rowEl?[...rowEl.querySelectorAll('.wow-slot')]:[];
+      if(!slotEls.length)return;
+      const idx=calcDropIndex(rowEl,e.clientX);
+      if(idx<slotEls.length)slotEls[idx].classList.add('drop-before');
+    });
+    wrapper.addEventListener('dragleave',e=>{if(!wrapper.contains(e.relatedTarget))wrapper.classList.remove('drag-over-bar')});
+    wrapper.addEventListener('drop',e=>{
+      if(!dragSource)return;
+      e.preventDefault();e.stopPropagation();
+      const rowEl=wrapper.querySelector('.wow-slots-row'),idx=rowEl?calcDropIndex(rowEl,e.clientX):0;
+      clearDragIndicators();moveSlotToBar(dragSource,bIdx,idx);
+    });
     if(badge||title||subtitle){
       const head=document.createElement('div');head.className='wow-bar-header';
       if(badge){const sp=document.createElement('span');sp.className=`px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${BADGE_CLASS}`;sp.textContent=badge;head.append(sp)}
@@ -479,10 +526,10 @@ function renderBars(){
         labelWrap.append(labelP);el.append(img,gloss,keySpan,labelWrap);
         el.addEventListener('click',e=>{e.stopPropagation();selectedBarIndex=bIdx;selectedSlotIndex=sIdx;refreshSelectionUi()});
         el.addEventListener('dragstart',e=>{e.stopPropagation();dragSource={bIdx,sIdx};e.dataTransfer.effectAllowed='move';el.classList.add('opacity-50')});
-        el.addEventListener('dragend',()=>{el.classList.remove('opacity-50');document.querySelectorAll('.wow-slot.drag-over').forEach(s=>s.classList.remove('drag-over'))});
-        el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('drag-over')});
+        el.addEventListener('dragend',()=>{el.classList.remove('opacity-50');clearDragIndicators();dragSource=null});
+        el.addEventListener('dragover',e=>{if(!dragSource)return;e.preventDefault();e.stopPropagation();clearDragIndicators();el.classList.add('drag-over')});
         el.addEventListener('dragleave',()=>el.classList.remove('drag-over'));
-        el.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();el.classList.remove('drag-over');if(dragSource&&(dragSource.bIdx!==bIdx||dragSource.sIdx!==sIdx))swapSlots(dragSource,{bIdx,sIdx});dragSource=null});
+        el.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();clearDragIndicators();if(dragSource&&(dragSource.bIdx!==bIdx||dragSource.sIdx!==sIdx))swapSlots(dragSource,{bIdx,sIdx});dragSource=null});
         row.append(el);
       });
     }
