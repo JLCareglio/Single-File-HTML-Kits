@@ -74,30 +74,47 @@ body{background-color:var(--wow-bg);background-image:radial-gradient(circle at 5
 </section>
 
 <aside class="w-full lg:w-96 flex-shrink-0 flex flex-col gap-4 min-w-0">
-<div class="wow-tooltip rounded-xl p-5 flex flex-col gap-4 lg:sticky lg:top-6">
+<div id="inspectorPanel" class="wow-tooltip rounded-xl p-5 flex flex-col gap-4 lg:sticky lg:top-6">
 <div class="bg-slate-950/75 -mx-5 -mt-5 px-5 py-3 rounded-t-xl border-b border-slate-800 flex items-center justify-between gap-2">
 <button id="deleteSlotBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/40 disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-trash-can"></i>Eliminar slot</button>
 <button id="duplicateOrCreateSlotBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1.5 cursor-pointer"><i id="dupOrCreateSlotIcon" class="fa-regular fa-clone"></i><span id="dupOrCreateSlotText">Duplicar</span></button>
 </div>
-<div class="flex items-start gap-3.5 border-b border-slate-800 pb-4">
-<div class="relative w-16 h-16 rounded-lg border-2 border-amber-400/80 overflow-hidden flex-shrink-0 shadow-lg bg-[#14161d]"><img id="inspIcon" alt="Icono" class="w-full h-full object-cover"><div class="wow-icon-gloss"></div></div>
-<div class="flex-1 min-w-0">
-<div class="flex items-center justify-between gap-2"><span id="inspKeyBadge" class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-amber-300 font-mono font-bold text-xs">—</span><span id="saveIndicator" class="text-[10px] text-emerald-400 opacity-0 transition-opacity font-mono">✓ Guardado</span></div>
-<h2 id="inspTitle" class="font-wow text-base font-bold text-white mt-1.5 leading-snug break-words">Sin slot</h2>
+
+<div id="inspectorHeader" class="border-b border-slate-800 pb-4 flex flex-col gap-2.5">
+<div class="flex items-start gap-3.5">
+<button id="inspIconBtn" type="button" title="Clic para editar nombre del icono" class="relative w-16 h-16 rounded-lg border-2 border-amber-400/80 hover:border-amber-300 overflow-hidden flex-shrink-0 shadow-lg bg-[#14161d] cursor-pointer transition group focus:outline-none">
+<img id="inspIcon" alt="Icono" class="w-full h-full object-cover">
+<div class="wow-icon-gloss"></div>
+<span class="opacity-0 group-hover:opacity-100 transition-opacity absolute inset-x-0 bottom-0 bg-black/80 text-[9px] font-mono text-amber-300 py-0.5 text-center">Icono</span>
+</button>
+<div class="flex-1 min-w-0 flex flex-col gap-1">
+<div class="flex items-center justify-between gap-2 min-h-[24px]">
+<div id="keySlotHost" class="inline-flex items-center">
+<button id="inspKeyBadge" type="button" title="Clic para editar atajo" class="px-2 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 font-mono font-bold text-xs cursor-pointer transition">—</button>
+<input type="text" id="inspKeyInput" aria-label="Atajo (Tecla)" placeholder="1..9, 0, -, =" class="hidden w-28 bg-slate-900 border border-amber-400 rounded px-2 py-0.5 text-xs font-mono font-bold text-amber-300 outline-none">
+</div>
+<span id="saveIndicator" class="text-[10px] text-emerald-400 opacity-0 transition-opacity font-mono">✓ Guardado</span>
+</div>
+<input type="text" id="inspTitle" aria-label="Habilidad / Acción" placeholder="Nombre de habilidad o acción" class="hidden w-full bg-slate-950/60 hover:bg-slate-900/80 focus:bg-slate-900 border border-transparent hover:border-slate-700/80 focus:border-amber-400 rounded px-2 py-1 font-wow text-sm font-bold text-white outline-none transition">
+<h2 id="inspTitleStatic" class="font-wow text-base font-bold text-white leading-snug break-words">Sin slot</h2>
 <p id="inspBarName" class="text-[11px] text-slate-400 break-words">Sin pestaña</p>
 </div>
 </div>
+
+<div id="iconPopover" class="hidden bg-slate-950/95 border border-amber-500/40 rounded-lg p-2.5 flex flex-col gap-1.5 shadow-xl">
+<div class="flex items-center justify-between gap-2">
+<label for="inspIconInput" class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Icono (nombre)</label>
+<a href="https://www.wowhead.com/icons" target="_blank" rel="noopener noreferrer" class="text-[10px] text-amber-400/90 hover:text-amber-300 underline underline-offset-2 transition">Buscar Iconos</a>
+</div>
+<input type="text" id="inspIconInput" placeholder="ej: spell_shadow_lifedrain" class="w-full bg-slate-900 border border-slate-700 focus:border-amber-400 rounded px-2.5 py-1.5 text-[11px] font-mono text-slate-200 outline-none transition">
+</div>
+</div>
+
 <div id="inspectorFields" class="flex flex-col gap-4 hidden">
 <div><label for="editDesc" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Función y Nota Táctica</label><textarea id="editDesc" rows="3" placeholder="Escribe la función o nota táctica..." class="w-full bg-slate-950/80 border border-slate-800/90 focus:border-amber-400 rounded-lg p-3 text-xs text-slate-200 leading-relaxed outline-none resize-none transition"></textarea></div>
 <div><div class="flex items-center justify-between mb-1"><label for="editMacro" class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Macro Recomendada</label><button id="copyMacroBtn" type="button" class="text-[11px] text-sky-400 hover:text-sky-300 flex items-center gap-1 cursor-pointer"><i class="fa-regular fa-copy"></i>Copiar macro</button></div><textarea id="editMacro" rows="4" placeholder="#showtooltip&#10;/cast ..." class="w-full bg-black/90 border border-amber-500/30 focus:border-amber-400 rounded-lg p-2.5 text-[11px] font-mono text-emerald-300 outline-none resize-y transition"></textarea></div>
-<div class="border-t border-slate-800 pt-3 flex flex-col gap-2.5">
-<div class="grid grid-cols-3 gap-2">
-<div class="col-span-1"><label for="editKey" class="text-[10px] text-slate-400 block mb-0.5">Atajo (Tecla)</label><input type="text" id="editKey" placeholder="1..9, 0, -, =" class="w-full bg-slate-900 border border-slate-700 focus:border-amber-400 rounded px-2 py-1 text-xs font-mono text-amber-300 outline-none"></div>
-<div class="col-span-2"><label for="editName" class="text-[10px] text-slate-400 block mb-0.5">Habilidad / Acción</label><input type="text" id="editName" class="w-full bg-slate-900 border border-slate-700 focus:border-amber-400 rounded px-2 py-1 text-xs text-white outline-none"></div>
 </div>
-<div><div class="flex items-center justify-between mb-0.5"><label for="editIcon" class="text-[10px] text-slate-400">Icono (nombre)</label><a href="https://www.wowhead.com/icons" target="_blank" rel="noopener noreferrer" class="text-[10px] text-amber-400/90 hover:text-amber-300 underline underline-offset-2 transition">Buscar Iconos</a></div><input type="text" id="editIcon" placeholder="ej: spell_shadow_lifedrain" class="w-full bg-slate-900 border border-slate-700 focus:border-amber-400 rounded px-2 py-1 text-[11px] font-mono text-slate-300 outline-none"></div>
-</div>
-</div>
+
 <div id="inspectorEmpty" class="text-center py-4 text-xs text-slate-400 flex flex-col items-center gap-2">
 <p id="inspectorEmptyMsg">No hay ningún slot seleccionado.</p>
 </div>
@@ -164,6 +181,7 @@ body{background-color:var(--wow-bg);background-image:radial-gradient(circle at 5
 <script>
 const JSON_FILE='./keybinds-wow.json',STORAGE_KEY='wow_keybinds_crud_v1',BADGE_CLS='bg-amber-500/15 text-amber-300 border-amber-500/40',KEY_SEQ=['1','2','3','4','5','6','7','8','9','0','-','='],SLOT_PRESETS={empty0:[],numsRow:['1','2','3','4','5','6','7','8','9','0','-','='],fKeys:['F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','F11','F12'],mouseExtra:['MD','MU','M3','M4','M5'],wasdWide:['Q','E','R','T','Y','S','F','G','Z','X','C','V'],wasdCore:['1','2','3','4','Q','E','R','T','F','G','C','V']};
 let tabsData=[],activeTab=-1,barsData=[],selectedBar=-1,selectedSlot=-1,editTabIdx=null,editBarIdx=null,dragSrc=null,saveTimer,toastTimer;
+let isEditingKey=false,isIconPopoverOpen=false;
 const $=id=>document.getElementById(id),uid=p=>`${p}_${Date.now()}_${Math.random().toString(36).slice(2,6)}`;
 const keyIcon=l=>`https://placehold.co/64x64/14161d/FFD100?text=${encodeURIComponent((l||'?').slice(0,4))}`;
 const iconUrl=(n,fb='?')=>{const c=(n||'').trim();return!c?keyIcon(fb):c.startsWith('http')?c:`https://wow.zamimg.com/images/wow/icons/large/${c.toLowerCase()}.jpg`};
@@ -449,12 +467,41 @@ function renderBars(){
   container.replaceChildren(frag);
 }
 
+function setKeyEditMode(active){
+  isEditingKey=active&&Boolean(currentSlot());
+  $('inspKeyBadge').classList.toggle('hidden',isEditingKey);
+  $('inspKeyInput').classList.toggle('hidden',!isEditingKey);
+  if(isEditingKey){
+    $('inspKeyInput').value=currentSlot().key;
+    $('inspKeyInput').focus();
+    $('inspKeyInput').select();
+  }
+}
+
+function setIconPopoverState(open){
+  isIconPopoverOpen=open&&Boolean(currentSlot());
+  $('iconPopover').classList.toggle('hidden',!isIconPopoverOpen);
+  if(isIconPopoverOpen){
+    $('inspIconInput').value=currentSlot().icon||'';
+    $('inspIconInput').focus();
+  }
+}
+
 function updateInspector(){
   const bar=barsData[selectedBar],slot=currentSlot(),hasSlot=Boolean(bar&&slot);
   const barEmpty=Boolean(bar&&!bar.slots?.length),useCreate=!bar||barEmpty||!hasSlot;
+  if(!hasSlot){isEditingKey=false;isIconPopoverOpen=false}
   $('inspectorFields').classList.toggle('hidden',!hasSlot);
   $('inspectorEmpty').classList.toggle('hidden',hasSlot);
   $('deleteSlotBtn').disabled=!hasSlot;
+  $('inspIconBtn').disabled=!hasSlot;
+  $('inspKeyBadge').disabled=!hasSlot;
+  $('inspTitle').classList.toggle('hidden',!hasSlot);
+  $('inspTitleStatic').classList.toggle('hidden',hasSlot);
+  $('inspKeyBadge').classList.toggle('hidden',isEditingKey);
+  $('inspKeyInput').classList.toggle('hidden',!isEditingKey);
+  $('iconPopover').classList.toggle('hidden',!isIconPopoverOpen);
+
   const btn=$('duplicateOrCreateSlotBtn');
   btn.disabled=!bar;
   $('dupOrCreateSlotIcon').className=useCreate?'fa-solid fa-plus':'fa-regular fa-clone';
@@ -462,19 +509,34 @@ function updateInspector(){
   btn.className=`px-3 py-1.5 rounded-lg text-xs font-semibold ${useCreate?'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40':'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600'} disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1.5 cursor-pointer`;
   if(!hasSlot){
     $('inspIcon').src=keyIcon('?');$('inspKeyBadge').textContent='—';
-    $('inspTitle').textContent=bar?(barEmpty?'Barra vacía':'Barra seleccionada'):'Sin slot';
+    $('inspTitleStatic').textContent=bar?(barEmpty?'Barra vacía':'Barra seleccionada'):'Sin slot';
     $('inspBarName').textContent=bar?barLabel(bar,selectedBar):(activeTab>=0?'Sin barras':'Sin pestaña');
     $('inspectorEmptyMsg').textContent=bar?(barEmpty?'La barra está vacía. Pulsa "Crear slot" para añadir uno.':'Barra seleccionada sin slot concreto. Pulsa "Crear slot" o elige un slot.'):'No hay ningún slot seleccionado.';
     return;
   }
-  $('inspIcon').src=iconUrl(slot.icon,slot.key);$('inspKeyBadge').textContent=slot.key;$('inspTitle').textContent=slot.name;$('inspBarName').textContent=barLabel(bar,selectedBar);
-  $('editDesc').value=slot.desc||'';$('editMacro').value=slot.macro||'';$('editKey').value=slot.key;$('editName').value=slot.name;$('editIcon').value=slot.icon||'';
+  $('inspIcon').src=iconUrl(slot.icon,slot.key);
+  $('inspKeyBadge').textContent=slot.key;
+  if(!isEditingKey)$('inspKeyInput').value=slot.key;
+  $('inspTitle').value=slot.name;
+  $('inspBarName').textContent=barLabel(bar,selectedBar);
+  if(!isIconPopoverOpen)$('inspIconInput').value=slot.icon||'';
+  $('editDesc').value=slot.desc||'';$('editMacro').value=slot.macro||'';
 }
 
 function updateSelectedSlot(){
   const slot=currentSlot();if(!slot)return;
-  Object.assign(slot,{key:$('editKey').value||slot.key,name:$('editName').value||'Sin asignar',icon:$('editIcon').value,desc:$('editDesc').value,macro:$('editMacro').value});
-  $('inspIcon').src=iconUrl(slot.icon,slot.key);$('inspKeyBadge').textContent=slot.key;$('inspTitle').textContent=slot.name;
+  const nextKey=isEditingKey?$('inspKeyInput').value:slot.key;
+  const nextName=$('inspTitle').value||'Sin asignar';
+  const nextIcon=isIconPopoverOpen?$('inspIconInput').value:(slot.icon||'');
+  Object.assign(slot,{
+    key:nextKey,
+    name:nextName,
+    icon:nextIcon,
+    desc:$('editDesc').value,
+    macro:$('editMacro').value
+  });
+  $('inspIcon').src=iconUrl(slot.icon,slot.key);
+  $('inspKeyBadge').textContent=slot.key||'—';
   persist();renderBars();
   const ind=$('saveIndicator');ind.classList.remove('opacity-0');clearTimeout(saveTimer);saveTimer=setTimeout(()=>ind.classList.add('opacity-0'),1400);
 }
@@ -527,7 +589,44 @@ $('applyJsonBtn').addEventListener('click',importFromTextarea);
 $('copyExportBtn').addEventListener('click',()=>copyText($('exportTextarea').value,'Configuración JSON copiada'));
 $('downloadJsonBtn').addEventListener('click',downloadJsonFile);
 $('copyMacroBtn').addEventListener('click',()=>copyText($('editMacro').value,'Macro copiada al portapapeles'));
-['editDesc','editMacro','editKey','editName','editIcon'].forEach(id=>$(id).addEventListener('input',updateSelectedSlot));
+
+$('inspIconBtn').addEventListener('click',e=>{
+  e.stopPropagation();
+  if(!currentSlot())return;
+  setIconPopoverState(!isIconPopoverOpen);
+});
+$('inspIconInput').addEventListener('input',updateSelectedSlot);
+$('inspIconInput').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){e.preventDefault();updateSelectedSlot();setIconPopoverState(false)}
+  if(e.key==='Escape'){e.stopPropagation();setIconPopoverState(false)}
+});
+
+$('inspKeyBadge').addEventListener('click',e=>{
+  e.stopPropagation();
+  if(!currentSlot())return;
+  setKeyEditMode(true);
+});
+$('inspKeyInput').addEventListener('input',updateSelectedSlot);
+$('inspKeyInput').addEventListener('blur',()=>{updateSelectedSlot();setKeyEditMode(false)});
+$('inspKeyInput').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){e.preventDefault();updateSelectedSlot();setKeyEditMode(false)}
+  if(e.key==='Escape'){e.stopPropagation();setKeyEditMode(false)}
+});
+
+$('inspTitle').addEventListener('input',updateSelectedSlot);
+['editDesc','editMacro'].forEach(id=>$(id).addEventListener('input',updateSelectedSlot));
+
+document.addEventListener('click',e=>{
+  if(isIconPopoverOpen&&!$('iconPopover').contains(e.target)&&!$('inspIconBtn').contains(e.target)){
+    updateSelectedSlot();
+    setIconPopoverState(false);
+  }
+  if(isEditingKey&&!$('inspKeyInput').contains(e.target)&&!$('inspKeyBadge').contains(e.target)){
+    updateSelectedSlot();
+    setKeyEditMode(false);
+  }
+});
+
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape')['tabModal','barModal','exportModal'].forEach(m=>toggleModal(m,false));
   if(!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)&&e.key==='Delete'&&currentSlot()){e.preventDefault();deleteCurrentSlot()}
