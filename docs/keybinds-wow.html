@@ -7,26 +7,25 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],wow:['Cinzel','serif'],mono:['JetBrains Mono','monospace']},colors:{wow:{gold:'#FFD100',rogue:'#FFF569',panel:'#121318',border:'#3a3222',slot:'#0b0c0f'}}}}}</script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],wow:['Rajdhani', 'Inter', 'sans-serif'],mono:['JetBrains Mono','monospace']},colors:{wow:{gold:'#FFD100',rogue:'#FFF569',panel:'#121318',border:'#3a3222',slot:'#0b0c0f'}}}}}</script>
 <style>
 :root{--wow-bg:#0c0e12;--slot-size:46px;--slot-gap:6px}
 @media (min-width:640px){:root{--slot-size:56px;--slot-gap:8px}}
 @media (min-width:1024px){:root{--slot-size:62px;--slot-gap:8px}}
-body{background-color:var(--wow-bg);background-image:radial-gradient(circle at 50% 0%,rgba(30,58,95,.25) 0%,transparent 60%),radial-gradient(circle at 50% 100%,rgba(120,82,25,.15) 0%,transparent 60%);color:#e2e8f0;user-select:none;min-height:100vh}
+body{background-color:var(--wow-bg);background-image:radial-gradient(circle at 50% 0%,rgba(30,58,95,.25) 0%,transparent 60%),radial-gradient(circle at 50% 100%,rgba(120,82,25,.15) 0%,transparent 60%);color:#e2e8f0;min-height:100vh}
 .font-wow{font-family:'Cinzel',serif}
 .wow-bar-frame{background:linear-gradient(180deg,#1b1c22 0%,#101115 100%);border:2px solid #4a4131;box-shadow:0 10px 30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,215,0,.15);cursor:pointer;min-width:0;max-width:100%}
 .wow-bar-frame.bar-selected{border-color:#ffd100;box-shadow:0 0 18px rgba(255,209,0,.22),0 10px 30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,215,0,.25)}
 .wow-bar-frame.drag-over-bar{border-color:#38bdf8;box-shadow:0 0 16px rgba(56,189,248,.35),0 10px 30px rgba(0,0,0,.8)}
 .wow-bar-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:10px;padding:0 2px;min-width:0}
-.wow-slots-row{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--slot-gap);overflow-x:auto;overflow-y:hidden;padding-bottom:8px;max-width:100%;scrollbar-gutter:stable}
-.wow-slot{position:relative;flex:0 0 var(--slot-size);width:var(--slot-size);height:var(--slot-size);min-width:var(--slot-size);min-height:var(--slot-size);max-width:var(--slot-size);max-height:var(--slot-size);background:#08090c;border:2px solid #3c362a;border-radius:6px;box-shadow:inset 0 0 10px rgba(0,0,0,.9),0 2px 4px rgba(0,0,0,.6);transition:border-color .15s cubic-bezier(.2,0,0,1),box-shadow .15s cubic-bezier(.2,0,0,1),opacity .15s ease,margin .15s ease;cursor:pointer;overflow:hidden;contain:strict}
-.wow-slot:hover{border-color:#FFD100;box-shadow:0 0 15px rgba(255,209,0,.45),inset 0 0 8px rgba(255,209,0,.3);z-index:20}
-.wow-slot.selected{border-color:#FFF569;box-shadow:0 0 18px rgba(255,245,105,.7),inset 0 0 10px rgba(255,245,105,.4)}
+.wow-slots-row{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--slot-gap);overflow-x:auto;overflow-y:hidden;max-width:100%;scrollbar-gutter:stable}
+.wow-slot{position:relative;flex:0 0 var(--slot-size);width:var(--slot-size);height:var(--slot-size);min-width:var(--slot-size);min-height:var(--slot-size);max-width:var(--slot-size);max-height:var(--slot-size);background:#08090c;border:2px solid #3c362a;border-radius:6px;box-shadow:0 2px 4px rgba(0,0,0,.6);transition:border-color .15s cubic-bezier(.2,0,0,1),box-shadow .15s cubic-bezier(.2,0,0,1),opacity .15s ease,margin .15s ease;cursor:pointer;overflow:hidden;contain:strict}
+.wow-slot:hover{border-color:#FFD100;box-shadow:0 0 15px rgba(255,209,0,.45);z-index:20}
+.wow-slot.selected{border-color:#FFF569;box-shadow:0 0 18px rgba(255,245,105,.7)}
 .wow-slot.drag-over{border-color:#38bdf8;box-shadow:0 0 18px rgba(56,189,248,.8)}
 .wow-slot.drop-before{margin-left:14px;border-left:3px solid #38bdf8}
-.wow-icon-gloss{position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 48%,rgba(0,0,0,.45) 100%);pointer-events:none;border-radius:4px}
 .wow-key-text{text-shadow:-1.5px -1.5px 0 #000,1.5px -1.5px 0 #000,-1.5px 1.5px 0 #000,1.5px 1.5px 0 #000,0 2px 3px rgba(0,0,0,.95)}
 .wow-tooltip{background:rgba(11,13,23,.96);border:1.5px solid #6b614d;box-shadow:0 12px 32px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.08);backdrop-filter:blur(8px)}
 .tab-btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:8px;border:1px solid rgba(51,65,85,.8);background:#0d1015;color:#cbd5e1;font-size:13px;font-weight:700;letter-spacing:.025em;cursor:pointer;transition:all .15s ease}
@@ -43,7 +42,7 @@ body{background-color:var(--wow-bg);background-image:radial-gradient(circle at 5
 <div class="max-w-7xl w-full mx-auto flex-1 flex flex-col">
 <header class="bg-[#151921]/95 border border-[#4a3d28] rounded-xl p-4 md:p-6 mb-5 shadow-2xl">
 <div class="border-b border-[#2c3342] pb-5 flex flex-wrap items-start justify-between gap-3">
-<h1 class="font-wow text-xl sm:text-2xl md:text-3xl font-bold text-[#ffd100] tracking-wide leading-tight min-w-0 break-words">KEYBINDS, MACROS Y ROTACIONES <span id="tabLongName" class="block text-base sm:text-lg md:text-xl font-semibold text-amber-200/90 tracking-wider mt-1">Sin pestañas</span></h1>
+<h1 class="font-wow text-xl sm:text-2xl md:text-3xl font-bold text-[#ffd100] tracking-wide leading-tight min-w-0 break-words">KEYBINDS, MACROS Y ROTACIONES <span id="tabLongName" class="block whitespace-pre-line text-base sm:text-lg md:text-xl font-semibold text-amber-200/90 tracking-wider mt-1">Sin pestañas</span></h1>
 <div class="flex items-center gap-2 ml-auto">
 <button id="openExportBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 bg-violet-500/20 hover:bg-violet-500/30 text-violet-300 border border-violet-500/40 transition shadow-md cursor-pointer"><i class="fa-solid fa-file-code"></i>Importar / Exportar</button>
 </div>
@@ -61,7 +60,7 @@ body{background-color:var(--wow-bg);background-image:radial-gradient(circle at 5
 <main class="w-full flex-1 flex flex-col lg:flex-row lg:items-start gap-6 min-w-0">
 <section class="flex-1 flex flex-col gap-3.5 min-w-0">
 <div class="bg-[#151921]/80 border border-[#3a3222]/80 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 shadow-lg">
-<div class="relative flex-1 min-w-[100px]"><i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i><input type="text" id="searchInput" placeholder="Buscar hechizo o tecla..." class="w-full bg-slate-900/90 border border-slate-700/80 focus:border-amber-400 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 outline-none transition"></div>
+<div class="relative flex-1 min-w-[100px]"><i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i><input type="text" id="searchInput" placeholder="Buscar hechizo, etiqueta o tecla..." class="w-full bg-slate-900/90 border border-slate-700/80 focus:border-amber-400 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 outline-none transition"></div>
 <div class="flex flex-wrap items-center justify-end gap-1.5 ml-auto">
 <button id="addBarBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 transition shadow-md cursor-pointer disabled:opacity-40 disabled:pointer-events-none"><i class="fa-solid fa-plus text-[11px]"></i>Nueva barra</button>
 <button id="moveBarUpBtn" type="button" title="Subir barra seleccionada" class="px-2.5 py-1.5 rounded-lg text-xs bg-slate-800/85 hover:bg-slate-700 text-slate-300 border border-slate-700/80 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"><i class="fa-solid fa-chevron-up text-[11px]"></i></button>
@@ -80,24 +79,23 @@ body{background-color:var(--wow-bg);background-image:radial-gradient(circle at 5
 <button id="duplicateOrCreateSlotBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1.5 cursor-pointer"><i id="dupOrCreateSlotIcon" class="fa-regular fa-clone"></i><span id="dupOrCreateSlotText">Duplicar</span></button>
 </div>
 
-<div id="inspectorHeader" class="border-b border-slate-800 pb-4 flex flex-col gap-2.5">
-<div class="flex items-start gap-3.5">
-<button id="inspIconBtn" type="button" title="Clic para editar nombre del icono" class="relative w-16 h-16 rounded-lg border-2 border-amber-400/80 hover:border-amber-300 overflow-hidden flex-shrink-0 shadow-lg bg-[#14161d] cursor-pointer transition group focus:outline-none">
-<img id="inspIcon" alt="Icono" class="w-full h-full object-cover">
-<div class="wow-icon-gloss"></div>
+<div id="inspectorHeader" class="border-b border-slate-800 pb-3.5 flex flex-col gap-2">
+<div class="flex items-start gap-3">
+<button id="inspIconBtn" type="button" title="Clic para editar nombre del icono" class="relative w-[72px] h-[72px] rounded-lg border-2 border-amber-400/80 hover:border-amber-300 overflow-hidden flex-shrink-0 shadow-lg bg-[#14161d] cursor-pointer transition group focus:outline-none">
+<img id="inspIcon" alt="" class="w-full h-full object-cover">
 <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute inset-x-0 bottom-0 bg-black/80 text-[9px] font-mono text-amber-300 py-0.5 text-center">Icono</span>
 </button>
 <div class="flex-1 min-w-0 flex flex-col gap-1">
-<div class="flex items-center justify-between gap-2 min-h-[24px]">
-<div id="keySlotHost" class="inline-flex items-center">
-<button id="inspKeyBadge" type="button" title="Clic para editar atajo" class="px-2 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 font-mono font-bold text-xs cursor-pointer transition">—</button>
-<input type="text" id="inspKeyInput" aria-label="Atajo (Tecla)" placeholder="1..9, 0, -, =" class="hidden w-28 bg-slate-900 border border-amber-400 rounded px-2 py-0.5 text-xs font-mono font-bold text-amber-300 outline-none">
+<div class="flex items-center gap-1.5 min-h-[22px] min-w-0">
+<div id="keySlotHost" class="inline-flex items-center flex-shrink-0">
+<button id="inspKeyBadge" type="button" title="Clic para editar atajo" class="min-w-[28px] px-2 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 font-mono font-bold text-xs text-center cursor-pointer transition">—</button>
+<input type="text" id="inspKeyInput" aria-label="Atajo (Tecla)" placeholder="Q, sMwU" maxlength="10" class="hidden w-16 bg-slate-900 border border-amber-400 rounded px-1.5 py-0.5 text-xs font-mono font-bold text-amber-300 outline-none">
 </div>
-<span id="saveIndicator" class="text-[10px] text-emerald-400 opacity-0 transition-opacity font-mono">✓ Guardado</span>
+<input type="text" id="inspTitle" aria-label="Habilidad / Acción" placeholder="Nombre de habilidad o acción" class="hidden min-w-0 flex-1 bg-slate-950/60 hover:bg-slate-900/80 focus:bg-slate-900 border border-slate-800/90 hover:border-slate-700 focus:border-amber-400 rounded px-2 py-0.5 font-wow text-xs font-bold text-white outline-none transition">
 </div>
-<input type="text" id="inspTitle" aria-label="Habilidad / Acción" placeholder="Nombre de habilidad o acción" class="hidden w-full bg-slate-950/60 hover:bg-slate-900/80 focus:bg-slate-900 border border-transparent hover:border-slate-700/80 focus:border-amber-400 rounded px-2 py-1 font-wow text-sm font-bold text-white outline-none transition">
-<h2 id="inspTitleStatic" class="font-wow text-base font-bold text-white leading-snug break-words">Sin slot</h2>
-<p id="inspBarName" class="text-[11px] text-slate-400 break-words">Sin pestaña</p>
+<h2 id="inspTitleStatic" class="font-wow text-sm font-bold text-white leading-tight break-words">Sin slot</h2>
+<input type="text" id="inspTag" aria-label="Etiqueta / Leyenda" placeholder="Sin Etiqueta" class="hidden w-full bg-slate-950/60 hover:bg-slate-900/80 focus:bg-slate-900 border border-slate-800/90 hover:border-slate-700 focus:border-amber-400 rounded px-2 py-0.5 text-[11px] text-amber-200 placeholder-slate-500 outline-none transition">
+<p id="inspBarName" class="text-[11px] text-slate-400 leading-tight break-words">Sin pestaña</p>
 </div>
 </div>
 
@@ -128,7 +126,7 @@ body{background-color:var(--wow-bg);background-image:radial-gradient(circle at 5
 <div class="flex items-center justify-between border-b border-slate-800 pb-3"><h3 class="font-wow text-lg font-bold text-[#FFF569] flex items-center gap-2"><i class="fa-solid fa-layer-group text-amber-400"></i><span id="tabModalTitleText">Configurar Pestaña</span></h3><button id="closeTabModalBtn" type="button" class="text-slate-400 hover:text-white p-1 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button></div>
 <div class="flex flex-col gap-3">
 <div><label for="tabNameInput" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Nombre corto</label><input type="text" id="tabNameInput" placeholder="ej: Mago Fuego" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-3 py-2 text-xs text-white outline-none"></div>
-<div><label for="tabLongNameInput" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Título largo</label><input type="text" id="tabLongNameInput" placeholder="ej: MAGO FUEGO — M+ / RAID" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-3 py-2 text-xs text-amber-200 outline-none"></div>
+<div><label for="tabLongNameInput" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Título largo / Descripción</label><textarea id="tabLongNameInput" rows="1" placeholder="ej: MAGO FUEGO — M+ / RAID" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-3 py-2 text-xs text-amber-200 outline-none"></textarea></div>
 <div><label for="tabIconInput" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Icono (nombre o URL)</label><input type="text" id="tabIconInput" placeholder="ej: classicon_mage" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-3 py-2 text-xs font-mono text-slate-300 outline-none"></div>
 </div>
 <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-800"><button id="cancelTabModalBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition cursor-pointer">Cancelar</button><button id="saveTabModalBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-black transition shadow-lg shadow-amber-500/20 cursor-pointer">Guardar pestaña</button></div>
@@ -145,7 +143,7 @@ body{background-color:var(--wow-bg);background-image:radial-gradient(circle at 5
 <div><label for="barSubtitleInput" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Subtítulo / Nota</label><input type="text" id="barSubtitleInput" placeholder="ej: Rotación base" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-3 py-2 text-xs text-slate-200 outline-none"></div>
 </div>
 <div id="barInitialSlotsRow"><label for="barInitialSlotsSelect" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Slots iniciales</label><select id="barInitialSlotsSelect" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-3 py-2 text-xs text-slate-200 outline-none">
-<option value="empty0" selected>Barra vacía</option>
+<option value="empty0" selected>Barra vacía / Espacio separador</option>
 <option value="numsRow">1-9, 0, -, =</option>
 <option value="fKeys">F1-F12</option>
 <option value="mouseExtra">MD, MU, M3, M4, M5</option>
@@ -180,20 +178,21 @@ body{background-color:var(--wow-bg);background-image:radial-gradient(circle at 5
 
 <script>
 const JSON_FILE='./keybinds-wow.json',STORAGE_KEY='wow_keybinds_crud_v1',BADGE_CLS='bg-amber-500/15 text-amber-300 border-amber-500/40',KEY_SEQ=['1','2','3','4','5','6','7','8','9','0','-','='],SLOT_PRESETS={empty0:[],numsRow:['1','2','3','4','5','6','7','8','9','0','-','='],fKeys:['F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','F11','F12'],mouseExtra:['MD','MU','M3','M4','M5'],wasdWide:['Q','E','R','T','Y','S','F','G','Z','X','C','V'],wasdCore:['1','2','3','4','Q','E','R','T','F','G','C','V']};
-let tabsData=[],activeTab=-1,barsData=[],selectedBar=-1,selectedSlot=-1,editTabIdx=null,editBarIdx=null,dragSrc=null,saveTimer,toastTimer;
+let tabsData=[],activeTab=-1,barsData=[],selectedBar=-1,selectedSlot=-1,editTabIdx=null,editBarIdx=null,dragSrc=null,toastTimer;
 let isEditingKey=false,isIconPopoverOpen=false;
 const $=id=>document.getElementById(id),uid=p=>`${p}_${Date.now()}_${Math.random().toString(36).slice(2,6)}`;
-const keyIcon=l=>`https://placehold.co/64x64/14161d/FFD100?text=${encodeURIComponent((l||'?').slice(0,4))}`;
-const iconUrl=(n,fb='?')=>{const c=(n||'').trim();return!c?keyIcon(fb):c.startsWith('http')?c:`https://wow.zamimg.com/images/wow/icons/large/${c.toLowerCase()}.jpg`};
+const keyIcon=l=>{const t=(l||'').trim().slice(0,4);return t?`https://placehold.co/64x64/14161d/FFD100?text=${encodeURIComponent(t)}`:'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'};
+const iconUrl=(n,fb='')=>{const c=(n||'').trim();return!c?keyIcon(fb):c.startsWith('http')?c:`https://wow.zamimg.com/images/wow/icons/large/${c.toLowerCase()}.jpg`};
 const tabTitle=t=>t?.longName||t?.name||'Sin pestañas';
 const barLabel=(b,i)=>b?.title||b?.badge||`Barra ${i+1}`;
 const currentSlot=()=>selectedSlot>=0?barsData[selectedBar]?.slots?.[selectedSlot]:undefined;
 const toggleModal=(id,show)=>{const m=$(id);m.classList.toggle('hidden',!show);m.classList.toggle('flex',show)};
 
-function persist(){
+function persist(notify=false){
   if(activeTab>=0&&tabsData[activeTab])tabsData[activeTab].bars=barsData;
   const json=JSON.stringify({tabs:tabsData},null,2);
   try{localStorage.setItem(STORAGE_KEY,json)}catch{}
+  if(notify)showToast('Guardado');
   return json;
 }
 
@@ -262,6 +261,7 @@ function validateData(data){
       if(!bar||typeof bar!=='object'||!Array.isArray(bar.slots))throw new Error(`La barra #${b+1} en "${tab.name||''}" no tiene un arreglo "slots" válido.`);
       bar.slots.forEach((s,i)=>{
         if(!s||typeof s!=='object'||typeof s.key!=='string'||typeof s.name!=='string')throw new Error(`El slot #${i+1} en "${bar.title||''}" requiere "key" y "name" como texto.`);
+        if(s.tag!==undefined&&typeof s.tag!=='string')throw new Error(`El slot #${i+1} en "${bar.title||''}" requiere "tag" como texto.`);
       });
     });
   });
@@ -270,6 +270,7 @@ function validateData(data){
 function applyProfileData(parsed){
   validateData(parsed);
   tabsData=structuredClone(parsed.tabs);
+  tabsData.forEach(t=>(t.bars||[]).forEach(b=>(b.slots||[]).forEach(s=>{if(typeof s.tag!=='string')s.tag=''})));
   activeTab=tabsData.length?0:-1;barsData=activeTab>=0?tabsData[0].bars:[];
   selectedBar=barsData.length?0:-1;selectedSlot=-1;
   persist();renderAll();
@@ -295,7 +296,7 @@ function calcDropIndex(row,x){
 function swapSlots(from,to){
   const a=barsData[from.bIdx]?.slots?.[from.sIdx],b=barsData[to.bIdx]?.slots?.[to.sIdx];
   if(!a||!b)return;
-  for(const k of['name','icon','desc','macro']){const tmp=a[k]||'';a[k]=b[k]||'';b[k]=tmp}
+  for(const k of['name','tag','icon','desc','macro']){const tmp=a[k]||'';a[k]=b[k]||'';b[k]=tmp}
   selectedBar=to.bIdx;selectedSlot=to.sIdx;dragSrc=null;
   persist();renderBars();updateInspector();showToast(`Intercambiado a tecla [${b.key}]`);
 }
@@ -359,7 +360,7 @@ function saveBarFromModal(){
     showToast(`Barra actualizada: ${label}`);
   }else{
     const keys=SLOT_PRESETS[$('barInitialSlotsSelect').value]||[];
-    const slots=keys.map(key=>({key,name:'Sin asignar',icon:'',desc:'',macro:''}));
+    const slots=keys.map(key=>({key,name:'Sin asignar',tag:'',icon:'',desc:'',macro:''}));
     barsData.push({id:uid('bar'),title,badge,subtitle,cols:12,rows:1,slots});
     selectedBar=barsData.length-1;selectedSlot=-1;
     showToast(`Barra creada: ${label}`);
@@ -385,7 +386,7 @@ function createSlotInBar(bIdx){
   const bar=barsData[bIdx];if(!bar)return;
   bar.slots??=[];
   const idx=bar.slots.length;
-  bar.slots.push({key:KEY_SEQ[idx]??String(idx+1),name:'Sin asignar',icon:'',desc:'',macro:''});
+  bar.slots.push({key:KEY_SEQ[idx]??String(idx+1),name:'Sin asignar',tag:'',icon:'',desc:'',macro:''});
   selectedBar=bIdx;persist();refreshSelectionUi();showToast(`Slot creado en ${barLabel(bar,bIdx)}`);
 }
 
@@ -411,8 +412,9 @@ function renderBars(){
   const frag=document.createDocumentFragment();
   barsData.forEach((bar,bIdx)=>{
     const {badge='',title='',subtitle='',slots=[]}=bar,isSelBar=bIdx===selectedBar;
+    const hasHeader=Boolean(badge||title||subtitle);
     const wrapper=document.createElement('div');
-    wrapper.className=`wow-bar-frame rounded-xl p-3 sm:p-3.5 transition-colors${isSelBar?' bar-selected':''}`;
+    wrapper.className=`wow-bar-frame rounded-xl ${hasHeader?'p-3 sm:p-3.5 pb-2 sm:pb-2.5':'p-3 sm:p-3.5'} transition-colors${isSelBar?' bar-selected':''}`;
     wrapper.addEventListener('click',()=>{if(selectedBar!==bIdx||selectedSlot!==-1){selectedBar=bIdx;selectedSlot=-1;refreshSelectionUi()}});
     wrapper.addEventListener('dragover',e=>{
       if(!dragSrc)return;
@@ -429,7 +431,7 @@ function renderBars(){
       const row=wrapper.querySelector('.wow-slots-row'),idx=row?calcDropIndex(row,e.clientX):0;
       clearDragIndicators();moveSlotToBar(dragSrc,bIdx,idx);
     });
-    if(badge||title||subtitle){
+    if(hasHeader){
       const head=document.createElement('div');head.className='wow-bar-header';
       if(badge){const sp=document.createElement('span');sp.className=`px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${BADGE_CLS}`;sp.textContent=badge;head.append(sp)}
       if(title){const h2=document.createElement('h2');h2.className='font-wow text-xs sm:text-sm font-bold text-slate-100 tracking-wide leading-snug';h2.textContent=title;head.append(h2)}
@@ -437,22 +439,37 @@ function renderBars(){
       wrapper.append(head);
     }
     const row=document.createElement('div');row.className='wow-slots-row';
-    if(!slots.length){
-      const empty=document.createElement('div');empty.className='w-full py-3 px-4 rounded-lg border border-dashed border-slate-700/80 text-center text-[11px] text-slate-400';
-      empty.textContent='Esta barra no tiene slots. Selecciona "Crear slot" en el inspector para agregar uno.';row.append(empty);
-    }else{
+    if(slots.length){
       slots.forEach((slot,sIdx)=>{
-        const desc=slot.desc||'',match=!query||[slot.name,slot.key,desc].some(v=>v.toLowerCase().includes(query));
+        const desc=slot.desc||'',tagText=(slot.tag||'').trim();
+        const match=!query||[slot.name,tagText,slot.key,desc].some(v=>v.toLowerCase().includes(query));
         const el=document.createElement('div');
         el.className=`wow-slot group${isSelBar&&sIdx===selectedSlot?' selected':''}${!match?' opacity-25 grayscale':''}`;
-        el.draggable=true;el.title=`[${slot.key}] ${slot.name}${desc?` — ${desc}`:''}`;
+        el.draggable=true;
+        const titleParts=[];
+        if(slot.key)titleParts.push(`[${slot.key}]`);
+        if(slot.name)titleParts.push(slot.name);
+        if(tagText)titleParts.push(`(${tagText})`);
+        if(desc)titleParts.push(`— ${desc}`);
+        el.title=titleParts.join(' ');
         const img=Object.assign(document.createElement('img'),{src:iconUrl(slot.icon,slot.key),alt:slot.name,className:'w-full h-full object-cover pointer-events-none'});
         img.addEventListener('error',()=>img.src=keyIcon(slot.key),{once:true});
-        const gloss=document.createElement('div');gloss.className='wow-icon-gloss';
-        const keySpan=document.createElement('span');keySpan.className='absolute top-0.5 right-1 font-mono font-bold text-[10px] sm:text-[11px] text-white wow-key-text tracking-tighter pointer-events-none';keySpan.textContent=slot.key;
-        const labelWrap=document.createElement('div');labelWrap.className='absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/75 to-transparent pt-3 pb-0.5 px-1 pointer-events-none';
-        const labelP=document.createElement('p');labelP.className='text-[9px] leading-tight text-slate-200 font-medium truncate text-center';labelP.textContent=slot.name;
-        labelWrap.append(labelP);el.append(img,gloss,keySpan,labelWrap);
+        el.append(img);
+        if(slot.key&&(slot.icon||'').trim()){
+          const keySpan=document.createElement('span');
+          keySpan.className='absolute top-0.5 right-1 font-mono font-bold text-[12px] sm:text-[14px] text-white wow-key-text tracking-tighter pointer-events-none';
+          keySpan.textContent=slot.key;
+          el.append(keySpan);
+        }
+        if(tagText){
+          const labelWrap=document.createElement('div');
+          labelWrap.className='absolute inset-x-0 bottom-0 bg-black/80 py-0.5 px-1 pointer-events-none';
+          const labelP=document.createElement('p');
+          labelP.className='text-[9px] leading-tight text-slate-100 font-medium truncate text-center';
+          labelP.textContent=tagText;
+          labelWrap.append(labelP);
+          el.append(labelWrap);
+        }
         el.addEventListener('click',e=>{e.stopPropagation();selectedBar=bIdx;selectedSlot=sIdx;refreshSelectionUi()});
         el.addEventListener('dragstart',e=>{e.stopPropagation();dragSrc={bIdx,sIdx};e.dataTransfer.effectAllowed='move';el.classList.add('opacity-50')});
         el.addEventListener('dragend',()=>{el.classList.remove('opacity-50');clearDragIndicators();dragSrc=null});
@@ -472,7 +489,7 @@ function setKeyEditMode(active){
   $('inspKeyBadge').classList.toggle('hidden',isEditingKey);
   $('inspKeyInput').classList.toggle('hidden',!isEditingKey);
   if(isEditingKey){
-    $('inspKeyInput').value=currentSlot().key;
+    $('inspKeyInput').value=currentSlot().key||'';
     $('inspKeyInput').focus();
     $('inspKeyInput').select();
   }
@@ -497,6 +514,7 @@ function updateInspector(){
   $('inspIconBtn').disabled=!hasSlot;
   $('inspKeyBadge').disabled=!hasSlot;
   $('inspTitle').classList.toggle('hidden',!hasSlot);
+  $('inspTag').classList.toggle('hidden',!hasSlot);
   $('inspTitleStatic').classList.toggle('hidden',hasSlot);
   $('inspKeyBadge').classList.toggle('hidden',isEditingKey);
   $('inspKeyInput').classList.toggle('hidden',!isEditingKey);
@@ -508,37 +526,40 @@ function updateInspector(){
   $('dupOrCreateSlotText').textContent=useCreate?'Crear slot':'Duplicar';
   btn.className=`px-3 py-1.5 rounded-lg text-xs font-semibold ${useCreate?'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40':'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600'} disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1.5 cursor-pointer`;
   if(!hasSlot){
-    $('inspIcon').src=keyIcon('?');$('inspKeyBadge').textContent='—';
-    $('inspTitleStatic').textContent=bar?(barEmpty?'Barra vacía':'Barra seleccionada'):'Sin slot';
-    $('inspBarName').textContent=bar?barLabel(bar,selectedBar):(activeTab>=0?'Sin barras':'Sin pestaña');
-    $('inspectorEmptyMsg').textContent=bar?(barEmpty?'La barra está vacía. Pulsa "Crear slot" para añadir uno.':'Barra seleccionada sin slot concreto. Pulsa "Crear slot" o elige un slot.'):'No hay ningún slot seleccionado.';
+    $('inspIcon').src=keyIcon('');
+    $('inspKeyBadge').textContent='—';
+    $('inspTitleStatic').textContent=bar?'Barra (No es un slot)':(activeTab>=0?'Sin Barras':'Sin Pestañas');
+    $('inspBarName').textContent=bar?barLabel(bar,selectedBar):(activeTab>=0?'Cree almenos una barra':'Primero, cree almenos una pestaña');
+    $('inspectorEmptyMsg').textContent=bar?(barEmpty?'Barra sin slots. Puedes pulsar en "Crear slot" si deseas agregar uno.':'Barra seleccionada sin slot concreto. Pulsa "Crear slot" o elige un slot.'):'No hay nada seleccionado.';
     return;
   }
   $('inspIcon').src=iconUrl(slot.icon,slot.key);
-  $('inspKeyBadge').textContent=slot.key;
-  if(!isEditingKey)$('inspKeyInput').value=slot.key;
-  $('inspTitle').value=slot.name;
+  $('inspKeyBadge').textContent=slot.key||'—';
+  if(!isEditingKey)$('inspKeyInput').value=slot.key||'';
+  $('inspTitle').value=slot.name??'';
+  $('inspTag').value=slot.tag??'';
   $('inspBarName').textContent=barLabel(bar,selectedBar);
   if(!isIconPopoverOpen)$('inspIconInput').value=slot.icon||'';
   $('editDesc').value=slot.desc||'';$('editMacro').value=slot.macro||'';
 }
 
-function updateSelectedSlot(){
+function updateSelectedSlot(notify=false){
   const slot=currentSlot();if(!slot)return;
-  const nextKey=isEditingKey?$('inspKeyInput').value:slot.key;
+  const nextKey=isEditingKey?$('inspKeyInput').value:(slot.key||'');
   const nextName=$('inspTitle').value||'Sin asignar';
+  const nextTag=$('inspTag').value||'';
   const nextIcon=isIconPopoverOpen?$('inspIconInput').value:(slot.icon||'');
   Object.assign(slot,{
     key:nextKey,
     name:nextName,
+    tag:nextTag,
     icon:nextIcon,
     desc:$('editDesc').value,
     macro:$('editMacro').value
   });
   $('inspIcon').src=iconUrl(slot.icon,slot.key);
   $('inspKeyBadge').textContent=slot.key||'—';
-  persist();renderBars();
-  const ind=$('saveIndicator');ind.classList.remove('opacity-0');clearTimeout(saveTimer);saveTimer=setTimeout(()=>ind.classList.add('opacity-0'),1400);
+  persist(notify);renderBars();
 }
 
 function downloadJsonFile(){
@@ -595,9 +616,9 @@ $('inspIconBtn').addEventListener('click',e=>{
   if(!currentSlot())return;
   setIconPopoverState(!isIconPopoverOpen);
 });
-$('inspIconInput').addEventListener('input',updateSelectedSlot);
+$('inspIconInput').addEventListener('input',()=>updateSelectedSlot());
 $('inspIconInput').addEventListener('keydown',e=>{
-  if(e.key==='Enter'){e.preventDefault();updateSelectedSlot();setIconPopoverState(false)}
+  if(e.key==='Enter'){e.preventDefault();updateSelectedSlot(true);setIconPopoverState(false)}
   if(e.key==='Escape'){e.stopPropagation();setIconPopoverState(false)}
 });
 
@@ -606,23 +627,24 @@ $('inspKeyBadge').addEventListener('click',e=>{
   if(!currentSlot())return;
   setKeyEditMode(true);
 });
-$('inspKeyInput').addEventListener('input',updateSelectedSlot);
-$('inspKeyInput').addEventListener('blur',()=>{updateSelectedSlot();setKeyEditMode(false)});
+$('inspKeyInput').addEventListener('input',()=>updateSelectedSlot());
+$('inspKeyInput').addEventListener('blur',()=>{updateSelectedSlot(true);setKeyEditMode(false)});
 $('inspKeyInput').addEventListener('keydown',e=>{
-  if(e.key==='Enter'){e.preventDefault();updateSelectedSlot();setKeyEditMode(false)}
+  if(e.key==='Enter'){e.preventDefault();updateSelectedSlot(true);setKeyEditMode(false)}
   if(e.key==='Escape'){e.stopPropagation();setKeyEditMode(false)}
 });
 
-$('inspTitle').addEventListener('input',updateSelectedSlot);
-['editDesc','editMacro'].forEach(id=>$(id).addEventListener('input',updateSelectedSlot));
+$('inspTitle').addEventListener('input',()=>updateSelectedSlot());
+$('inspTag').addEventListener('input',()=>updateSelectedSlot());
+['editDesc','editMacro'].forEach(id=>$(id).addEventListener('input',()=>updateSelectedSlot()));
 
 document.addEventListener('click',e=>{
   if(isIconPopoverOpen&&!$('iconPopover').contains(e.target)&&!$('inspIconBtn').contains(e.target)){
-    updateSelectedSlot();
+    updateSelectedSlot(true);
     setIconPopoverState(false);
   }
   if(isEditingKey&&!$('inspKeyInput').contains(e.target)&&!$('inspKeyBadge').contains(e.target)){
-    updateSelectedSlot();
+    updateSelectedSlot(true);
     setKeyEditMode(false);
   }
 });
