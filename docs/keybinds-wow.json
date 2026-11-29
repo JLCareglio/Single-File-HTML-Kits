@@ -3,14 +3,32 @@
     {
       "id": "tab_1795896970453_0y7z",
       "name": "KeyBinds Universales",
-      "longName": "Plantilla con los mejores KeyBinds para usar en cualquier clase basados en este documento:\nhttps://gist.github.com/JLCareglio/1b87ae45f609c434edb2f91ffa2bc63e",
+      "longName": "Plantilla con los mejores KeyBinds para usar en cualquier clase",
       "icon": "classic_temp",
       "bars": [
+        {
+          "id": "bar_1795954905116_w87f",
+          "title": "Atajos creados usando como referencia al documento: *KEYBINDS: Matriz de Dominio Táctico & Ergonómico*",
+          "badge": "⛲ FUENTE",
+          "subtitle": "🔗 Link: https://gist.github.com/JLCareglio/1b87ae45f609c434edb2f91ffa2bc63e",
+          "cols": 12,
+          "rows": 1,
+          "slots": []
+        },
+        {
+          "id": "bar_1795949608263_mwj3",
+          "title": "",
+          "badge": "",
+          "subtitle": "",
+          "cols": 12,
+          "rows": 1,
+          "slots": []
+        },
         {
           "id": "bar_1795897075662_grpl",
           "title": "Barra Principal",
           "badge": "ESTÁNDAR",
-          "subtitle": "Teclas Q-E-R-F-C-2-3 | Ratón (MwU/MwD/M4/M5)",
+          "subtitle": "Teclas: Q-E-R-F-C-2-3 | Ratón: MwU-MwD-M3-M4-M5",
           "cols": 12,
           "rows": 1,
           "slots": [
@@ -116,7 +134,7 @@
           "id": "bar_1795897089422_f0y4",
           "title": "Barra Principal",
           "badge": "FORMA / POSTURA",
-          "subtitle": "Mismos atajos pero para otras habilidades en otra forma o postura (ej: sigilo)",
+          "subtitle": "Mismos atajos pero para otras habilidades en otra forma o postura (ej: sigilo, forma de oso, postura defensiva, etc.)",
           "cols": 12,
           "rows": 1,
           "slots": [
@@ -219,7 +237,7 @@
           ]
         },
         {
-          "id": "bar_1795949608263_mwj3",
+          "id": "bar_1795956544060_hl8u",
           "title": "",
           "badge": "",
           "subtitle": "",
@@ -235,22 +253,6 @@
           "cols": 12,
           "rows": 1,
           "slots": [
-            {
-              "key": "V",
-              "name": "Sin asignar",
-              "icon": "",
-              "desc": "",
-              "macro": "",
-              "tag": ""
-            },
-            {
-              "key": "X",
-              "name": "Sin asignar",
-              "icon": "",
-              "desc": "",
-              "macro": "",
-              "tag": ""
-            },
             {
               "key": "sQ",
               "name": "Sin asignar",
@@ -285,6 +287,22 @@
             },
             {
               "key": "sC",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": "",
+              "tag": ""
+            },
+            {
+              "key": "X",
+              "name": "Sin asignar",
+              "icon": "",
+              "desc": "",
+              "macro": "",
+              "tag": ""
+            },
+            {
+              "key": "V",
               "name": "Sin asignar",
               "icon": "",
               "desc": "",
@@ -342,7 +360,7 @@
           "rows": 1,
           "slots": [
             {
-              "key": "sV",
+              "key": "sX",
               "name": "Sin asignar",
               "icon": "",
               "desc": "",
@@ -350,7 +368,7 @@
               "tag": ""
             },
             {
-              "key": "sX",
+              "key": "sV",
               "name": "Sin asignar",
               "icon": "",
               "desc": "",
@@ -441,7 +459,7 @@
         },
         {
           "id": "bar_1795897202494_1dt6",
-          "title": "Para poner en tu Barra Extra",
+          "title": "Barra Extra",
           "badge": "EXTRA",
           "subtitle": "Teclas Adicionales (Menor velocidad / Mayor tensión)",
           "cols": 12,
