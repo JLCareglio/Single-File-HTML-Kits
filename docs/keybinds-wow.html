@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],wow:['Rajdhani', 'Inter', 'sans-serif'],mono:['JetBrains Mono','monospace']},colors:{wow:{gold:'#FFD100',rogue:'#FFF569',panel:'#121318',border:'#3a3222',slot:'#0b0c0f'}}}}}</script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],wow:['Rajdhani','Inter','sans-serif'],mono:['JetBrains Mono','monospace']},colors:{wow:{gold:'#FFD100',rogue:'#FFF569',panel:'#121318',border:'#3a3222',slot:'#0b0c0f'}}}}}</script>
 <style>
 :root{--wow-bg:#0c0e12;--slot-size:46px;--slot-gap:6px}
 @media (min-width:640px){:root{--slot-size:56px;--slot-gap:8px}}
@@ -27,7 +27,9 @@ body{background-color:var(--wow-bg);background-image:radial-gradient(circle at 5
 .wow-slot.drag-over{border-color:#38bdf8;box-shadow:0 0 18px rgba(56,189,248,.8)}
 .wow-slot.drop-before{margin-left:14px;border-left:3px solid #38bdf8}
 .wow-key-text{text-shadow:-1.5px -1.5px 0 #000,1.5px -1.5px 0 #000,-1.5px 1.5px 0 #000,1.5px 1.5px 0 #000,0 2px 3px rgba(0,0,0,.95)}
+.wow-tag-text{text-shadow:-1.25px -1.25px 0 #000,1.25px -1.25px 0 #000,-1.25px 1.25px 0 #000,1.25px 1.25px 0 #000,0 1.5px 2px rgba(0,0,0,.95)}
 .wow-tooltip{background:rgba(11,13,23,.96);border:1.5px solid #6b614d;box-shadow:0 12px 32px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.08);backdrop-filter:blur(8px)}
+textarea.auto-grow{field-sizing:content;resize:vertical}
 .tab-btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:8px;border:1px solid rgba(51,65,85,.8);background:#0d1015;color:#cbd5e1;font-size:13px;font-weight:700;letter-spacing:.025em;cursor:pointer;transition:all .15s ease}
 .tab-btn:hover{color:#fff;border-color:rgba(245,158,11,.5)}
 .tab-btn .tab-icon{position:relative;width:44px;height:44px;margin-left:-10px;margin-top:-12px;margin-bottom:-12px;border-radius:8px;border:2px solid #475569;background:#050608;overflow:hidden;flex-shrink:0;box-shadow:0 4px 10px rgba(0,0,0,.85);transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
@@ -57,7 +59,7 @@ body{background-color:var(--wow-bg);background-image:radial-gradient(circle at 5
 </div>
 </header>
 
-<main class="w-full flex-1 flex flex-col lg:flex-row lg:items-start gap-6 min-w-0">
+<main id="mainWorkspace" class="w-full flex-1 flex flex-col lg:flex-row lg:items-start gap-6 min-w-0">
 <section class="flex-1 flex flex-col gap-3.5 min-w-0">
 <div class="bg-[#151921]/80 border border-[#3a3222]/80 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 shadow-lg">
 <div class="relative flex-1 min-w-[100px]"><i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i><input type="text" id="searchInput" placeholder="Buscar hechizo, etiqueta o tecla..." class="w-full bg-slate-900/90 border border-slate-700/80 focus:border-amber-400 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 outline-none transition"></div>
@@ -73,10 +75,10 @@ body{background-color:var(--wow-bg);background-image:radial-gradient(circle at 5
 </section>
 
 <aside class="w-full lg:w-96 flex-shrink-0 flex flex-col gap-4 min-w-0">
-<div id="inspectorPanel" class="wow-tooltip rounded-xl p-5 flex flex-col gap-4 lg:sticky lg:top-6">
+<div id="inspectorPanel" class="wow-tooltip rounded-xl p-5 flex flex-col gap-4 lg:sticky lg:top-6 will-change-transform">
 <div class="bg-slate-950/75 -mx-5 -mt-5 px-5 py-3 rounded-t-xl border-b border-slate-800 flex items-center justify-between gap-2">
 <button id="deleteSlotBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/40 disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-trash-can"></i>Eliminar slot</button>
-<button id="duplicateOrCreateSlotBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1.5 cursor-pointer"><i id="dupOrCreateSlotIcon" class="fa-regular fa-clone"></i><span id="dupOrCreateSlotText">Duplicar</span></button>
+<button id="slotActionBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1.5 cursor-pointer"><i id="slotActionIcon" class="fa-regular fa-clone"></i><span id="slotActionText">Duplicar</span></button>
 </div>
 
 <div id="inspectorHeader" class="border-b border-slate-800 pb-3.5 flex flex-col gap-2">
@@ -87,10 +89,8 @@ body{background-color:var(--wow-bg);background-image:radial-gradient(circle at 5
 </button>
 <div class="flex-1 min-w-0 flex flex-col gap-1">
 <div class="flex items-center gap-1.5 min-h-[22px] min-w-0">
-<div id="keySlotHost" class="inline-flex items-center flex-shrink-0">
-<button id="inspKeyBadge" type="button" title="Clic para editar atajo" class="min-w-[28px] px-2 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 font-mono font-bold text-xs text-center cursor-pointer transition">—</button>
-<input type="text" id="inspKeyInput" aria-label="Atajo (Tecla)" placeholder="Q, sMwU" maxlength="10" class="hidden w-16 bg-slate-900 border border-amber-400 rounded px-1.5 py-0.5 text-xs font-mono font-bold text-amber-300 outline-none">
-</div>
+<button id="inspKeyBadge" type="button" title="Clic para editar atajo" class="min-w-[28px] px-2 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 font-mono font-bold text-xs text-center cursor-pointer transition flex-shrink-0">—</button>
+<input type="text" id="inspKeyInput" aria-label="Atajo (Tecla)" placeholder="Q, sMwU" maxlength="10" class="hidden w-16 bg-slate-900 border border-amber-400 rounded px-1.5 py-0.5 text-xs font-mono font-bold text-amber-300 outline-none flex-shrink-0">
 <input type="text" id="inspTitle" aria-label="Habilidad / Acción" placeholder="Nombre de habilidad o acción" class="hidden min-w-0 flex-1 bg-slate-950/60 hover:bg-slate-900/80 focus:bg-slate-900 border border-slate-800/90 hover:border-slate-700 focus:border-amber-400 rounded px-2 py-0.5 font-wow text-xs font-bold text-white outline-none transition">
 </div>
 <h2 id="inspTitleStatic" class="font-wow text-sm font-bold text-white leading-tight break-words">Sin slot</h2>
@@ -109,8 +109,13 @@ body{background-color:var(--wow-bg);background-image:radial-gradient(circle at 5
 </div>
 
 <div id="inspectorFields" class="flex flex-col gap-4 hidden">
-<div><label for="editDesc" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Función y Nota Táctica</label><textarea id="editDesc" rows="3" placeholder="Escribe la función o nota táctica..." class="w-full bg-slate-950/80 border border-slate-800/90 focus:border-amber-400 rounded-lg p-3 text-xs text-slate-200 leading-relaxed outline-none resize-none transition"></textarea></div>
-<div><div class="flex items-center justify-between mb-1"><label for="editMacro" class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Macro Recomendada</label><button id="copyMacroBtn" type="button" class="text-[11px] text-sky-400 hover:text-sky-300 flex items-center gap-1 cursor-pointer"><i class="fa-regular fa-copy"></i>Copiar macro</button></div><textarea id="editMacro" rows="4" placeholder="#showtooltip&#10;/cast ..." class="w-full bg-black/90 border border-amber-500/30 focus:border-amber-400 rounded-lg p-2.5 text-[11px] font-mono text-emerald-300 outline-none resize-y transition"></textarea></div>
+<div>
+<div class="flex items-center justify-between mb-1">
+<label for="editMacro" class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Macro / Nota</label>
+<button id="copyMacroBtn" type="button" class="text-[11px] text-sky-400 hover:text-sky-300 flex items-center gap-1 cursor-pointer"><i class="fa-regular fa-copy"></i>Copiar</button>
+</div>
+<textarea id="editMacro" rows="6" placeholder="#showtooltip&#10;/cast ..." class="auto-grow w-full bg-black/90 border border-amber-500/30 focus:border-amber-400 rounded-lg p-2.5 text-[11px] font-mono text-emerald-300 outline-none transition"></textarea>
+</div>
 </div>
 
 <div id="inspectorEmpty" class="text-center py-4 text-xs text-slate-400 flex flex-col items-center gap-2">
@@ -126,7 +131,7 @@ body{background-color:var(--wow-bg);background-image:radial-gradient(circle at 5
 <div class="flex items-center justify-between border-b border-slate-800 pb-3"><h3 class="font-wow text-lg font-bold text-[#FFF569] flex items-center gap-2"><i class="fa-solid fa-layer-group text-amber-400"></i><span id="tabModalTitleText">Configurar Pestaña</span></h3><button id="closeTabModalBtn" type="button" class="text-slate-400 hover:text-white p-1 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button></div>
 <div class="flex flex-col gap-3">
 <div><label for="tabNameInput" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Nombre corto</label><input type="text" id="tabNameInput" placeholder="ej: Mago Fuego" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-3 py-2 text-xs text-white outline-none"></div>
-<div><label for="tabLongNameInput" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Título largo / Descripción</label><textarea id="tabLongNameInput" rows="1" placeholder="ej: MAGO FUEGO — M+ / RAID" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-3 py-2 text-xs text-amber-200 outline-none"></textarea></div>
+<div><label for="tabLongNameInput" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Nombre Largo / Descripción</label><textarea id="tabLongNameInput" rows="3" placeholder="ej: MAGO FUEGO — M+ / RAID" class="auto-grow w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-3 py-2 text-xs text-amber-200 outline-none"></textarea></div>
 <div><label for="tabIconInput" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Icono (nombre o URL)</label><input type="text" id="tabIconInput" placeholder="ej: classicon_mage" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-3 py-2 text-xs font-mono text-slate-300 outline-none"></div>
 </div>
 <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-800"><button id="cancelTabModalBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition cursor-pointer">Cancelar</button><button id="saveTabModalBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-black transition shadow-lg shadow-amber-500/20 cursor-pointer">Guardar pestaña</button></div>
@@ -137,7 +142,7 @@ body{background-color:var(--wow-bg);background-image:radial-gradient(circle at 5
 <div class="wow-tooltip rounded-2xl max-w-lg w-full p-6 flex flex-col gap-4 border-2 border-amber-500/40">
 <div class="flex items-center justify-between border-b border-slate-800 pb-3"><h3 class="font-wow text-lg font-bold text-[#FFF569] flex items-center gap-2"><i class="fa-solid fa-bars-staggered text-amber-400"></i><span id="barModalTitleText">Configurar Barra</span></h3><button id="closeBarModalBtn" type="button" class="text-slate-400 hover:text-white p-1 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button></div>
 <div class="flex flex-col gap-3">
-<div><label for="barTitleInput" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Título de la Barra (opcional)</label><input type="text" id="barTitleInput" placeholder="Vacío para ahorrar espacio" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-3 py-2 text-xs text-white outline-none"></div>
+<div><label for="barTitleInput" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Título / Nota</label><textarea id="barTitleInput" rows="3" placeholder="Vacío para ahorrar espacio" class="auto-grow w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-3 py-2 text-xs text-white outline-none"></textarea></div>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
 <div><label for="barBadgeInput" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Insignia / Badge</label><input type="text" id="barBadgeInput" placeholder="ej: PRINCIPAL" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-3 py-2 text-xs font-mono text-amber-300 outline-none"></div>
 <div><label for="barSubtitleInput" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Subtítulo / Nota</label><input type="text" id="barSubtitleInput" placeholder="ej: Rotación base" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-3 py-2 text-xs text-slate-200 outline-none"></div>
@@ -177,45 +182,112 @@ body{background-color:var(--wow-bg);background-image:radial-gradient(circle at 5
 <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none"><div class="bg-slate-900 border border-amber-400/60 text-amber-200 px-4 py-2.5 rounded-xl shadow-2xl text-xs font-medium flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i><span id="toastMsg">Acción completada</span></div></div>
 
 <script>
-const JSON_FILE='./keybinds-wow.json',STORAGE_KEY='wow_keybinds_crud_v1',BADGE_CLS='bg-amber-500/15 text-amber-300 border-amber-500/40',KEY_SEQ=['1','2','3','4','5','6','7','8','9','0','-','='],SLOT_PRESETS={empty0:[],numsRow:['1','2','3','4','5','6','7','8','9','0','-','='],fKeys:['F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','F11','F12'],mouseExtra:['MD','MU','M3','M4','M5'],wasdWide:['Q','E','R','T','Y','S','F','G','Z','X','C','V'],wasdCore:['1','2','3','4','Q','E','R','T','F','G','C','V']};
-let tabsData=[],activeTab=-1,barsData=[],selectedBar=-1,selectedSlot=-1,editTabIdx=null,editBarIdx=null,dragSrc=null,toastTimer;
-let isEditingKey=false,isIconPopoverOpen=false;
-const $=id=>document.getElementById(id),uid=p=>`${p}_${Date.now()}_${Math.random().toString(36).slice(2,6)}`;
-const keyIcon=l=>{const t=(l||'').trim().slice(0,4);return t?`https://placehold.co/64x64/14161d/FFD100?text=${encodeURIComponent(t)}`:'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'};
-const iconUrl=(n,fb='')=>{const c=(n||'').trim();return!c?keyIcon(fb):c.startsWith('http')?c:`https://wow.zamimg.com/images/wow/icons/large/${c.toLowerCase()}.jpg`};
-const tabTitle=t=>t?.longName||t?.name||'Sin pestañas';
-const barLabel=(b,i)=>b?.title||b?.badge||`Barra ${i+1}`;
+const JSON_FILE='./keybinds-wow.json',STORAGE_KEY='wow_keybinds_v2',BADGE_CLS='bg-amber-500/15 text-amber-300 border-amber-500/40';
+const KEY_SEQ=['1','2','3','4','5','6','7','8','9','0','-','='];
+const SLOT_PRESETS={empty0:[],numsRow:[...KEY_SEQ],fKeys:['F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','F11','F12'],mouseExtra:['MD','MU','M3','M4','M5'],wasdWide:['Q','E','R','T','Y','S','F','G','Z','X','C','V'],wasdCore:['1','2','3','4','Q','E','R','T','F','G','C','V']};
+let tabsData=[],activeTab=-1,barsData=[],selectedBar=-1,selectedSlot=-1,editTabIdx=null,editBarIdx=null,dragSrc=null,toastTimer,scrollRaf=0;
+let editingKey=false,iconPopoverOpen=false;
+const $=id=>document.getElementById(id);
+const BLANK_IMG='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+const placeholderIcon=label=>{const t=(label||'').trim().slice(0,4);return t?`https://placehold.co/64x64/14161d/FFD100?text=${encodeURIComponent(t)}`:BLANK_IMG};
+const iconUrl=(name,fb='')=>{const c=(name||'').trim();return!c?placeholderIcon(fb):c.startsWith('http')?c:`https://wow.zamimg.com/images/wow/icons/large/${c.toLowerCase()}.jpg`};
+const tabHeading=t=>t?.longName||t?.name||'Sin pestañas';
+const barHeading=(b,i)=>b?.title||b?.badge||`Barra ${i+1}`;
 const currentSlot=()=>selectedSlot>=0?barsData[selectedBar]?.slots?.[selectedSlot]:undefined;
 const toggleModal=(id,show)=>{const m=$(id);m.classList.toggle('hidden',!show);m.classList.toggle('flex',show)};
+const newSlot=(key,name='Sin asignar')=>({key,name,tag:'',icon:'',macro:''});
+
+function uniqueName(base,usedSet,fallback='item'){
+  const root=(base||'').trim()||fallback;
+  if(!usedSet.has(root)){usedSet.add(root);return root}
+  let n=2;
+  while(usedSet.has(`${root} (${n})`))n++;
+  const out=`${root} (${n})`;
+  usedSet.add(out);
+  return out;
+}
+
+function sanitizeData(data){
+  if(!data||typeof data!=='object'||!Array.isArray(data.tabs))throw new Error('JSON inválido: falta "tabs".');
+  const seenTabs=new Set();
+  return data.tabs.map((tab,t)=>{
+    if(!tab||typeof tab!=='object'||!Array.isArray(tab.bars))throw new Error(`Pestaña #${t+1} sin "bars".`);
+    const seenBars=new Set();
+    return{
+      name:uniqueName(tab.name||tab.longName,seenTabs,`Pestaña ${t+1}`),
+      longName:String(tab.longName||''),
+      icon:String(tab.icon||''),
+      bars:tab.bars.map((bar,b)=>{
+        if(!bar||typeof bar!=='object'||!Array.isArray(bar.slots))throw new Error(`Barra #${b+1} sin "slots".`);
+        const rawTitle=String(bar.title||'').trim();
+        return{
+          title:rawTitle?uniqueName(rawTitle,seenBars,rawTitle):'',
+          badge:String(bar.badge||''),
+          subtitle:String(bar.subtitle||''),
+          slots:bar.slots.map((s,i)=>{
+            if(!s||typeof s!=='object'||typeof s.key!=='string'||typeof s.name!=='string')throw new Error(`Slot #${i+1} requiere "key" y "name".`);
+            return{key:s.key,name:s.name,tag:String(s.tag||''),icon:String(s.icon||''),macro:String(s.macro||'')};
+          })
+        };
+      })
+    };
+  });
+}
+
+function formatCompactJson(tabs){
+  const oneLine=obj=>JSON.stringify(obj);
+  const tabLines=tabs.map(tab=>{
+    const meta={name:tab.name,longName:tab.longName,icon:tab.icon};
+    const barLines=(tab.bars||[]).map(bar=>{
+      const slots=bar.slots||[];
+      if(!slots.length){
+        return`  ${JSON.stringify({title:bar.title,badge:bar.badge,subtitle:bar.subtitle,slots:[]})}`;
+      }
+      const barHead={title:bar.title,badge:bar.badge,subtitle:bar.subtitle};
+      const headStr=JSON.stringify(barHead).slice(0,-1);
+      const slotItems=slots.map(s=>`    ${oneLine({key:s.key,name:s.name,tag:s.tag,icon:s.icon,macro:s.macro})}`).join(',\n');
+      return`  ${headStr},"slots":[\n${slotItems}\n  ]}`;
+    });
+    const tabHead=JSON.stringify(meta).slice(0,-1);
+    return`${tabHead},"bars":[\n${barLines.join(',\n')}\n]}`;
+  });
+  return`{"tabs":[${tabLines.join(',')}]}`;
+}
 
 function persist(notify=false){
   if(activeTab>=0&&tabsData[activeTab])tabsData[activeTab].bars=barsData;
-  const json=JSON.stringify({tabs:tabsData},null,2);
+  const json=formatCompactJson(tabsData);
   try{localStorage.setItem(STORAGE_KEY,json)}catch{}
   if(notify)showToast('Guardado');
   return json;
 }
 
-function showToast(msg){const t=$('toast');$('toastMsg').textContent=msg;t.classList.remove('translate-y-20','opacity-0');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add('translate-y-20','opacity-0'),2600)}
+function showToast(msg){
+  const t=$('toast');$('toastMsg').textContent=msg;
+  t.classList.remove('translate-y-20','opacity-0');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add('translate-y-20','opacity-0'),2600);
+}
 
 async function copyText(text,okMsg){
   if(!text.trim())return showToast('No hay contenido para copiar');
   try{await navigator.clipboard.writeText(text)}catch{
-    const ta=Object.assign(document.createElement('textarea'),{value:text});
-    ta.style.cssText='position:fixed;opacity:0';document.body.append(ta);ta.select();document.execCommand?.('copy');ta.remove();
+    const ta=Object.assign(document.createElement('textarea'),{value:text,style:'position:fixed;opacity:0'});
+    document.body.append(ta);ta.select();document.execCommand?.('copy');ta.remove();
   }
   showToast(okMsg);
 }
 
 function normalizeSelection(){
   if(!tabsData.length){activeTab=selectedBar=selectedSlot=-1;barsData=[];return}
-  if(activeTab<0||activeTab>=tabsData.length)activeTab=0;
-  tabsData[activeTab].bars??=[];barsData=tabsData[activeTab].bars;
+  activeTab=Math.max(0,Math.min(activeTab,tabsData.length-1));
+  barsData=tabsData[activeTab].bars??=[];
   if(!barsData.length){selectedBar=selectedSlot=-1;return}
-  if(selectedBar<0||selectedBar>=barsData.length)selectedBar=0;
+  selectedBar=Math.max(0,Math.min(selectedBar,barsData.length-1));
   const slots=barsData[selectedBar].slots??[];
   if(!slots.length||selectedSlot>=slots.length)selectedSlot=-1;
 }
+
+function removeAt(arr,idx){if(idx>=0&&idx<arr.length)arr.splice(idx,1)}
 
 function syncBarModifiers(){
   const hasTab=activeTab>=0&&Boolean(tabsData[activeTab]),hasBar=hasTab&&selectedBar>=0&&Boolean(barsData[selectedBar]);
@@ -225,15 +297,15 @@ function syncBarModifiers(){
   $('editBarBtn').disabled=!hasBar;$('deleteBarBtn').disabled=!hasBar;
 }
 
-function refreshSelectionUi(){renderBars();updateInspector();syncBarModifiers()}
+function refreshSelectionUi(){renderBars();updateInspector();syncBarModifiers();syncInspectorScroll()}
 
 function renderAll(){
   normalizeSelection();
-  const hasTab=activeTab>=0&&tabsData[activeTab],title=hasTab?tabTitle(tabsData[activeTab]):'Sin pestañas';
-  $('tabLongName').textContent=title;
-  document.title=hasTab?`KEYBINDS, MACROS Y ROTACIONES: ${title}`:'KEYBINDS, MACROS Y ROTACIONES';
+  const hasTab=activeTab>=0&&tabsData[activeTab],heading=hasTab?tabHeading(tabsData[activeTab]):'Sin pestañas';
+  $('tabLongName').textContent=heading;
+  document.title=hasTab?`KEYBINDS, MACROS Y ROTACIONES: ${heading}`:'KEYBINDS, MACROS Y ROTACIONES';
   $('editTabBtn').disabled=!hasTab;$('deleteTabBtn').disabled=!hasTab;
-  syncBarModifiers();renderTabs();renderBars();updateInspector();
+  syncBarModifiers();renderTabs();renderBars();updateInspector();syncInspectorScroll();
 }
 
 function renderTabs(){
@@ -241,36 +313,19 @@ function renderTabs(){
   if(!tabsData.length)return nav.replaceChildren();
   const frag=document.createDocumentFragment();
   tabsData.forEach((tab,idx)=>{
-    const label=tab.name||tab.longName||`Pestaña ${idx+1}`,btn=document.createElement('button');
-    btn.type='button';btn.className=`tab-btn${idx===activeTab?' active':''}`;
+    const label=tab.name||tab.longName||`Pestaña ${idx+1}`;
+    const btn=document.createElement('button');btn.type='button';btn.className=`tab-btn${idx===activeTab?' active':''}`;
     const wrap=document.createElement('span');wrap.className='tab-icon';
     const img=Object.assign(document.createElement('img'),{src:iconUrl(tab.icon,label),alt:label});
-    img.addEventListener('error',()=>img.src=keyIcon(label),{once:true});
+    img.addEventListener('error',()=>img.src=placeholderIcon(label),{once:true});
     const span=document.createElement('span');span.textContent=label;
     wrap.append(img);btn.append(wrap,span);frag.append(btn);
   });
   nav.replaceChildren(frag);
 }
 
-function validateData(data){
-  if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('El JSON debe ser un objeto raíz válido.');
-  if(!Array.isArray(data.tabs))throw new Error('Falta el arreglo "tabs".');
-  data.tabs.forEach((tab,t)=>{
-    if(!tab||typeof tab!=='object'||!Array.isArray(tab.bars))throw new Error(`La pestaña #${t+1} no tiene un arreglo "bars" válido.`);
-    tab.bars.forEach((bar,b)=>{
-      if(!bar||typeof bar!=='object'||!Array.isArray(bar.slots))throw new Error(`La barra #${b+1} en "${tab.name||''}" no tiene un arreglo "slots" válido.`);
-      bar.slots.forEach((s,i)=>{
-        if(!s||typeof s!=='object'||typeof s.key!=='string'||typeof s.name!=='string')throw new Error(`El slot #${i+1} en "${bar.title||''}" requiere "key" y "name" como texto.`);
-        if(s.tag!==undefined&&typeof s.tag!=='string')throw new Error(`El slot #${i+1} en "${bar.title||''}" requiere "tag" como texto.`);
-      });
-    });
-  });
-}
-
-function applyProfileData(parsed){
-  validateData(parsed);
-  tabsData=structuredClone(parsed.tabs);
-  tabsData.forEach(t=>(t.bars||[]).forEach(b=>(b.slots||[]).forEach(s=>{if(typeof s.tag!=='string')s.tag=''})));
+function applyProfileData(raw){
+  tabsData=sanitizeData(raw);
   activeTab=tabsData.length?0:-1;barsData=activeTab>=0?tabsData[0].bars:[];
   selectedBar=barsData.length?0:-1;selectedSlot=-1;
   persist();renderAll();
@@ -278,7 +333,9 @@ function applyProfileData(parsed){
 
 async function initData(){
   try{const saved=localStorage.getItem(STORAGE_KEY);if(saved){applyProfileData(JSON.parse(saved));showToast('Configuración restaurada');return}}catch{}
-  try{const res=await fetch(`${JSON_FILE}?t=${Date.now()}`,{cache:'no-store'});if(res.ok){applyProfileData(JSON.parse(await res.text()));showToast('keybinds-wow.json cargado');return}}catch{}
+  if(location.protocol!=='file:'){
+    try{const res=await fetch(`${JSON_FILE}?t=${Date.now()}`,{cache:'no-store'});if(res.ok){applyProfileData(JSON.parse(await res.text()));showToast('keybinds-wow.json cargado');return}}catch{}
+  }
   renderAll();
 }
 
@@ -296,7 +353,7 @@ function calcDropIndex(row,x){
 function swapSlots(from,to){
   const a=barsData[from.bIdx]?.slots?.[from.sIdx],b=barsData[to.bIdx]?.slots?.[to.sIdx];
   if(!a||!b)return;
-  for(const k of['name','tag','icon','desc','macro']){const tmp=a[k]||'';a[k]=b[k]||'';b[k]=tmp}
+  for(const k of['name','tag','icon','macro'])[a[k],b[k]]=[b[k]||'',a[k]||''];
   selectedBar=to.bIdx;selectedSlot=to.sIdx;dragSrc=null;
   persist();renderBars();updateInspector();showToast(`Intercambiado a tecla [${b.key}]`);
 }
@@ -310,7 +367,7 @@ function moveSlotToBar(from,toBIdx,rawIdx){
   if(from.bIdx===toBIdx&&from.sIdx<rawIdx)idx=Math.max(0,idx-1);
   dst.slots.splice(idx,0,moved);
   selectedBar=toBIdx;selectedSlot=idx;dragSrc=null;
-  persist();refreshSelectionUi();showToast(`Movido a ${barLabel(dst,toBIdx)} [${moved.key}]`);
+  persist();refreshSelectionUi();showToast(`Movido a ${barHeading(dst,toBIdx)} [${moved.key}]`);
 }
 
 function openTabModal(idx=null){
@@ -321,13 +378,14 @@ function openTabModal(idx=null){
 }
 
 function saveTabFromModal(){
-  const name=$('tabNameInput').value.trim()||(editTabIdx!==null?tabsData[editTabIdx].name:`Pestaña ${tabsData.length+1}`);
+  const used=new Set(tabsData.filter((_,i)=>i!==editTabIdx).map(t=>t.name));
+  const name=uniqueName($('tabNameInput').value||(editTabIdx!==null?tabsData[editTabIdx].name:''),used,`Pestaña ${tabsData.length+1}`);
   const longName=$('tabLongNameInput').value.trim()||name.toUpperCase(),icon=$('tabIconInput').value.trim();
   if(editTabIdx!==null&&tabsData[editTabIdx]){
     Object.assign(tabsData[editTabIdx],{name,longName,icon});activeTab=editTabIdx;
     showToast(`Pestaña actualizada: ${longName}`);
   }else{
-    tabsData.push({id:uid('tab'),name,longName,icon,bars:[]});
+    tabsData.push({name,longName,icon,bars:[]});
     activeTab=tabsData.length-1;barsData=tabsData[activeTab].bars;selectedBar=selectedSlot=-1;
     showToast(`Pestaña creada: ${longName}`);
   }
@@ -335,10 +393,9 @@ function saveTabFromModal(){
 }
 
 function deleteCurrentTab(){
-  if(activeTab<0||!tabsData[activeTab])return;
-  tabsData.splice(activeTab,1);
-  if(!tabsData.length){activeTab=selectedBar=selectedSlot=-1;barsData=[]}
-  else{activeTab=Math.min(activeTab,tabsData.length-1);barsData=tabsData[activeTab].bars??[];selectedBar=barsData.length?0:-1;selectedSlot=-1}
+  removeAt(tabsData,activeTab);
+  activeTab=tabsData.length?Math.min(activeTab,tabsData.length-1):-1;
+  selectedSlot=-1;
   persist();renderAll();showToast('Pestaña eliminada');
 }
 
@@ -353,15 +410,16 @@ function openBarModal(idx=null){
 
 function saveBarFromModal(){
   if(activeTab<0||!tabsData[activeTab])return;
-  const title=$('barTitleInput').value.trim(),badge=$('barBadgeInput').value.trim(),subtitle=$('barSubtitleInput').value.trim();
-  const label=barLabel({title,badge,subtitle},barsData.length);
+  const used=new Set(barsData.filter((_,i)=>i!==editBarIdx).map(b=>b.title).filter(Boolean));
+  const rawTitle=$('barTitleInput').value.trim(),badge=$('barBadgeInput').value.trim(),subtitle=$('barSubtitleInput').value.trim();
+  const title=rawTitle?uniqueName(rawTitle,used,rawTitle):'';
+  const label=barHeading({title,badge},barsData.length);
   if(editBarIdx!==null&&barsData[editBarIdx]){
     Object.assign(barsData[editBarIdx],{title,badge,subtitle});selectedBar=editBarIdx;
     showToast(`Barra actualizada: ${label}`);
   }else{
     const keys=SLOT_PRESETS[$('barInitialSlotsSelect').value]||[];
-    const slots=keys.map(key=>({key,name:'Sin asignar',tag:'',icon:'',desc:'',macro:''}));
-    barsData.push({id:uid('bar'),title,badge,subtitle,cols:12,rows:1,slots});
+    barsData.push({title,badge,subtitle,slots:keys.map(k=>newSlot(k))});
     selectedBar=barsData.length-1;selectedSlot=-1;
     showToast(`Barra creada: ${label}`);
   }
@@ -376,9 +434,9 @@ function moveSelectedBar(delta){
 }
 
 function deleteSelectedBar(){
-  if(selectedBar<0||!barsData[selectedBar])return;
-  barsData.splice(selectedBar,1);
-  selectedBar=barsData.length?Math.min(selectedBar,barsData.length-1):-1;selectedSlot=-1;
+  removeAt(barsData,selectedBar);
+  selectedBar=barsData.length?Math.min(selectedBar,barsData.length-1):-1;
+  selectedSlot=-1;
   persist();renderAll();showToast('Barra eliminada');
 }
 
@@ -386,22 +444,21 @@ function createSlotInBar(bIdx){
   const bar=barsData[bIdx];if(!bar)return;
   bar.slots??=[];
   const idx=bar.slots.length;
-  bar.slots.push({key:KEY_SEQ[idx]??String(idx+1),name:'Sin asignar',tag:'',icon:'',desc:'',macro:''});
-  selectedBar=bIdx;persist();refreshSelectionUi();showToast(`Slot creado en ${barLabel(bar,bIdx)}`);
+  bar.slots.push(newSlot(KEY_SEQ[idx]??String(idx+1)));
+  selectedBar=bIdx;persist();refreshSelectionUi();showToast(`Slot creado en ${barHeading(bar,bIdx)}`);
 }
 
 function duplicateCurrentSlot(){
   const bar=barsData[selectedBar],slot=currentSlot();if(!bar||!slot)return;
-  const copy={...structuredClone(slot),name:`${slot.name} (copia)`.trim()};
-  bar.slots.splice(++selectedSlot,0,copy);
+  bar.slots.splice(++selectedSlot,0,{...structuredClone(slot),name:`${slot.name} (copia)`.trim()});
   persist();renderAll();showToast('Slot duplicado');
 }
 
 function deleteCurrentSlot(){
-  const bar=barsData[selectedBar];
-  if(!bar?.slots?.[selectedSlot])return;
-  bar.slots.splice(selectedSlot,1);
-  selectedSlot=bar.slots.length?Math.max(0,selectedSlot-1):-1;
+  const slots=barsData[selectedBar]?.slots;
+  if(!slots)return;
+  removeAt(slots,selectedSlot);
+  selectedSlot=slots.length?Math.min(selectedSlot,slots.length-1):-1;
   persist();renderAll();showToast('Slot eliminado');
 }
 
@@ -434,80 +491,63 @@ function renderBars(){
     if(hasHeader){
       const head=document.createElement('div');head.className='wow-bar-header';
       if(badge){const sp=document.createElement('span');sp.className=`px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${BADGE_CLS}`;sp.textContent=badge;head.append(sp)}
-      if(title){const h2=document.createElement('h2');h2.className='font-wow text-xs sm:text-sm font-bold text-slate-100 tracking-wide leading-snug';h2.textContent=title;head.append(h2)}
+      if(title){const h2=document.createElement('h2');h2.className='font-wow text-xs sm:text-sm font-bold text-slate-100 tracking-wide leading-snug whitespace-pre-line';h2.textContent=title;head.append(h2)}
       if(subtitle){const sub=document.createElement('span');sub.className='text-[11px] text-slate-400 leading-snug ml-auto';sub.textContent=subtitle;head.append(sub)}
       wrapper.append(head);
     }
     const row=document.createElement('div');row.className='wow-slots-row';
-    if(slots.length){
-      slots.forEach((slot,sIdx)=>{
-        const desc=slot.desc||'',tagText=(slot.tag||'').trim();
-        const match=!query||[slot.name,tagText,slot.key,desc].some(v=>v.toLowerCase().includes(query));
-        const el=document.createElement('div');
-        el.className=`wow-slot group${isSelBar&&sIdx===selectedSlot?' selected':''}${!match?' opacity-25 grayscale':''}`;
-        el.draggable=true;
-        const titleParts=[];
-        if(slot.key)titleParts.push(`[${slot.key}]`);
-        if(slot.name)titleParts.push(slot.name);
-        if(tagText)titleParts.push(`(${tagText})`);
-        if(desc)titleParts.push(`— ${desc}`);
-        el.title=titleParts.join(' ');
-        const img=Object.assign(document.createElement('img'),{src:iconUrl(slot.icon,slot.key),alt:slot.name,className:'w-full h-full object-cover pointer-events-none'});
-        img.addEventListener('error',()=>img.src=keyIcon(slot.key),{once:true});
-        el.append(img);
-        if(slot.key&&(slot.icon||'').trim()){
-          const keySpan=document.createElement('span');
-          keySpan.className='absolute top-0.5 right-1 font-mono font-bold text-[12px] sm:text-[14px] text-white wow-key-text tracking-tighter pointer-events-none';
-          keySpan.textContent=slot.key;
-          el.append(keySpan);
-        }
-        if(tagText){
-          const labelWrap=document.createElement('div');
-          labelWrap.className='absolute inset-x-0 bottom-0 bg-black/80 py-0.5 px-1 pointer-events-none';
-          const labelP=document.createElement('p');
-          labelP.className='text-[9px] leading-tight text-slate-100 font-medium truncate text-center';
-          labelP.textContent=tagText;
-          labelWrap.append(labelP);
-          el.append(labelWrap);
-        }
-        el.addEventListener('click',e=>{e.stopPropagation();selectedBar=bIdx;selectedSlot=sIdx;refreshSelectionUi()});
-        el.addEventListener('dragstart',e=>{e.stopPropagation();dragSrc={bIdx,sIdx};e.dataTransfer.effectAllowed='move';el.classList.add('opacity-50')});
-        el.addEventListener('dragend',()=>{el.classList.remove('opacity-50');clearDragIndicators();dragSrc=null});
-        el.addEventListener('dragover',e=>{if(!dragSrc)return;e.preventDefault();e.stopPropagation();clearDragIndicators();el.classList.add('drag-over')});
-        el.addEventListener('dragleave',()=>el.classList.remove('drag-over'));
-        el.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();clearDragIndicators();if(dragSrc&&(dragSrc.bIdx!==bIdx||dragSrc.sIdx!==sIdx))swapSlots(dragSrc,{bIdx,sIdx});dragSrc=null});
-        row.append(el);
-      });
-    }
+    slots.forEach((slot,sIdx)=>{
+      const macro=slot.macro||'',tagText=(slot.tag||'').trim();
+      const match=!query||[slot.name,tagText,slot.key,macro].some(v=>v.toLowerCase().includes(query));
+      const el=document.createElement('div');
+      el.className=`wow-slot group${isSelBar&&sIdx===selectedSlot?' selected':''}${!match?' opacity-25 grayscale':''}`;
+      el.draggable=true;
+      el.title=[slot.key&&`[${slot.key}]`,slot.name,tagText&&`(${tagText})`,macro&&`— ${macro}`].filter(Boolean).join(' ');
+      const img=Object.assign(document.createElement('img'),{src:iconUrl(slot.icon,slot.key),alt:slot.name,className:'w-full h-full object-cover pointer-events-none'});
+      img.addEventListener('error',()=>img.src=placeholderIcon(slot.key),{once:true});
+      el.append(img);
+      if(slot.key&&(slot.icon||'').trim()){
+        const keySpan=document.createElement('span');
+        keySpan.className='absolute top-0.5 right-1 font-mono font-bold text-[12px] sm:text-[14px] text-white wow-key-text tracking-tighter pointer-events-none';
+        keySpan.textContent=slot.key;
+        el.append(keySpan);
+      }
+      if(tagText){
+        const tagSpan=document.createElement('span');
+        tagSpan.className='absolute inset-x-0.5 bottom-0.5 text-[9px] leading-tight text-amber-200 font-semibold truncate text-center wow-tag-text pointer-events-none';
+        tagSpan.textContent=tagText;
+        el.append(tagSpan);
+      }
+      el.addEventListener('click',e=>{e.stopPropagation();selectedBar=bIdx;selectedSlot=sIdx;refreshSelectionUi()});
+      el.addEventListener('dragstart',e=>{e.stopPropagation();dragSrc={bIdx,sIdx};e.dataTransfer.effectAllowed='move';el.classList.add('opacity-50')});
+      el.addEventListener('dragend',()=>{el.classList.remove('opacity-50');clearDragIndicators();dragSrc=null});
+      el.addEventListener('dragover',e=>{if(!dragSrc)return;e.preventDefault();e.stopPropagation();clearDragIndicators();el.classList.add('drag-over')});
+      el.addEventListener('dragleave',()=>el.classList.remove('drag-over'));
+      el.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();clearDragIndicators();if(dragSrc&&(dragSrc.bIdx!==bIdx||dragSrc.sIdx!==sIdx))swapSlots(dragSrc,{bIdx,sIdx});dragSrc=null});
+      row.append(el);
+    });
     wrapper.append(row);frag.append(wrapper);
   });
   container.replaceChildren(frag);
 }
 
 function setKeyEditMode(active){
-  isEditingKey=active&&Boolean(currentSlot());
-  $('inspKeyBadge').classList.toggle('hidden',isEditingKey);
-  $('inspKeyInput').classList.toggle('hidden',!isEditingKey);
-  if(isEditingKey){
-    $('inspKeyInput').value=currentSlot().key||'';
-    $('inspKeyInput').focus();
-    $('inspKeyInput').select();
-  }
+  editingKey=active&&Boolean(currentSlot());
+  $('inspKeyBadge').classList.toggle('hidden',editingKey);
+  $('inspKeyInput').classList.toggle('hidden',!editingKey);
+  if(editingKey){$('inspKeyInput').value=currentSlot().key||'';$('inspKeyInput').focus();$('inspKeyInput').select()}
 }
 
 function setIconPopoverState(open){
-  isIconPopoverOpen=open&&Boolean(currentSlot());
-  $('iconPopover').classList.toggle('hidden',!isIconPopoverOpen);
-  if(isIconPopoverOpen){
-    $('inspIconInput').value=currentSlot().icon||'';
-    $('inspIconInput').focus();
-  }
+  iconPopoverOpen=open&&Boolean(currentSlot());
+  $('iconPopover').classList.toggle('hidden',!iconPopoverOpen);
+  if(iconPopoverOpen){$('inspIconInput').value=currentSlot().icon||'';$('inspIconInput').focus()}
 }
 
 function updateInspector(){
   const bar=barsData[selectedBar],slot=currentSlot(),hasSlot=Boolean(bar&&slot);
   const barEmpty=Boolean(bar&&!bar.slots?.length),useCreate=!bar||barEmpty||!hasSlot;
-  if(!hasSlot){isEditingKey=false;isIconPopoverOpen=false}
+  if(!hasSlot){editingKey=false;iconPopoverOpen=false}
   $('inspectorFields').classList.toggle('hidden',!hasSlot);
   $('inspectorEmpty').classList.toggle('hidden',hasSlot);
   $('deleteSlotBtn').disabled=!hasSlot;
@@ -516,50 +556,63 @@ function updateInspector(){
   $('inspTitle').classList.toggle('hidden',!hasSlot);
   $('inspTag').classList.toggle('hidden',!hasSlot);
   $('inspTitleStatic').classList.toggle('hidden',hasSlot);
-  $('inspKeyBadge').classList.toggle('hidden',isEditingKey);
-  $('inspKeyInput').classList.toggle('hidden',!isEditingKey);
-  $('iconPopover').classList.toggle('hidden',!isIconPopoverOpen);
+  $('inspKeyBadge').classList.toggle('hidden',editingKey);
+  $('inspKeyInput').classList.toggle('hidden',!editingKey);
+  $('iconPopover').classList.toggle('hidden',!iconPopoverOpen);
 
-  const btn=$('duplicateOrCreateSlotBtn');
+  const btn=$('slotActionBtn');
   btn.disabled=!bar;
-  $('dupOrCreateSlotIcon').className=useCreate?'fa-solid fa-plus':'fa-regular fa-clone';
-  $('dupOrCreateSlotText').textContent=useCreate?'Crear slot':'Duplicar';
+  $('slotActionIcon').className=useCreate?'fa-solid fa-plus':'fa-regular fa-clone';
+  $('slotActionText').textContent=useCreate?'Crear slot':'Duplicar';
   btn.className=`px-3 py-1.5 rounded-lg text-xs font-semibold ${useCreate?'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40':'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600'} disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1.5 cursor-pointer`;
   if(!hasSlot){
-    $('inspIcon').src=keyIcon('');
+    $('inspIcon').src=placeholderIcon('');
     $('inspKeyBadge').textContent='—';
     $('inspTitleStatic').textContent=bar?'Barra (No es un slot)':(activeTab>=0?'Sin Barras':'Sin Pestañas');
-    $('inspBarName').textContent=bar?barLabel(bar,selectedBar):(activeTab>=0?'Cree almenos una barra':'Primero, cree almenos una pestaña');
+    $('inspBarName').textContent=bar?barHeading(bar,selectedBar):(activeTab>=0?'Cree al menos una barra':'Primero, cree al menos una pestaña');
     $('inspectorEmptyMsg').textContent=bar?(barEmpty?'Barra sin slots. Puedes pulsar en "Crear slot" si deseas agregar uno.':'Barra seleccionada sin slot concreto. Pulsa "Crear slot" o elige un slot.'):'No hay nada seleccionado.';
     return;
   }
   $('inspIcon').src=iconUrl(slot.icon,slot.key);
   $('inspKeyBadge').textContent=slot.key||'—';
-  if(!isEditingKey)$('inspKeyInput').value=slot.key||'';
+  if(!editingKey)$('inspKeyInput').value=slot.key||'';
   $('inspTitle').value=slot.name??'';
   $('inspTag').value=slot.tag??'';
-  $('inspBarName').textContent=barLabel(bar,selectedBar);
-  if(!isIconPopoverOpen)$('inspIconInput').value=slot.icon||'';
-  $('editDesc').value=slot.desc||'';$('editMacro').value=slot.macro||'';
+  $('inspBarName').textContent=barHeading(bar,selectedBar);
+  if(!iconPopoverOpen)$('inspIconInput').value=slot.icon||'';
+  $('editMacro').value=slot.macro||'';
 }
 
 function updateSelectedSlot(notify=false){
   const slot=currentSlot();if(!slot)return;
-  const nextKey=isEditingKey?$('inspKeyInput').value:(slot.key||'');
-  const nextName=$('inspTitle').value||'Sin asignar';
-  const nextTag=$('inspTag').value||'';
-  const nextIcon=isIconPopoverOpen?$('inspIconInput').value:(slot.icon||'');
   Object.assign(slot,{
-    key:nextKey,
-    name:nextName,
-    tag:nextTag,
-    icon:nextIcon,
-    desc:$('editDesc').value,
+    key:editingKey?$('inspKeyInput').value:(slot.key||''),
+    name:$('inspTitle').value||'Sin asignar',
+    tag:$('inspTag').value||'',
+    icon:iconPopoverOpen?$('inspIconInput').value:(slot.icon||''),
     macro:$('editMacro').value
   });
   $('inspIcon').src=iconUrl(slot.icon,slot.key);
   $('inspKeyBadge').textContent=slot.key||'—';
   persist(notify);renderBars();
+}
+
+function syncInspectorScroll(){
+  const panel=$('inspectorPanel'),main=$('mainWorkspace');
+  if(!panel||!main)return;
+  if(window.innerWidth<1024){panel.style.transform='';return}
+  panel.style.transform='';
+  const mRect=main.getBoundingClientRect(),pRect=panel.getBoundingClientRect();
+  const topOffset=24,baseTop=mRect.top+window.scrollY;
+  const desiredTop=Math.max(baseTop,window.scrollY+topOffset);
+  const maxTop=Math.max(baseTop,mRect.bottom+window.scrollY-pRect.height);
+  const offset=Math.max(0,Math.min(desiredTop,maxTop)-baseTop);
+  panel.style.transform=offset>0?`translateY(${Math.round(offset)}px)`:'';
+}
+
+function scheduleInspectorScroll(){
+  if(scrollRaf)return;
+  scrollRaf=requestAnimationFrame(()=>{scrollRaf=0;syncInspectorScroll()});
 }
 
 function downloadJsonFile(){
@@ -571,7 +624,7 @@ function downloadJsonFile(){
 function importFromTextarea(){
   try{
     const parsed=JSON.parse($('exportTextarea').value);applyProfileData(parsed);toggleModal('exportModal',false);
-    showToast(`Importado: ${parsed.tabs?.[0]?tabTitle(parsed.tabs[0]):'Sin pestañas'}`);
+    showToast(`Importado: ${parsed.tabs?.[0]?tabHeading(parsed.tabs[0]):'Sin pestañas'}`);
   }catch(err){showToast(`Error: ${err?.message||'JSON inválido'}`)}
 }
 
@@ -599,9 +652,8 @@ $('saveTabModalBtn').addEventListener('click',saveTabFromModal);
 $('tabNameInput').addEventListener('keydown',e=>{if(e.key==='Enter')saveTabFromModal()});
 $('addBarBtn').addEventListener('click',()=>openBarModal());
 $('saveBarModalBtn').addEventListener('click',saveBarFromModal);
-$('barTitleInput').addEventListener('keydown',e=>{if(e.key==='Enter')saveBarFromModal()});
 $('deleteSlotBtn').addEventListener('click',deleteCurrentSlot);
-$('duplicateOrCreateSlotBtn').addEventListener('click',()=>{const bar=barsData[selectedBar];if(bar)(!bar.slots?.length||!currentSlot())?createSlotInBar(selectedBar):duplicateCurrentSlot()});
+$('slotActionBtn').addEventListener('click',()=>{const bar=barsData[selectedBar];if(bar)(!bar.slots?.length||!currentSlot())?createSlotInBar(selectedBar):duplicateCurrentSlot()});
 $('searchInput').addEventListener('input',renderBars);
 $('openExportBtn').addEventListener('click',()=>{$('exportTextarea').value=persist();toggleModal('exportModal',true)});
 $('uploadJsonBtn').addEventListener('click',()=>$('jsonFileInput').click());
@@ -609,24 +661,16 @@ $('jsonFileInput').addEventListener('change',handleJsonFileUpload);
 $('applyJsonBtn').addEventListener('click',importFromTextarea);
 $('copyExportBtn').addEventListener('click',()=>copyText($('exportTextarea').value,'Configuración JSON copiada'));
 $('downloadJsonBtn').addEventListener('click',downloadJsonFile);
-$('copyMacroBtn').addEventListener('click',()=>copyText($('editMacro').value,'Macro copiada al portapapeles'));
+$('copyMacroBtn').addEventListener('click',()=>copyText($('editMacro').value,'Macro / Nota copiada'));
 
-$('inspIconBtn').addEventListener('click',e=>{
-  e.stopPropagation();
-  if(!currentSlot())return;
-  setIconPopoverState(!isIconPopoverOpen);
-});
+$('inspIconBtn').addEventListener('click',e=>{e.stopPropagation();if(currentSlot())setIconPopoverState(!iconPopoverOpen)});
 $('inspIconInput').addEventListener('input',()=>updateSelectedSlot());
 $('inspIconInput').addEventListener('keydown',e=>{
   if(e.key==='Enter'){e.preventDefault();updateSelectedSlot(true);setIconPopoverState(false)}
   if(e.key==='Escape'){e.stopPropagation();setIconPopoverState(false)}
 });
 
-$('inspKeyBadge').addEventListener('click',e=>{
-  e.stopPropagation();
-  if(!currentSlot())return;
-  setKeyEditMode(true);
-});
+$('inspKeyBadge').addEventListener('click',e=>{e.stopPropagation();if(currentSlot())setKeyEditMode(true)});
 $('inspKeyInput').addEventListener('input',()=>updateSelectedSlot());
 $('inspKeyInput').addEventListener('blur',()=>{updateSelectedSlot(true);setKeyEditMode(false)});
 $('inspKeyInput').addEventListener('keydown',e=>{
@@ -634,26 +678,22 @@ $('inspKeyInput').addEventListener('keydown',e=>{
   if(e.key==='Escape'){e.stopPropagation();setKeyEditMode(false)}
 });
 
-$('inspTitle').addEventListener('input',()=>updateSelectedSlot());
-$('inspTag').addEventListener('input',()=>updateSelectedSlot());
-['editDesc','editMacro'].forEach(id=>$(id).addEventListener('input',()=>updateSelectedSlot()));
+['inspTitle','inspTag','editMacro'].forEach(id=>$(id).addEventListener('input',()=>updateSelectedSlot()));
 
 document.addEventListener('click',e=>{
-  if(isIconPopoverOpen&&!$('iconPopover').contains(e.target)&&!$('inspIconBtn').contains(e.target)){
-    updateSelectedSlot(true);
-    setIconPopoverState(false);
-  }
-  if(isEditingKey&&!$('inspKeyInput').contains(e.target)&&!$('inspKeyBadge').contains(e.target)){
-    updateSelectedSlot(true);
-    setKeyEditMode(false);
-  }
+  if(iconPopoverOpen&&!$('iconPopover').contains(e.target)&&!$('inspIconBtn').contains(e.target)){updateSelectedSlot(true);setIconPopoverState(false)}
+  if(editingKey&&!$('inspKeyInput').contains(e.target)&&!$('inspKeyBadge').contains(e.target)){updateSelectedSlot(true);setKeyEditMode(false)}
 });
 
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape')['tabModal','barModal','exportModal'].forEach(m=>toggleModal(m,false));
   if(!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)&&e.key==='Delete'&&currentSlot()){e.preventDefault();deleteCurrentSlot()}
 });
+
+window.addEventListener('scroll',scheduleInspectorScroll,{passive:true});
+window.addEventListener('resize',scheduleInspectorScroll,{passive:true});
 window.addEventListener('DOMContentLoaded',initData);
 </script>
 </body>
 </html>
+
