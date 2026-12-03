@@ -50,8 +50,11 @@ textarea.auto-grow{field-sizing:content;resize:vertical}
 </div>
 </div>
 <div class="flex flex-col gap-3 pt-4">
-<div class="flex flex-wrap items-center justify-end gap-2">
+<div class="flex flex-wrap items-center justify-start gap-2">
 <button id="addTabBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-plus"></i>Nueva pestaña</button>
+<button id="moveTabLeftBtn" type="button" title="Mover pestaña a la izquierda" aria-label="Mover pestaña a la izquierda" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-600/80 transition flex items-center gap-1 cursor-pointer disabled:opacity-35 disabled:pointer-events-none"><i class="fa-solid fa-chevron-left text-[11px]"></i></button>
+<button id="moveTabRightBtn" type="button" title="Mover pestaña a la derecha" aria-label="Mover pestaña a la derecha" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-600/80 transition flex items-center gap-1 cursor-pointer disabled:opacity-35 disabled:pointer-events-none"><i class="fa-solid fa-chevron-right text-[11px]"></i></button>
+<button id="duplicateTabBtn" type="button" title="Duplicar pestaña" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-600/80 transition flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:pointer-events-none"><i class="fa-regular fa-clone text-[11px]"></i>Duplicar pestaña</button>
 <button id="editTabBtn" type="button" title="Editar pestaña" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 transition flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:pointer-events-none"><i class="fa-solid fa-pen text-[11px]"></i>Editar pestaña</button>
 <button id="deleteTabBtn" type="button" title="Borrar pestaña" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/35 transition flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:pointer-events-none"><i class="fa-solid fa-trash text-[11px]"></i>Borrar pestaña</button>
 </div>
@@ -61,14 +64,15 @@ textarea.auto-grow{field-sizing:content;resize:vertical}
 
 <main id="mainWorkspace" class="w-full flex-1 flex flex-col lg:flex-row lg:items-start gap-6 min-w-0">
 <section class="flex-1 flex flex-col gap-3.5 min-w-0">
-<div class="bg-[#151921]/80 border border-[#3a3222]/80 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 shadow-lg">
+<div class="sticky top-3 z-30 bg-[#151921]/95 backdrop-blur-md border border-[#3a3222]/90 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 shadow-lg">
 <div class="relative flex-1 min-w-[100px]"><i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i><input type="text" id="searchInput" placeholder="Buscar hechizo, etiqueta o tecla..." class="w-full bg-slate-900/90 border border-slate-700/80 focus:border-amber-400 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 outline-none transition"></div>
 <div class="flex flex-wrap items-center justify-end gap-1.5 ml-auto">
-<button id="addBarBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 transition shadow-md cursor-pointer disabled:opacity-40 disabled:pointer-events-none"><i class="fa-solid fa-plus text-[11px]"></i>Nueva barra</button>
-<button id="moveBarUpBtn" type="button" title="Subir barra seleccionada" class="px-2.5 py-1.5 rounded-lg text-xs bg-slate-800/85 hover:bg-slate-700 text-slate-300 border border-slate-700/80 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"><i class="fa-solid fa-chevron-up text-[11px]"></i></button>
-<button id="moveBarDownBtn" type="button" title="Bajar barra seleccionada" class="px-2.5 py-1.5 rounded-lg text-xs bg-slate-800/85 hover:bg-slate-700 text-slate-300 border border-slate-700/80 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"><i class="fa-solid fa-chevron-down text-[11px]"></i></button>
-<button id="editBarBtn" type="button" title="Editar barra" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"><i class="fa-solid fa-pen text-[11px]"></i>Editar barra</button>
-<button id="deleteBarBtn" type="button" title="Borrar barra" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/35 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"><i class="fa-solid fa-trash text-[11px]"></i>Borrar barra</button>
+<button id="addBarBtn" type="button" title="Nueva barra" aria-label="Nueva barra" class="px-2.5 py-1.5 rounded-lg text-xs bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 transition shadow-md cursor-pointer disabled:opacity-40 disabled:pointer-events-none"><i class="fa-solid fa-plus text-[11px]"></i></button>
+<button id="moveBarUpBtn" type="button" title="Subir barra" aria-label="Subir barra" class="px-2.5 py-1.5 rounded-lg text-xs bg-slate-800/85 hover:bg-slate-700 text-slate-300 border border-slate-700/80 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"><i class="fa-solid fa-chevron-up text-[11px]"></i></button>
+<button id="moveBarDownBtn" type="button" title="Bajar barra" aria-label="Bajar barra" class="px-2.5 py-1.5 rounded-lg text-xs bg-slate-800/85 hover:bg-slate-700 text-slate-300 border border-slate-700/80 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"><i class="fa-solid fa-chevron-down text-[11px]"></i></button>
+<button id="duplicateBarBtn" type="button" title="Duplicar barra" aria-label="Duplicar barra" class="px-2.5 py-1.5 rounded-lg text-xs bg-slate-800/85 hover:bg-slate-700 text-slate-200 border border-slate-700/80 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"><i class="fa-regular fa-clone text-[11px]"></i></button>
+<button id="editBarBtn" type="button" title="Editar barra" aria-label="Editar barra" class="px-2.5 py-1.5 rounded-lg text-xs bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"><i class="fa-solid fa-pen text-[11px]"></i></button>
+<button id="deleteBarBtn" type="button" title="Borrar barra" aria-label="Borrar barra" class="px-2.5 py-1.5 rounded-lg text-xs bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/35 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"><i class="fa-solid fa-trash text-[11px]"></i></button>
 </div>
 </div>
 <div id="barsContainer" class="flex flex-col gap-3.5 min-w-0"></div>
@@ -182,7 +186,7 @@ textarea.auto-grow{field-sizing:content;resize:vertical}
 <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none"><div class="bg-slate-900 border border-amber-400/60 text-amber-200 px-4 py-2.5 rounded-xl shadow-2xl text-xs font-medium flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i><span id="toastMsg">Acción completada</span></div></div>
 
 <script>
-const JSON_FILE='./keybinds-wow.json',STORAGE_KEY='wow_keybinds_v2',BADGE_CLS='bg-amber-500/15 text-amber-300 border-amber-500/40';
+const JSON_FILE='./keybinds-wow.json',REMOTE_JSON_URL='https://gist.githubusercontent.com/JLCareglio/409587728958c8ebd32e34710091568d/raw/keybinds-wow.json',STORAGE_KEY='wow_keybinds_v2',BADGE_CLS='bg-amber-500/15 text-amber-300 border-amber-500/40';
 const KEY_SEQ=['1','2','3','4','5','6','7','8','9','0','-','='];
 const SLOT_PRESETS={empty0:[],numsRow:[...KEY_SEQ],fKeys:['F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','F11','F12'],mouseExtra:['MD','MU','M3','M4','M5'],wasdWide:['Q','E','R','T','Y','S','F','G','Z','X','C','V'],wasdCore:['1','2','3','4','Q','E','R','T','F','G','C','V']};
 let tabsData=[],activeTab=-1,barsData=[],selectedBar=-1,selectedSlot=-1,editTabIdx=null,editBarIdx=null,dragSrc=null,toastTimer,scrollRaf=0;
@@ -197,31 +201,18 @@ const currentSlot=()=>selectedSlot>=0?barsData[selectedBar]?.slots?.[selectedSlo
 const toggleModal=(id,show)=>{const m=$(id);m.classList.toggle('hidden',!show);m.classList.toggle('flex',show)};
 const newSlot=(key,name='Sin asignar')=>({key,name,tag:'',icon:'',macro:''});
 
-function uniqueName(base,usedSet,fallback='item'){
-  const root=(base||'').trim()||fallback;
-  if(!usedSet.has(root)){usedSet.add(root);return root}
-  let n=2;
-  while(usedSet.has(`${root} (${n})`))n++;
-  const out=`${root} (${n})`;
-  usedSet.add(out);
-  return out;
-}
-
 function sanitizeData(data){
   if(!data||typeof data!=='object'||!Array.isArray(data.tabs))throw new Error('JSON inválido: falta "tabs".');
-  const seenTabs=new Set();
   return data.tabs.map((tab,t)=>{
     if(!tab||typeof tab!=='object'||!Array.isArray(tab.bars))throw new Error(`Pestaña #${t+1} sin "bars".`);
-    const seenBars=new Set();
     return{
-      name:uniqueName(tab.name||tab.longName,seenTabs,`Pestaña ${t+1}`),
+      name:String(tab.name||tab.longName||`Pestaña ${t+1}`),
       longName:String(tab.longName||''),
       icon:String(tab.icon||''),
       bars:tab.bars.map((bar,b)=>{
         if(!bar||typeof bar!=='object'||!Array.isArray(bar.slots))throw new Error(`Barra #${b+1} sin "slots".`);
-        const rawTitle=String(bar.title||'').trim();
         return{
-          title:rawTitle?uniqueName(rawTitle,seenBars,rawTitle):'',
+          title:String(bar.title||''),
           badge:String(bar.badge||''),
           subtitle:String(bar.subtitle||''),
           slots:bar.slots.map((s,i)=>{
@@ -294,7 +285,9 @@ function syncBarModifiers(){
   $('addBarBtn').disabled=!hasTab;
   $('moveBarUpBtn').disabled=!hasBar||selectedBar<=0;
   $('moveBarDownBtn').disabled=!hasBar||selectedBar>=barsData.length-1;
-  $('editBarBtn').disabled=!hasBar;$('deleteBarBtn').disabled=!hasBar;
+  $('duplicateBarBtn').disabled=!hasBar;
+  $('editBarBtn').disabled=!hasBar;
+  $('deleteBarBtn').disabled=!hasBar;
 }
 
 function refreshSelectionUi(){renderBars();updateInspector();syncBarModifiers();syncInspectorScroll()}
@@ -304,7 +297,9 @@ function renderAll(){
   const hasTab=activeTab>=0&&tabsData[activeTab],heading=hasTab?tabHeading(tabsData[activeTab]):'Sin pestañas';
   $('tabLongName').textContent=heading;
   document.title=hasTab?`KEYBINDS, MACROS Y ROTACIONES: ${heading}`:'KEYBINDS, MACROS Y ROTACIONES';
-  $('editTabBtn').disabled=!hasTab;$('deleteTabBtn').disabled=!hasTab;
+  $('moveTabLeftBtn').disabled=!hasTab||activeTab<=0;
+  $('moveTabRightBtn').disabled=!hasTab||activeTab>=tabsData.length-1;
+  $('duplicateTabBtn').disabled=!hasTab;$('editTabBtn').disabled=!hasTab;$('deleteTabBtn').disabled=!hasTab;
   syncBarModifiers();renderTabs();renderBars();updateInspector();syncInspectorScroll();
 }
 
@@ -331,11 +326,18 @@ function applyProfileData(raw){
   persist();renderAll();
 }
 
+async function fetchJson(url){
+  const res=await fetch(url,{cache:'no-store'});
+  if(!res.ok)throw new Error(`HTTP ${res.status}`);
+  return JSON.parse(await res.text());
+}
+
 async function initData(){
   try{const saved=localStorage.getItem(STORAGE_KEY);if(saved){applyProfileData(JSON.parse(saved));showToast('Configuración restaurada');return}}catch{}
   if(location.protocol!=='file:'){
-    try{const res=await fetch(`${JSON_FILE}?t=${Date.now()}`,{cache:'no-store'});if(res.ok){applyProfileData(JSON.parse(await res.text()));showToast('keybinds-wow.json cargado');return}}catch{}
+    try{applyProfileData(await fetchJson(`${JSON_FILE}?t=${Date.now()}`));showToast('keybinds-wow.json cargado');return}catch{}
   }
+  try{applyProfileData(await fetchJson(`${REMOTE_JSON_URL}?t=${Date.now()}`));showToast('Configuración remota cargada');return}catch{}
   renderAll();
 }
 
@@ -378,24 +380,47 @@ function openTabModal(idx=null){
 }
 
 function saveTabFromModal(){
-  const used=new Set(tabsData.filter((_,i)=>i!==editTabIdx).map(t=>t.name));
-  const name=uniqueName($('tabNameInput').value||(editTabIdx!==null?tabsData[editTabIdx].name:''),used,`Pestaña ${tabsData.length+1}`);
-  const longName=$('tabLongNameInput').value.trim()||name.toUpperCase(),icon=$('tabIconInput').value.trim();
+  const rawName=$('tabNameInput').value.trim()||(editTabIdx!==null?tabsData[editTabIdx].name:`Pestaña ${tabsData.length+1}`);
+  const longName=$('tabLongNameInput').value.trim()||rawName.toUpperCase(),icon=$('tabIconInput').value.trim();
   if(editTabIdx!==null&&tabsData[editTabIdx]){
-    Object.assign(tabsData[editTabIdx],{name,longName,icon});activeTab=editTabIdx;
+    Object.assign(tabsData[editTabIdx],{name:rawName,longName,icon});activeTab=editTabIdx;
     showToast(`Pestaña actualizada: ${longName}`);
   }else{
-    tabsData.push({name,longName,icon,bars:[]});
+    tabsData.push({name:rawName,longName,icon,bars:[]});
     activeTab=tabsData.length-1;barsData=tabsData[activeTab].bars;selectedBar=selectedSlot=-1;
     showToast(`Pestaña creada: ${longName}`);
   }
   editTabIdx=null;persist();toggleModal('tabModal',false);renderAll();
 }
 
+function moveCurrentTab(delta){
+  const target=activeTab+delta;
+  if(activeTab<0||target<0||target>=tabsData.length)return;
+  if(tabsData[activeTab])tabsData[activeTab].bars=barsData;
+  const[moved]=tabsData.splice(activeTab,1);
+  tabsData.splice(target,0,moved);
+  activeTab=target;barsData=moved.bars??[];
+  persist();renderAll();showToast(delta<0?'Pestaña movida a la izquierda':'Pestaña movida a la derecha');
+}
+
+function duplicateCurrentTab(){
+  const tab=tabsData[activeTab];if(!tab)return;
+  const copy=structuredClone(tab);
+  tabsData.splice(++activeTab,0,copy);
+  barsData=copy.bars;selectedBar=barsData.length?0:-1;selectedSlot=-1;
+  persist();renderAll();showToast('Pestaña duplicada');
+}
+
 function deleteCurrentTab(){
+  if(activeTab<0||!tabsData[activeTab])return;
   removeAt(tabsData,activeTab);
-  activeTab=tabsData.length?Math.min(activeTab,tabsData.length-1):-1;
-  selectedSlot=-1;
+  if(!tabsData.length){activeTab=selectedBar=selectedSlot=-1;barsData=[]}
+  else{
+    activeTab=Math.min(activeTab,tabsData.length-1);
+    barsData=tabsData[activeTab].bars??=[];
+    selectedBar=barsData.length?Math.min(selectedBar,barsData.length-1):-1;
+    selectedSlot=-1;
+  }
   persist();renderAll();showToast('Pestaña eliminada');
 }
 
@@ -410,9 +435,7 @@ function openBarModal(idx=null){
 
 function saveBarFromModal(){
   if(activeTab<0||!tabsData[activeTab])return;
-  const used=new Set(barsData.filter((_,i)=>i!==editBarIdx).map(b=>b.title).filter(Boolean));
-  const rawTitle=$('barTitleInput').value.trim(),badge=$('barBadgeInput').value.trim(),subtitle=$('barSubtitleInput').value.trim();
-  const title=rawTitle?uniqueName(rawTitle,used,rawTitle):'';
+  const title=$('barTitleInput').value.trim(),badge=$('barBadgeInput').value.trim(),subtitle=$('barSubtitleInput').value.trim();
   const label=barHeading({title,badge},barsData.length);
   if(editBarIdx!==null&&barsData[editBarIdx]){
     Object.assign(barsData[editBarIdx],{title,badge,subtitle});selectedBar=editBarIdx;
@@ -424,6 +447,12 @@ function saveBarFromModal(){
     showToast(`Barra creada: ${label}`);
   }
   editBarIdx=null;persist();toggleModal('barModal',false);renderAll();
+}
+
+function duplicateSelectedBar(){
+  const bar=barsData[selectedBar];if(!bar)return;
+  barsData.splice(++selectedBar,0,structuredClone(bar));selectedSlot=-1;
+  persist();renderAll();showToast('Barra duplicada');
 }
 
 function moveSelectedBar(delta){
@@ -450,7 +479,7 @@ function createSlotInBar(bIdx){
 
 function duplicateCurrentSlot(){
   const bar=barsData[selectedBar],slot=currentSlot();if(!bar||!slot)return;
-  bar.slots.splice(++selectedSlot,0,{...structuredClone(slot),name:`${slot.name} (copia)`.trim()});
+  bar.slots.splice(++selectedSlot,0,structuredClone(slot));
   persist();renderAll();showToast('Slot duplicado');
 }
 
@@ -465,7 +494,7 @@ function deleteCurrentSlot(){
 function renderBars(){
   const container=$('barsContainer'),query=$('searchInput').value.trim().toLowerCase();
   if(!tabsData.length){container.innerHTML='<div class="wow-bar-frame rounded-xl p-6 text-center text-xs text-slate-400 cursor-default">No hay pestañas creadas. Usa "Nueva pestaña" para comenzar.</div>';return}
-  if(!barsData.length){container.innerHTML='<div class="wow-bar-frame rounded-xl p-6 text-center text-xs text-slate-400 cursor-default">Esta pestaña no tiene barras. Usa "Nueva barra" para crear una.</div>';return}
+  if(!barsData.length){container.innerHTML='<div class="wow-bar-frame rounded-xl p-6 text-center text-xs text-slate-400 cursor-default">Esta pestaña no tiene barras. Usa el botón de nueva barra para crear una.</div>';return}
   const frag=document.createDocumentFragment();
   barsData.forEach((bar,bIdx)=>{
     const {badge='',title='',subtitle='',slots=[]}=bar,isSelBar=bIdx===selectedBar;
@@ -641,10 +670,14 @@ $('tabsContainer').addEventListener('click',e=>{
   if(idx!==-1&&tabsData[idx]){activeTab=idx;barsData=tabsData[idx].bars||[];selectedBar=barsData.length?0:-1;selectedSlot=-1;persist();renderAll()}
 });
 $('addTabBtn').addEventListener('click',()=>openTabModal());
+$('moveTabLeftBtn').addEventListener('click',()=>moveCurrentTab(-1));
+$('moveTabRightBtn').addEventListener('click',()=>moveCurrentTab(1));
+$('duplicateTabBtn').addEventListener('click',duplicateCurrentTab);
 $('editTabBtn').addEventListener('click',()=>openTabModal(activeTab));
 $('deleteTabBtn').addEventListener('click',deleteCurrentTab);
 $('moveBarUpBtn').addEventListener('click',()=>moveSelectedBar(-1));
 $('moveBarDownBtn').addEventListener('click',()=>moveSelectedBar(1));
+$('duplicateBarBtn').addEventListener('click',duplicateSelectedBar);
 $('editBarBtn').addEventListener('click',()=>openBarModal(selectedBar));
 $('deleteBarBtn').addEventListener('click',deleteSelectedBar);
 [['closeTabModalBtn','tabModal'],['cancelTabModalBtn','tabModal'],['closeBarModalBtn','barModal'],['cancelBarModalBtn','barModal'],['closeExportBtn','exportModal']].forEach(([b,m])=>$(b).addEventListener('click',()=>toggleModal(m,false)));
@@ -696,4 +729,3 @@ window.addEventListener('DOMContentLoaded',initData);
 </script>
 </body>
 </html>
-
