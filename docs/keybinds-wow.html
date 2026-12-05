@@ -166,14 +166,6 @@ textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
 <div><label for="barBadgeInput" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Insignia / Badge</label><input type="text" id="barBadgeInput" placeholder="ej: PRINCIPAL" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-3 py-2 text-xs font-mono text-amber-300 outline-none"></div>
 <div><label for="barSubtitleInput" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Subtítulo / Nota</label><input type="text" id="barSubtitleInput" placeholder="ej: Rotación base" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-3 py-2 text-xs text-slate-200 outline-none"></div>
 </div>
-<div id="barInitialSlotsRow"><label for="barInitialSlotsSelect" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Slots iniciales</label><select id="barInitialSlotsSelect" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-3 py-2 text-xs text-slate-200 outline-none">
-<option value="empty0" selected>Barra vacía / Espacio separador</option>
-<option value="numsRow">1-9, 0, -, =</option>
-<option value="fKeys">F1-F12</option>
-<option value="mouseExtra">MD, MU, M3, M4, M5</option>
-<option value="wasdWide">Q, E, R, T, Y, S, F, G, Z, X, C, V</option>
-<option value="wasdCore">1-4, Q, E, R, T, F, G, C, V</option>
-</select></div>
 </div>
 <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-800"><button id="cancelBarModalBtn" type="button" class="px-4 py-2 min-h-[36px] rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition cursor-pointer">Cancelar</button><button id="saveBarModalBtn" type="button" class="px-4 py-2 min-h-[36px] rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-black transition shadow-lg shadow-amber-500/20 cursor-pointer">Guardar barra</button></div>
 </div>
@@ -203,9 +195,9 @@ textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
 <script>
 const JSON_FILE='./keybinds-wow.json',REMOTE_JSON_URL='https://gist.githubusercontent.com/JLCareglio/409587728958c8ebd32e34710091568d/raw/keybinds-wow.json',STORAGE_KEY='wow_keybinds_v2',BADGE_CLS='bg-amber-500/15 text-amber-300 border-amber-500/40';
 const KEY_SEQ=['1','2','3','4','5','6','7','8','9','0','-','='];
-const SLOT_PRESETS={empty0:[],numsRow:[...KEY_SEQ],fKeys:['F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','F11','F12'],mouseExtra:['MD','MU','M3','M4','M5'],wasdWide:['Q','E','R','T','Y','S','F','G','Z','X','C','V'],wasdCore:['1','2','3','4','Q','E','R','T','F','G','C','V']};
+const MODALS=['tabModal','barModal','exportModal'];
 let tabsData=[],activeTab=-1,barsData=[],selectedBar=-1,selectedSlot=-1,editTabIdx=null,editBarIdx=null,dragSrc=null,toastTimer,scrollRaf=0;
-let editingKey=false,iconPopoverOpen=false,skipKeyBlurSave=false,ioScope='global';
+let editingKey=false,iconPopoverOpen=false,skipKeyBlurSave=false,ioScope='global',pendingScrollSlot=null;
 const $=id=>document.getElementById(id);
 const BLANK_IMG='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 const placeholderIcon=label=>{const t=(label||'').trim().slice(0,4);return t?`https://placehold.co/64x64/14161d/FFD100?text=${encodeURIComponent(t)}`:BLANK_IMG};
@@ -213,7 +205,8 @@ const iconUrl=(name,fb='')=>{const c=(name||'').trim();return!c?placeholderIcon(
 const tabHeading=t=>t?.longName||t?.name||'Sin pestañas';
 const barHeading=(b,i)=>b?.title||b?.badge||`Barra ${i+1}`;
 const currentSlot=()=>selectedSlot>=0?barsData[selectedBar]?.slots?.[selectedSlot]:undefined;
-const toggleModal=(id,show)=>{const m=$(id);m.classList.toggle('hidden',!show);m.classList.toggle('flex',show)};
+const toggleModal=(id,show)=>{const m=$(id);if(!m)return;m.classList.toggle('hidden',!show);m.classList.toggle('flex',show)};
+const closeAllModals=()=>MODALS.forEach(m=>toggleModal(m,false));
 const newSlot=(key,name='Sin asignar')=>({key,name,tag:'',icon:'',macro:''});
 const slug=s=>String(s||'').trim().toLowerCase().replace(/[^a-z0-9-_]+/g,'-').replace(/^-+|-+$/g,'')||'item';
 const removeAt=(arr,idx)=>{if(idx>=0&&idx<arr.length)arr.splice(idx,1)};
@@ -383,24 +376,27 @@ function moveSlotToBar(from,toBIdx,rawIdx){
   persist();refreshSelectionUi();showToast(`Movido a ${barHeading(dst,toBIdx)} [${moved.key||moved.name}]`);
 }
 
+function createTabDirect(){
+  const n=tabsData.length+1,name=`Pestaña ${n}`,longName=name.toUpperCase();
+  const insertAt=activeTab>=0?activeTab+1:0;
+  tabsData.splice(insertAt,0,{name,longName,icon:'',bars:[]});
+  activeTab=insertAt;barsData=tabsData[activeTab].bars;selectedBar=selectedSlot=-1;
+  persist();renderAll();showToast(`Pestaña creada: ${longName}`);
+}
 function openTabModal(idx=null){
-  editTabIdx=idx;const tab=idx!==null?tabsData[idx]:null;
-  $('tabModalTitleText').textContent=tab?'Editar Pestaña':'Nueva Pestaña';
-  $('tabNameInput').value=tab?.name||'';$('tabLongNameInput').value=tab?.longName||'';$('tabIconInput').value=tab?.icon||'';
+  if(idx===null||!tabsData[idx])return;
+  editTabIdx=idx;const tab=tabsData[idx];
+  $('tabModalTitleText').textContent='Editar Pestaña';
+  $('tabNameInput').value=tab.name||'';$('tabLongNameInput').value=tab.longName||'';$('tabIconInput').value=tab.icon||'';
   toggleModal('tabModal',true);$('tabNameInput').focus();
 }
 function saveTabFromModal(){
-  const rawName=$('tabNameInput').value.trim()||(editTabIdx!==null?tabsData[editTabIdx].name:`Pestaña ${tabsData.length+1}`);
+  if(editTabIdx===null||!tabsData[editTabIdx])return;
+  const rawName=$('tabNameInput').value.trim()||tabsData[editTabIdx].name;
   const longName=$('tabLongNameInput').value.trim()||rawName.toUpperCase(),icon=$('tabIconInput').value.trim();
-  if(editTabIdx!==null&&tabsData[editTabIdx]){
-    Object.assign(tabsData[editTabIdx],{name:rawName,longName,icon});activeTab=editTabIdx;
-    showToast(`Pestaña actualizada: ${longName}`);
-  }else{
-    tabsData.push({name:rawName,longName,icon,bars:[]});
-    activeTab=tabsData.length-1;barsData=tabsData[activeTab].bars;selectedBar=selectedSlot=-1;
-    showToast(`Pestaña creada: ${longName}`);
-  }
+  Object.assign(tabsData[editTabIdx],{name:rawName,longName,icon});activeTab=editTabIdx;
   editTabIdx=null;persist();toggleModal('tabModal',false);renderAll();
+  showToast(`Pestaña actualizada: ${longName}`);
 }
 function moveCurrentTab(delta){
   if(activeTab>=0&&tabsData[activeTab])tabsData[activeTab].bars=barsData;
@@ -421,28 +417,28 @@ function deleteCurrentTab(){
   persist();renderAll();showToast('Pestaña eliminada');
 }
 
-function openBarModal(idx=null){
+function createBarDirect(){
   if(activeTab<0||!tabsData[activeTab])return;
-  editBarIdx=idx;const bar=idx!==null?barsData[idx]:null;
-  $('barModalTitleText').textContent=bar?'Editar Barra':'Nueva Barra';
-  $('barTitleInput').value=bar?.title??'';$('barBadgeInput').value=bar?.badge||'';$('barSubtitleInput').value=bar?.subtitle||'';
-  $('barInitialSlotsSelect').value='empty0';$('barInitialSlotsRow').classList.toggle('hidden',Boolean(bar));
+  const insertAt=selectedBar>=0?Math.min(selectedBar+1,barsData.length):barsData.length;
+  const bar={title:'',badge:'',subtitle:'',slots:[]};
+  barsData.splice(insertAt,0,bar);
+  selectedBar=insertAt;selectedSlot=-1;
+  persist();renderAll();showToast(`Barra creada: ${barHeading(bar,insertAt)}`);
+}
+function openBarModal(idx=null){
+  if(activeTab<0||!tabsData[activeTab]||idx===null||!barsData[idx])return;
+  editBarIdx=idx;const bar=barsData[idx];
+  $('barModalTitleText').textContent='Editar Barra';
+  $('barTitleInput').value=bar.title??'';$('barBadgeInput').value=bar.badge||'';$('barSubtitleInput').value=bar.subtitle||'';
   toggleModal('barModal',true);$('barTitleInput').focus();
 }
 function saveBarFromModal(){
-  if(activeTab<0||!tabsData[activeTab])return;
+  if(activeTab<0||!tabsData[activeTab]||editBarIdx===null||!barsData[editBarIdx])return;
   const title=$('barTitleInput').value.trim(),badge=$('barBadgeInput').value.trim(),subtitle=$('barSubtitleInput').value.trim();
-  const label=barHeading({title,badge},barsData.length);
-  if(editBarIdx!==null&&barsData[editBarIdx]){
-    Object.assign(barsData[editBarIdx],{title,badge,subtitle});selectedBar=editBarIdx;
-    showToast(`Barra actualizada: ${label}`);
-  }else{
-    const keys=SLOT_PRESETS[$('barInitialSlotsSelect').value]||[];
-    barsData.push({title,badge,subtitle,slots:keys.map(k=>newSlot(k))});
-    selectedBar=barsData.length-1;selectedSlot=-1;
-    showToast(`Barra creada: ${label}`);
-  }
+  Object.assign(barsData[editBarIdx],{title,badge,subtitle});selectedBar=editBarIdx;
+  const label=barHeading(barsData[selectedBar],selectedBar);
   editBarIdx=null;persist();toggleModal('barModal',false);renderAll();
+  showToast(`Barra actualizada: ${label}`);
 }
 function duplicateSelectedBar(){
   const next=cloneAt(barsData,selectedBar);if(next<0)return;
@@ -458,16 +454,25 @@ function deleteSelectedBar(){
   persist();renderAll();showToast('Barra eliminada');
 }
 
+function scrollSlotIntoRowView(bIdx,sIdx){
+  const row=$('barsContainer')?.children?.[bIdx]?.querySelector('.wow-slots-row');
+  const slotEl=row?.children?.[sIdx];
+  if(!row||!slotEl||row.scrollWidth<=row.clientWidth)return;
+  const targetLeft=Math.max(0,Math.min(row.scrollWidth-row.clientWidth,slotEl.offsetLeft+slotEl.offsetWidth-row.clientWidth+12));
+  row.scrollLeft=targetLeft
+}
 function createSlotInBar(bIdx){
   const bar=barsData[bIdx];if(!bar)return;
   bar.slots??=[];const idx=bar.slots.length;
   bar.slots.push(newSlot(KEY_SEQ[idx]??String(idx+1)));
-  selectedBar=bIdx;selectedSlot=idx;persist();refreshSelectionUi();showToast(`Slot creado en ${barHeading(bar,bIdx)}`);
+  selectedBar=bIdx;selectedSlot=idx;pendingScrollSlot={bIdx,sIdx:idx};
+  persist();refreshSelectionUi();showToast(`Slot creado en ${barHeading(bar,bIdx)}`);
 }
 function duplicateCurrentSlot(){
   const slots=barsData[selectedBar]?.slots;if(!slots||selectedSlot<0)return;
   const next=cloneAt(slots,selectedSlot);if(next<0)return;
-  selectedSlot=next;persist();renderAll();showToast('Slot duplicado');
+  selectedSlot=next;pendingScrollSlot={bIdx:selectedBar,sIdx:next};
+  persist();renderAll();showToast('Slot duplicado');
 }
 function deleteCurrentSlot(){
   const slots=barsData[selectedBar]?.slots;if(!slots||selectedSlot<0)return;
@@ -538,6 +543,7 @@ function syncSearchUi(query,matches){
   if(hasQuery)$('searchCount').textContent=String(matches);
 }
 function renderEmptyBars(msg){
+  pendingScrollSlot=null;
   syncSearchUi($('searchInput').value.trim().toLowerCase(),0);
   $('barsContainer').innerHTML=`<div class="wow-bar-frame rounded-xl p-6 text-center text-xs text-slate-400 cursor-default">${msg}</div>`;
 }
@@ -621,6 +627,10 @@ function renderBars(){
   });
   syncSearchUi(query,matchCount);container.replaceChildren(frag);
   container.querySelectorAll('.wow-slots-row').forEach((r,i)=>{if(prevScrolls[i])r.scrollLeft=prevScrolls[i]});
+  if(pendingScrollSlot){
+    const{bIdx,sIdx}=pendingScrollSlot;pendingScrollSlot=null;
+    requestAnimationFrame(()=>scrollSlotIntoRowView(bIdx,sIdx));
+  }
 }
 
 function setKeyEditMode(active){
@@ -704,7 +714,7 @@ $('tabsContainer').addEventListener('click',e=>{
   const idx=[...$('tabsContainer').children].indexOf(btn);
   if(idx!==-1&&tabsData[idx]){activeTab=idx;barsData=tabsData[idx].bars||[];selectedBar=barsData.length?0:-1;selectedSlot=-1;persist();renderAll()}
 });
-$('addTabBtn').addEventListener('click',()=>openTabModal());
+$('addTabBtn').addEventListener('click',createTabDirect);
 $('moveTabLeftBtn').addEventListener('click',()=>moveCurrentTab(-1));
 $('moveTabRightBtn').addEventListener('click',()=>moveCurrentTab(1));
 $('duplicateTabBtn').addEventListener('click',duplicateCurrentTab);
@@ -719,9 +729,10 @@ $('deleteBarBtn').addEventListener('click',deleteSelectedBar);
 $('barIoBtn').addEventListener('click',()=>openIoModal('bar'));
 $('slotIoBtn').addEventListener('click',()=>openIoModal('slot'));
 [['closeTabModalBtn','tabModal'],['cancelTabModalBtn','tabModal'],['closeBarModalBtn','barModal'],['cancelBarModalBtn','barModal'],['closeExportBtn','exportModal']].forEach(([b,m])=>$(b).addEventListener('click',()=>toggleModal(m,false)));
+MODALS.forEach(m=>{$(m).addEventListener('click',e=>{if(e.target===$(m))toggleModal(m,false)})});
 $('saveTabModalBtn').addEventListener('click',saveTabFromModal);
 $('tabNameInput').addEventListener('keydown',e=>{if(e.key==='Enter')saveTabFromModal()});
-$('addBarBtn').addEventListener('click',()=>openBarModal());
+$('addBarBtn').addEventListener('click',createBarDirect);
 $('saveBarModalBtn').addEventListener('click',saveBarFromModal);
 $('deleteSlotBtn').addEventListener('click',deleteCurrentSlot);
 $('slotActionBtn').addEventListener('click',()=>{const bar=barsData[selectedBar];if(bar)(!bar.slots?.length||!currentSlot())?createSlotInBar(selectedBar):duplicateCurrentSlot()});
@@ -755,7 +766,7 @@ document.addEventListener('click',e=>{
   if(editingKey&&!$('inspKeyInput').contains(e.target)&&!$('inspKeyBadge').contains(e.target)){updateSelectedSlot(true);setKeyEditMode(false)}
 });
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape')['tabModal','barModal','exportModal'].forEach(m=>toggleModal(m,false));
+  if(e.key==='Escape')closeAllModals();
   if(!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)&&e.key==='Delete'&&currentSlot()){e.preventDefault();deleteCurrentSlot()}
 });
 window.addEventListener('scroll',scheduleInspectorScroll,{passive:true});
