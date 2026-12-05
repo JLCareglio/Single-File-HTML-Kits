@@ -7,36 +7,40 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],wow:['Rajdhani','Inter','sans-serif'],mono:['JetBrains Mono','monospace']},colors:{wow:{gold:'#FFD100',rogue:'#FFF569',panel:'#121318',border:'#3a3222',slot:'#0b0c0f'}}}}}</script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','system-ui','-apple-system','sans-serif'],wow:['Inter','system-ui','-apple-system','sans-serif'],mono:['JetBrains Mono','ui-monospace','monospace']},colors:{wow:{gold:'#FFD100',rogue:'#FFF569',panel:'#121318',border:'#3a3222',slot:'#0b0c0f'}}}}}</script>
 <style>
-:root{--wow-bg:#0c0e12;--slot-size:46px;--slot-gap:6px}
-@media (min-width:640px){:root{--slot-size:56px;--slot-gap:8px}}
+:root{--wow-bg:#0c0e12;--slot-size:48px;--slot-gap:7px}
+@media (min-width:640px){:root{--slot-size:58px;--slot-gap:8px}}
 @media (min-width:1024px){:root{--slot-size:62px;--slot-gap:8px}}
 body{background-color:var(--wow-bg);background-image:radial-gradient(circle at 50% 0%,rgba(30,58,95,.25) 0%,transparent 60%),radial-gradient(circle at 50% 100%,rgba(120,82,25,.15) 0%,transparent 60%);color:#e2e8f0;min-height:100vh}
-.font-wow{font-family:'Cinzel',serif}
+.font-wow{font-family:'Inter',system-ui,-apple-system,sans-serif}
 .wow-bar-frame{background:linear-gradient(180deg,#1b1c22 0%,#101115 100%);border:2px solid #4a4131;box-shadow:0 10px 30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,215,0,.15);cursor:pointer;min-width:0;max-width:100%}
 .wow-bar-frame.bar-selected{border-color:#ffd100;box-shadow:0 0 18px rgba(255,209,0,.22),0 10px 30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,215,0,.25)}
 .wow-bar-frame.drag-over-bar{border-color:#38bdf8;box-shadow:0 0 16px rgba(56,189,248,.35),0 10px 30px rgba(0,0,0,.8)}
 .wow-bar-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:10px;padding:0 2px;min-width:0}
-.wow-slots-row{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--slot-gap);overflow-x:auto;overflow-y:hidden;max-width:100%;scrollbar-gutter:stable}
+.wow-slots-row{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--slot-gap);overflow-x:auto;overflow-y:hidden;max-width:100%;scrollbar-gutter:stable;padding-bottom:2px}
 .wow-slot{position:relative;flex:0 0 var(--slot-size);width:var(--slot-size);height:var(--slot-size);min-width:var(--slot-size);min-height:var(--slot-size);max-width:var(--slot-size);max-height:var(--slot-size);background:#08090c;border:2px solid #3c362a;border-radius:6px;box-shadow:0 2px 4px rgba(0,0,0,.6);transition:border-color .15s cubic-bezier(.2,0,0,1),box-shadow .15s cubic-bezier(.2,0,0,1),opacity .15s ease,margin .15s ease;cursor:pointer;overflow:hidden;contain:strict}
 .wow-slot:hover{border-color:#FFD100;box-shadow:0 0 15px rgba(255,209,0,.45);z-index:20}
 .wow-slot.selected{border-color:#FFF569;box-shadow:0 0 18px rgba(255,245,105,.7)}
 .wow-slot.drag-over{border-color:#38bdf8;box-shadow:0 0 18px rgba(56,189,248,.8)}
 .wow-slot.drop-before{margin-left:14px;border-left:3px solid #38bdf8}
+.wow-slot.drop-after{margin-right:14px;border-right:3px solid #38bdf8}
 .wow-key-text{text-shadow:-1.5px -1.5px 0 #000,1.5px -1.5px 0 #000,-1.5px 1.5px 0 #000,1.5px 1.5px 0 #000,0 2px 3px rgba(0,0,0,.95)}
 .wow-tag-text{text-shadow:-1.25px -1.25px 0 #000,1.25px -1.25px 0 #000,-1.25px 1.25px 0 #000,1.25px 1.25px 0 #000,0 1.5px 2px rgba(0,0,0,.95)}
 .wow-tooltip{background:rgba(11,13,23,.96);border:1.5px solid #6b614d;box-shadow:0 12px 32px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.08);backdrop-filter:blur(8px)}
-textarea.auto-grow{field-sizing:content;resize:vertical}
-.tab-btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:8px;border:1px solid rgba(51,65,85,.8);background:#0d1015;color:#cbd5e1;font-size:13px;font-weight:700;letter-spacing:.025em;cursor:pointer;transition:all .15s ease}
+textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
+.tab-btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:9px 15px 9px 9px;min-height:38px;border-radius:8px;border:1px solid rgba(51,65,85,.8);background:#0d1015;color:#cbd5e1;font-size:13px;font-weight:700;letter-spacing:.02em;cursor:pointer;transition:all .15s ease}
 .tab-btn:hover{color:#fff;border-color:rgba(245,158,11,.5)}
 .tab-btn .tab-icon{position:relative;width:44px;height:44px;margin-left:-10px;margin-top:-12px;margin-bottom:-12px;border-radius:8px;border:2px solid #475569;background:#050608;overflow:hidden;flex-shrink:0;box-shadow:0 4px 10px rgba(0,0,0,.85);transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
 .tab-btn .tab-icon img{width:100%;height:100%;object-fit:cover;display:block}
 .tab-btn:hover .tab-icon{transform:scale(1.06);border-color:rgba(255,209,0,.65)}
 .tab-btn.active{background:linear-gradient(180deg,#2a2317 0%,#18140d 100%);border-color:#ffd100;color:#ffd100;box-shadow:0 0 14px rgba(255,209,0,.22)}
 .tab-btn.active .tab-icon{transform:scale(1.06);border-color:#ffd100;box-shadow:0 0 12px rgba(255,209,0,.45),0 4px 8px rgba(0,0,0,.8)}
+.io-icon-btn{min-height:34px;min-width:34px;padding:7px 10px;border-radius:8px;font-size:12px;display:inline-flex;align-items:center;justify-content:center;background:rgba(139,92,246,.2);color:#c4b5fd;border:1px solid rgba(139,92,246,.42);transition:all .15s ease;cursor:pointer}
+.io-icon-btn:hover:not(:disabled){background:rgba(139,92,246,.32);color:#ddd6fe}
+.io-icon-btn:disabled{opacity:.35;pointer-events:none}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:#0c0d12}::-webkit-scrollbar-thumb{background:#3c362a;border-radius:4px}::-webkit-scrollbar-thumb:hover{background:#5c5342}
 </style>
 </head>
@@ -44,19 +48,22 @@ textarea.auto-grow{field-sizing:content;resize:vertical}
 <div class="max-w-7xl w-full mx-auto flex-1 flex flex-col">
 <header class="bg-[#151921]/95 border border-[#4a3d28] rounded-xl p-4 md:p-6 mb-5 shadow-2xl">
 <div class="border-b border-[#2c3342] pb-5 flex flex-wrap items-start justify-between gap-3">
-<h1 class="font-wow text-xl sm:text-2xl md:text-3xl font-bold text-[#ffd100] tracking-wide leading-tight min-w-0 break-words">KEYBINDS, MACROS Y ROTACIONES <span id="tabLongName" class="block whitespace-pre-line text-base sm:text-lg md:text-xl font-semibold text-amber-200/90 tracking-wider mt-1">Sin pestañas</span></h1>
+<h1 class="font-wow text-xl sm:text-2xl md:text-3xl font-extrabold text-[#ffd100] tracking-tight leading-tight min-w-0 break-words">KEYBINDS, MACROS Y ROTACIONES <span id="tabLongName" class="block whitespace-pre-line text-base sm:text-lg md:text-xl font-semibold text-amber-200/90 tracking-normal mt-1">Sin pestañas</span></h1>
 <div class="flex items-center gap-2 ml-auto">
-<button id="openExportBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 bg-violet-500/20 hover:bg-violet-500/30 text-violet-300 border border-violet-500/40 transition shadow-md cursor-pointer"><i class="fa-solid fa-file-code"></i>Importar / Exportar</button>
+<button id="openExportBtn" type="button" title="Importar / Exportar configuración global" aria-label="Importar / Exportar configuración global" class="io-icon-btn shadow-md"><i class="fa-solid fa-file-code text-[15px]"></i></button>
 </div>
 </div>
 <div class="flex flex-col gap-3 pt-4">
+<div class="flex flex-wrap items-center justify-between gap-2">
 <div class="flex flex-wrap items-center justify-start gap-2">
-<button id="addTabBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-plus"></i>Nueva pestaña</button>
-<button id="moveTabLeftBtn" type="button" title="Mover pestaña a la izquierda" aria-label="Mover pestaña a la izquierda" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-600/80 transition flex items-center gap-1 cursor-pointer disabled:opacity-35 disabled:pointer-events-none"><i class="fa-solid fa-chevron-left text-[11px]"></i></button>
-<button id="moveTabRightBtn" type="button" title="Mover pestaña a la derecha" aria-label="Mover pestaña a la derecha" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-600/80 transition flex items-center gap-1 cursor-pointer disabled:opacity-35 disabled:pointer-events-none"><i class="fa-solid fa-chevron-right text-[11px]"></i></button>
-<button id="duplicateTabBtn" type="button" title="Duplicar pestaña" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-600/80 transition flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:pointer-events-none"><i class="fa-regular fa-clone text-[11px]"></i>Duplicar pestaña</button>
-<button id="editTabBtn" type="button" title="Editar pestaña" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 transition flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:pointer-events-none"><i class="fa-solid fa-pen text-[11px]"></i>Editar pestaña</button>
-<button id="deleteTabBtn" type="button" title="Borrar pestaña" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/35 transition flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:pointer-events-none"><i class="fa-solid fa-trash text-[11px]"></i>Borrar pestaña</button>
+<button id="addTabBtn" type="button" class="px-3.5 py-2 min-h-[34px] rounded-lg text-xs font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-plus text-[13px]"></i>Nueva pestaña</button>
+<button id="moveTabLeftBtn" type="button" title="Mover pestaña a la izquierda" aria-label="Mover pestaña a la izquierda" class="px-3 py-2 min-h-[34px] rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-600/80 transition flex items-center gap-1 cursor-pointer disabled:opacity-35 disabled:pointer-events-none"><i class="fa-solid fa-chevron-left text-[13px]"></i></button>
+<button id="moveTabRightBtn" type="button" title="Mover pestaña a la derecha" aria-label="Mover pestaña a la derecha" class="px-3 py-2 min-h-[34px] rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-600/80 transition flex items-center gap-1 cursor-pointer disabled:opacity-35 disabled:pointer-events-none"><i class="fa-solid fa-chevron-right text-[13px]"></i></button>
+<button id="duplicateTabBtn" type="button" title="Duplicar pestaña" class="px-3.5 py-2 min-h-[34px] rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-600/80 transition flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:pointer-events-none"><i class="fa-regular fa-clone text-[13px]"></i>Duplicar pestaña</button>
+<button id="editTabBtn" type="button" title="Editar pestaña" class="px-3.5 py-2 min-h-[34px] rounded-lg text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 transition flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:pointer-events-none"><i class="fa-solid fa-pen text-[13px]"></i>Editar pestaña</button>
+<button id="deleteTabBtn" type="button" title="Borrar pestaña" class="px-3.5 py-2 min-h-[34px] rounded-lg text-xs font-semibold bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/35 transition flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:pointer-events-none"><i class="fa-solid fa-trash text-[13px]"></i>Borrar pestaña</button>
+</div>
+<button id="tabIoBtn" type="button" title="Importar / Exportar pestaña" aria-label="Importar / Exportar pestaña" class="io-icon-btn ml-auto"><i class="fa-solid fa-file-code text-[15px]"></i></button>
 </div>
 <nav id="tabsContainer" class="flex flex-wrap items-center gap-3.5"></nav>
 </div>
@@ -65,14 +72,20 @@ textarea.auto-grow{field-sizing:content;resize:vertical}
 <main id="mainWorkspace" class="w-full flex-1 flex flex-col lg:flex-row lg:items-start gap-6 min-w-0">
 <section class="flex-1 flex flex-col gap-3.5 min-w-0">
 <div class="sticky top-3 z-30 bg-[#151921]/95 backdrop-blur-md border border-[#3a3222]/90 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 shadow-lg">
-<div class="relative flex-1 min-w-[100px]"><i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i><input type="text" id="searchInput" placeholder="Buscar hechizo, etiqueta o tecla..." class="w-full bg-slate-900/90 border border-slate-700/80 focus:border-amber-400 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 outline-none transition"></div>
+<div class="relative flex-1 min-w-[140px] flex items-center">
+<i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs pointer-events-none"></i>
+<input type="text" id="searchInput" placeholder="Buscar hechizo, etiqueta o tecla..." class="w-full bg-slate-900/90 border border-slate-700/80 focus:border-amber-400 rounded-lg pl-8 pr-16 py-2 min-h-[34px] text-xs text-slate-200 placeholder-slate-500 outline-none transition">
+<span id="searchCount" class="hidden absolute right-8 top-1/2 -translate-y-1/2 text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 pointer-events-none">0</span>
+<button id="clearSearchBtn" type="button" title="Limpiar búsqueda" aria-label="Limpiar búsqueda" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded text-slate-400 hover:text-white hover:bg-slate-800 flex items-center justify-center text-xs cursor-pointer transition"><i class="fa-solid fa-xmark"></i></button>
+</div>
 <div class="flex flex-wrap items-center justify-end gap-1.5 ml-auto">
-<button id="addBarBtn" type="button" title="Nueva barra" aria-label="Nueva barra" class="px-2.5 py-1.5 rounded-lg text-xs bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 transition shadow-md cursor-pointer disabled:opacity-40 disabled:pointer-events-none"><i class="fa-solid fa-plus text-[11px]"></i></button>
-<button id="moveBarUpBtn" type="button" title="Subir barra" aria-label="Subir barra" class="px-2.5 py-1.5 rounded-lg text-xs bg-slate-800/85 hover:bg-slate-700 text-slate-300 border border-slate-700/80 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"><i class="fa-solid fa-chevron-up text-[11px]"></i></button>
-<button id="moveBarDownBtn" type="button" title="Bajar barra" aria-label="Bajar barra" class="px-2.5 py-1.5 rounded-lg text-xs bg-slate-800/85 hover:bg-slate-700 text-slate-300 border border-slate-700/80 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"><i class="fa-solid fa-chevron-down text-[11px]"></i></button>
-<button id="duplicateBarBtn" type="button" title="Duplicar barra" aria-label="Duplicar barra" class="px-2.5 py-1.5 rounded-lg text-xs bg-slate-800/85 hover:bg-slate-700 text-slate-200 border border-slate-700/80 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"><i class="fa-regular fa-clone text-[11px]"></i></button>
-<button id="editBarBtn" type="button" title="Editar barra" aria-label="Editar barra" class="px-2.5 py-1.5 rounded-lg text-xs bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"><i class="fa-solid fa-pen text-[11px]"></i></button>
-<button id="deleteBarBtn" type="button" title="Borrar barra" aria-label="Borrar barra" class="px-2.5 py-1.5 rounded-lg text-xs bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/35 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"><i class="fa-solid fa-trash text-[11px]"></i></button>
+<button id="addBarBtn" type="button" title="Nueva barra" aria-label="Nueva barra" class="px-3 py-2 min-h-[34px] rounded-lg text-xs bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 transition shadow-md cursor-pointer disabled:opacity-40 disabled:pointer-events-none"><i class="fa-solid fa-plus text-[13px]"></i></button>
+<button id="moveBarUpBtn" type="button" title="Subir barra" aria-label="Subir barra" class="px-3 py-2 min-h-[34px] rounded-lg text-xs bg-slate-800/85 hover:bg-slate-700 text-slate-300 border border-slate-700/80 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"><i class="fa-solid fa-chevron-up text-[13px]"></i></button>
+<button id="moveBarDownBtn" type="button" title="Bajar barra" aria-label="Bajar barra" class="px-3 py-2 min-h-[34px] rounded-lg text-xs bg-slate-800/85 hover:bg-slate-700 text-slate-300 border border-slate-700/80 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"><i class="fa-solid fa-chevron-down text-[13px]"></i></button>
+<button id="duplicateBarBtn" type="button" title="Duplicar barra" aria-label="Duplicar barra" class="px-3 py-2 min-h-[34px] rounded-lg text-xs bg-slate-800/85 hover:bg-slate-700 text-slate-200 border border-slate-700/80 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"><i class="fa-regular fa-clone text-[13px]"></i></button>
+<button id="editBarBtn" type="button" title="Editar barra" aria-label="Editar barra" class="px-3 py-2 min-h-[34px] rounded-lg text-xs bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"><i class="fa-solid fa-pen text-[13px]"></i></button>
+<button id="deleteBarBtn" type="button" title="Borrar barra" aria-label="Borrar barra" class="px-3 py-2 min-h-[34px] rounded-lg text-xs bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/35 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"><i class="fa-solid fa-trash text-[13px]"></i></button>
+<button id="barIoBtn" type="button" title="Importar / Exportar barra" aria-label="Importar / Exportar barra" class="io-icon-btn"><i class="fa-solid fa-file-code text-[15px]"></i></button>
 </div>
 </div>
 <div id="barsContainer" class="flex flex-col gap-3.5 min-w-0"></div>
@@ -81,8 +94,11 @@ textarea.auto-grow{field-sizing:content;resize:vertical}
 <aside class="w-full lg:w-96 flex-shrink-0 flex flex-col gap-4 min-w-0">
 <div id="inspectorPanel" class="wow-tooltip rounded-xl p-5 flex flex-col gap-4 lg:sticky lg:top-6 will-change-transform">
 <div class="bg-slate-950/75 -mx-5 -mt-5 px-5 py-3 rounded-t-xl border-b border-slate-800 flex items-center justify-between gap-2">
-<button id="deleteSlotBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/40 disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-trash-can"></i>Eliminar slot</button>
-<button id="slotActionBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1.5 cursor-pointer"><i id="slotActionIcon" class="fa-regular fa-clone"></i><span id="slotActionText">Duplicar</span></button>
+<button id="deleteSlotBtn" type="button" class="px-3.5 py-2 min-h-[34px] rounded-lg text-xs font-semibold bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/40 disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-trash text-[13px]"></i>Eliminar slot</button>
+<div class="flex items-center gap-1.5 ml-auto">
+<button id="slotActionBtn" type="button" class="px-3.5 py-2 min-h-[34px] rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1.5 cursor-pointer"><i id="slotActionIcon" class="fa-regular fa-clone text-[13px]"></i><span id="slotActionText">Duplicar</span></button>
+<button id="slotIoBtn" type="button" title="Importar / Exportar slot" aria-label="Importar / Exportar slot" class="io-icon-btn"><i class="fa-solid fa-file-code text-[15px]"></i></button>
+</div>
 </div>
 
 <div id="inspectorHeader" class="border-b border-slate-800 pb-3.5 flex flex-col gap-2">
@@ -92,13 +108,12 @@ textarea.auto-grow{field-sizing:content;resize:vertical}
 <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute inset-x-0 bottom-0 bg-black/80 text-[9px] font-mono text-amber-300 py-0.5 text-center">Icono</span>
 </button>
 <div class="flex-1 min-w-0 flex flex-col gap-1">
-<div class="flex items-center gap-1.5 min-h-[22px] min-w-0">
-<button id="inspKeyBadge" type="button" title="Clic para editar atajo" class="min-w-[28px] px-2 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 font-mono font-bold text-xs text-center cursor-pointer transition flex-shrink-0">—</button>
-<input type="text" id="inspKeyInput" aria-label="Atajo (Tecla)" placeholder="Q, sMwU" maxlength="10" class="hidden w-16 bg-slate-900 border border-amber-400 rounded px-1.5 py-0.5 text-xs font-mono font-bold text-amber-300 outline-none flex-shrink-0">
-<input type="text" id="inspTitle" aria-label="Habilidad / Acción" placeholder="Nombre de habilidad o acción" class="hidden min-w-0 flex-1 bg-slate-950/60 hover:bg-slate-900/80 focus:bg-slate-900 border border-slate-800/90 hover:border-slate-700 focus:border-amber-400 rounded px-2 py-0.5 font-wow text-xs font-bold text-white outline-none transition">
+<div class="flex items-center gap-1.5 min-h-[24px] min-w-0">
+<button id="inspKeyBadge" type="button" title="Clic para editar atajo" class="min-w-[32px] min-h-[26px] px-2.5 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 font-mono font-bold text-xs text-center cursor-pointer transition flex-shrink-0">—</button>
+<input type="text" id="inspKeyInput" aria-label="Atajo (Tecla)" placeholder="Q, sMwU" maxlength="10" class="hidden w-16 bg-slate-900 border border-amber-400 rounded px-2 py-1 text-xs font-mono font-bold text-amber-300 outline-none flex-shrink-0">
+<input type="text" id="inspTitle" aria-label="Habilidad / Acción" placeholder="Nombre de habilidad o acción" class="hidden min-w-0 flex-1 bg-slate-950/60 hover:bg-slate-900/80 focus:bg-slate-900 border border-slate-800/90 hover:border-slate-700 focus:border-amber-400 rounded px-2.5 py-1 font-wow text-xs font-bold text-white outline-none transition">
 </div>
-<h2 id="inspTitleStatic" class="font-wow text-sm font-bold text-white leading-tight break-words">Sin slot</h2>
-<input type="text" id="inspTag" aria-label="Etiqueta / Leyenda" placeholder="Sin Etiqueta" class="hidden w-full bg-slate-950/60 hover:bg-slate-900/80 focus:bg-slate-900 border border-slate-800/90 hover:border-slate-700 focus:border-amber-400 rounded px-2 py-0.5 text-[11px] text-amber-200 placeholder-slate-500 outline-none transition">
+<input type="text" id="inspTag" aria-label="Etiqueta / Leyenda" placeholder="Sin Etiqueta" class="hidden w-full bg-slate-950/60 hover:bg-slate-900/80 focus:bg-slate-900 border border-slate-800/90 hover:border-slate-700 focus:border-amber-400 rounded px-2.5 py-1 text-[11px] text-amber-200 placeholder-slate-500 outline-none transition">
 <p id="inspBarName" class="text-[11px] text-slate-400 leading-tight break-words">Sin pestaña</p>
 </div>
 </div>
@@ -108,7 +123,7 @@ textarea.auto-grow{field-sizing:content;resize:vertical}
 <label for="inspIconInput" class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Icono (nombre)</label>
 <a href="https://www.wowhead.com/icons" target="_blank" rel="noopener noreferrer" class="text-[10px] text-amber-400/90 hover:text-amber-300 underline underline-offset-2 transition">Buscar Iconos</a>
 </div>
-<input type="text" id="inspIconInput" placeholder="ej: spell_shadow_lifedrain" class="w-full bg-slate-900 border border-slate-700 focus:border-amber-400 rounded px-2.5 py-1.5 text-[11px] font-mono text-slate-200 outline-none transition">
+<input type="text" id="inspIconInput" placeholder="ej: spell_shadow_lifedrain" class="w-full bg-slate-900 border border-slate-700 focus:border-amber-400 rounded px-2.5 py-2 text-[11px] font-mono text-slate-200 outline-none transition">
 </div>
 </div>
 
@@ -116,7 +131,7 @@ textarea.auto-grow{field-sizing:content;resize:vertical}
 <div>
 <div class="flex items-center justify-between mb-1">
 <label for="editMacro" class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Macro / Nota</label>
-<button id="copyMacroBtn" type="button" class="text-[11px] text-sky-400 hover:text-sky-300 flex items-center gap-1 cursor-pointer"><i class="fa-regular fa-copy"></i>Copiar</button>
+<button id="copyMacroBtn" type="button" class="px-2.5 py-1 min-h-[30px] rounded text-[11px] text-sky-400 hover:text-sky-300 hover:bg-sky-500/10 flex items-center gap-1 cursor-pointer transition"><i class="fa-regular fa-copy"></i>Copiar</button>
 </div>
 <textarea id="editMacro" rows="6" placeholder="#showtooltip&#10;/cast ..." class="auto-grow w-full bg-black/90 border border-amber-500/30 focus:border-amber-400 rounded-lg p-2.5 text-[11px] font-mono text-emerald-300 outline-none transition"></textarea>
 </div>
@@ -132,19 +147,19 @@ textarea.auto-grow{field-sizing:content;resize:vertical}
 
 <div id="tabModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
 <div class="wow-tooltip rounded-2xl max-w-lg w-full p-6 flex flex-col gap-4 border-2 border-amber-500/40">
-<div class="flex items-center justify-between border-b border-slate-800 pb-3"><h3 class="font-wow text-lg font-bold text-[#FFF569] flex items-center gap-2"><i class="fa-solid fa-layer-group text-amber-400"></i><span id="tabModalTitleText">Configurar Pestaña</span></h3><button id="closeTabModalBtn" type="button" class="text-slate-400 hover:text-white p-1 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button></div>
+<div class="flex items-center justify-between border-b border-slate-800 pb-3"><h3 class="font-wow text-lg font-bold text-[#FFF569] flex items-center gap-2"><i class="fa-solid fa-layer-group text-amber-400"></i><span id="tabModalTitleText">Configurar Pestaña</span></h3><button id="closeTabModalBtn" type="button" class="text-slate-400 hover:text-white p-1.5 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button></div>
 <div class="flex flex-col gap-3">
 <div><label for="tabNameInput" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Nombre corto</label><input type="text" id="tabNameInput" placeholder="ej: Mago Fuego" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-3 py-2 text-xs text-white outline-none"></div>
 <div><label for="tabLongNameInput" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Nombre Largo / Descripción</label><textarea id="tabLongNameInput" rows="3" placeholder="ej: MAGO FUEGO — M+ / RAID" class="auto-grow w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-3 py-2 text-xs text-amber-200 outline-none"></textarea></div>
 <div><label for="tabIconInput" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Icono (nombre o URL)</label><input type="text" id="tabIconInput" placeholder="ej: classicon_mage" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-3 py-2 text-xs font-mono text-slate-300 outline-none"></div>
 </div>
-<div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-800"><button id="cancelTabModalBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition cursor-pointer">Cancelar</button><button id="saveTabModalBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-black transition shadow-lg shadow-amber-500/20 cursor-pointer">Guardar pestaña</button></div>
+<div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-800"><button id="cancelTabModalBtn" type="button" class="px-4 py-2 min-h-[36px] rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition cursor-pointer">Cancelar</button><button id="saveTabModalBtn" type="button" class="px-4 py-2 min-h-[36px] rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-black transition shadow-lg shadow-amber-500/20 cursor-pointer">Guardar pestaña</button></div>
 </div>
 </div>
 
 <div id="barModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
 <div class="wow-tooltip rounded-2xl max-w-lg w-full p-6 flex flex-col gap-4 border-2 border-amber-500/40">
-<div class="flex items-center justify-between border-b border-slate-800 pb-3"><h3 class="font-wow text-lg font-bold text-[#FFF569] flex items-center gap-2"><i class="fa-solid fa-bars-staggered text-amber-400"></i><span id="barModalTitleText">Configurar Barra</span></h3><button id="closeBarModalBtn" type="button" class="text-slate-400 hover:text-white p-1 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button></div>
+<div class="flex items-center justify-between border-b border-slate-800 pb-3"><h3 class="font-wow text-lg font-bold text-[#FFF569] flex items-center gap-2"><i class="fa-solid fa-bars-staggered text-amber-400"></i><span id="barModalTitleText">Configurar Barra</span></h3><button id="closeBarModalBtn" type="button" class="text-slate-400 hover:text-white p-1.5 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button></div>
 <div class="flex flex-col gap-3">
 <div><label for="barTitleInput" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Título / Nota</label><textarea id="barTitleInput" rows="3" placeholder="Vacío para ahorrar espacio" class="auto-grow w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-3 py-2 text-xs text-white outline-none"></textarea></div>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -160,24 +175,24 @@ textarea.auto-grow{field-sizing:content;resize:vertical}
 <option value="wasdCore">1-4, Q, E, R, T, F, G, C, V</option>
 </select></div>
 </div>
-<div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-800"><button id="cancelBarModalBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition cursor-pointer">Cancelar</button><button id="saveBarModalBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-black transition shadow-lg shadow-amber-500/20 cursor-pointer">Guardar barra</button></div>
+<div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-800"><button id="cancelBarModalBtn" type="button" class="px-4 py-2 min-h-[36px] rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition cursor-pointer">Cancelar</button><button id="saveBarModalBtn" type="button" class="px-4 py-2 min-h-[36px] rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-black transition shadow-lg shadow-amber-500/20 cursor-pointer">Guardar barra</button></div>
 </div>
 </div>
 
 <div id="exportModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
 <div class="wow-tooltip rounded-2xl max-w-2xl w-full p-6 flex flex-col gap-4 border-2 border-amber-500/40">
-<div class="flex items-center justify-between border-b border-slate-800 pb-3"><h3 class="font-wow text-lg font-bold text-[#FFF569] flex items-center gap-2"><i class="fa-solid fa-scroll text-amber-400"></i>Importar / Exportar Configuración (.JSON)</h3><button id="closeExportBtn" type="button" class="text-slate-400 hover:text-white p-1 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button></div>
-<p class="text-xs text-slate-300 leading-relaxed">Descarga keybinds-wow.json para guardar tu configuración o pega/sube un JSON para aplicarlo al instante.</p>
+<div class="flex items-center justify-between border-b border-slate-800 pb-3"><h3 class="font-wow text-lg font-bold text-[#FFF569] flex items-center gap-2"><i class="fa-solid fa-scroll text-amber-400"></i><span id="exportModalTitle">Importar / Exportar Configuración (.JSON)</span></h3><button id="closeExportBtn" type="button" class="text-slate-400 hover:text-white p-1.5 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button></div>
+<p id="exportModalDesc" class="text-xs text-slate-300 leading-relaxed">Descarga keybinds-wow.json para guardar tu configuración o pega/sube un JSON para aplicarlo al instante.</p>
 <input type="file" id="jsonFileInput" accept=".json,application/json" class="hidden">
 <textarea id="exportTextarea" rows="11" class="w-full bg-[#07080b] border border-slate-700 rounded-xl p-3 font-mono text-xs text-emerald-300 outline-none focus:border-amber-400"></textarea>
 <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
 <div class="flex flex-wrap items-center gap-2">
-<button id="uploadJsonBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-purple-600/20 hover:bg-purple-600/30 text-purple-300 border border-purple-500/40 transition cursor-pointer"><i class="fa-solid fa-upload mr-1"></i>Subir .JSON</button>
-<button id="applyJsonBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-sky-600/20 hover:bg-sky-600/30 text-sky-300 border border-sky-500/40 transition cursor-pointer"><i class="fa-solid fa-file-import mr-1"></i>Aplicar texto</button>
+<button id="uploadJsonBtn" type="button" class="px-4 py-2 min-h-[36px] rounded-lg text-xs font-semibold bg-purple-600/20 hover:bg-purple-600/30 text-purple-300 border border-purple-500/40 transition cursor-pointer"><i class="fa-solid fa-upload mr-1"></i>Subir .JSON</button>
+<button id="applyJsonBtn" type="button" class="px-4 py-2 min-h-[36px] rounded-lg text-xs font-semibold bg-sky-600/20 hover:bg-sky-600/30 text-sky-300 border border-sky-500/40 transition cursor-pointer"><i class="fa-solid fa-file-import mr-1"></i>Aplicar texto</button>
 </div>
 <div class="flex flex-wrap items-center gap-2">
-<button id="copyExportBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 transition cursor-pointer"><i class="fa-regular fa-copy mr-1"></i>Copiar texto</button>
-<button id="downloadJsonBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-black transition shadow-lg shadow-amber-500/20 cursor-pointer"><i class="fa-solid fa-download mr-1"></i>Descargar keybinds-wow.json</button>
+<button id="copyExportBtn" type="button" class="px-4 py-2 min-h-[36px] rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 transition cursor-pointer"><i class="fa-regular fa-copy mr-1"></i>Copiar texto</button>
+<button id="downloadJsonBtn" type="button" class="px-4 py-2 min-h-[36px] rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-black transition shadow-lg shadow-amber-500/20 cursor-pointer"><i class="fa-solid fa-download mr-1"></i><span id="downloadJsonLabel">Descargar keybinds-wow.json</span></button>
 </div>
 </div>
 </div>
@@ -190,7 +205,7 @@ const JSON_FILE='./keybinds-wow.json',REMOTE_JSON_URL='https://gist.githubuserco
 const KEY_SEQ=['1','2','3','4','5','6','7','8','9','0','-','='];
 const SLOT_PRESETS={empty0:[],numsRow:[...KEY_SEQ],fKeys:['F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','F11','F12'],mouseExtra:['MD','MU','M3','M4','M5'],wasdWide:['Q','E','R','T','Y','S','F','G','Z','X','C','V'],wasdCore:['1','2','3','4','Q','E','R','T','F','G','C','V']};
 let tabsData=[],activeTab=-1,barsData=[],selectedBar=-1,selectedSlot=-1,editTabIdx=null,editBarIdx=null,dragSrc=null,toastTimer,scrollRaf=0;
-let editingKey=false,iconPopoverOpen=false;
+let editingKey=false,iconPopoverOpen=false,skipKeyBlurSave=false,ioScope='global';
 const $=id=>document.getElementById(id);
 const BLANK_IMG='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 const placeholderIcon=label=>{const t=(label||'').trim().slice(0,4);return t?`https://placehold.co/64x64/14161d/FFD100?text=${encodeURIComponent(t)}`:BLANK_IMG};
@@ -200,65 +215,53 @@ const barHeading=(b,i)=>b?.title||b?.badge||`Barra ${i+1}`;
 const currentSlot=()=>selectedSlot>=0?barsData[selectedBar]?.slots?.[selectedSlot]:undefined;
 const toggleModal=(id,show)=>{const m=$(id);m.classList.toggle('hidden',!show);m.classList.toggle('flex',show)};
 const newSlot=(key,name='Sin asignar')=>({key,name,tag:'',icon:'',macro:''});
+const slug=s=>String(s||'').trim().toLowerCase().replace(/[^a-z0-9-_]+/g,'-').replace(/^-+|-+$/g,'')||'item';
+const removeAt=(arr,idx)=>{if(idx>=0&&idx<arr.length)arr.splice(idx,1)};
+const moveItem=(arr,from,delta)=>{const to=from+delta;if(from<0||to<0||to>=arr.length)return false;const[m]=arr.splice(from,1);arr.splice(to,0,m);return true};
+const cloneAt=(arr,idx)=>idx>=0&&idx<arr.length?(arr.splice(idx+1,0,structuredClone(arr[idx])),idx+1):-1;
 
+function sanitizeSlot(s,i=0){
+  if(!s||typeof s!=='object'||typeof s.key!=='string'||typeof s.name!=='string')throw new Error(`Slot #${i+1} requiere "key" y "name".`);
+  return{key:s.key,name:s.name,tag:String(s.tag||''),icon:String(s.icon||''),macro:String(s.macro||'')};
+}
+function sanitizeBar(bar,b=0){
+  if(!bar||typeof bar!=='object'||!Array.isArray(bar.slots))throw new Error(`Barra #${b+1} sin "slots".`);
+  return{title:String(bar.title||''),badge:String(bar.badge||''),subtitle:String(bar.subtitle||''),slots:bar.slots.map(sanitizeSlot)};
+}
+function sanitizeTab(tab,t=0){
+  if(!tab||typeof tab!=='object'||!Array.isArray(tab.bars))throw new Error(`Pestaña #${t+1} sin "bars".`);
+  return{name:String(tab.name||tab.longName||`Pestaña ${t+1}`),longName:String(tab.longName||''),icon:String(tab.icon||''),bars:tab.bars.map(sanitizeBar)};
+}
 function sanitizeData(data){
   if(!data||typeof data!=='object'||!Array.isArray(data.tabs))throw new Error('JSON inválido: falta "tabs".');
-  return data.tabs.map((tab,t)=>{
-    if(!tab||typeof tab!=='object'||!Array.isArray(tab.bars))throw new Error(`Pestaña #${t+1} sin "bars".`);
-    return{
-      name:String(tab.name||tab.longName||`Pestaña ${t+1}`),
-      longName:String(tab.longName||''),
-      icon:String(tab.icon||''),
-      bars:tab.bars.map((bar,b)=>{
-        if(!bar||typeof bar!=='object'||!Array.isArray(bar.slots))throw new Error(`Barra #${b+1} sin "slots".`);
-        return{
-          title:String(bar.title||''),
-          badge:String(bar.badge||''),
-          subtitle:String(bar.subtitle||''),
-          slots:bar.slots.map((s,i)=>{
-            if(!s||typeof s!=='object'||typeof s.key!=='string'||typeof s.name!=='string')throw new Error(`Slot #${i+1} requiere "key" y "name".`);
-            return{key:s.key,name:s.name,tag:String(s.tag||''),icon:String(s.icon||''),macro:String(s.macro||'')};
-          })
-        };
-      })
-    };
-  });
+  return data.tabs.map(sanitizeTab);
 }
 
-function formatCompactJson(tabs){
-  const oneLine=obj=>JSON.stringify(obj);
-  const tabLines=tabs.map(tab=>{
-    const meta={name:tab.name,longName:tab.longName,icon:tab.icon};
-    const barLines=(tab.bars||[]).map(bar=>{
-      const slots=bar.slots||[];
-      if(!slots.length){
-        return`  ${JSON.stringify({title:bar.title,badge:bar.badge,subtitle:bar.subtitle,slots:[]})}`;
-      }
-      const barHead={title:bar.title,badge:bar.badge,subtitle:bar.subtitle};
-      const headStr=JSON.stringify(barHead).slice(0,-1);
-      const slotItems=slots.map(s=>`    ${oneLine({key:s.key,name:s.name,tag:s.tag,icon:s.icon,macro:s.macro})}`).join(',\n');
-      return`  ${headStr},"slots":[\n${slotItems}\n  ]}`;
-    });
-    const tabHead=JSON.stringify(meta).slice(0,-1);
-    return`${tabHead},"bars":[\n${barLines.join(',\n')}\n]}`;
-  });
-  return`{"tabs":[${tabLines.join(',')}]}`;
+const slotJsonLine=s=>JSON.stringify({key:s.key,name:s.name,tag:s.tag,icon:s.icon,macro:s.macro});
+function formatBarJson(bar,indent=''){
+  const slots=bar.slots||[],head=JSON.stringify({title:bar.title,badge:bar.badge,subtitle:bar.subtitle});
+  if(!slots.length)return`${indent}${head.slice(0,-1)},"slots":[]}`;
+  const items=slots.map(s=>`${indent}  ${slotJsonLine(s)}`).join(',\n');
+  return`${indent}${head.slice(0,-1)},"slots":[\n${items}\n${indent}]}`;
 }
+function formatTabJson(tab){
+  const head=JSON.stringify({name:tab.name,longName:tab.longName,icon:tab.icon});
+  return`${head.slice(0,-1)},"bars":[\n${(tab.bars||[]).map(b=>formatBarJson(b,'  ')).join(',\n')}\n]}`;
+}
+const formatCompactJson=tabs=>`{"tabs":[${tabs.map(formatTabJson).join(',')}]}`;
 
 function persist(notify=false){
   if(activeTab>=0&&tabsData[activeTab])tabsData[activeTab].bars=barsData;
   const json=formatCompactJson(tabsData);
   try{localStorage.setItem(STORAGE_KEY,json)}catch{}
-  if(notify)showToast('Guardado');
+  if(notify)showToast('Cambios guardados');
   return json;
 }
-
 function showToast(msg){
   const t=$('toast');$('toastMsg').textContent=msg;
   t.classList.remove('translate-y-20','opacity-0');
-  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add('translate-y-20','opacity-0'),2600);
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add('translate-y-20','opacity-0'),2400);
 }
-
 async function copyText(text,okMsg){
   if(!text.trim())return showToast('No hay contenido para copiar');
   try{await navigator.clipboard.writeText(text)}catch{
@@ -277,19 +280,14 @@ function normalizeSelection(){
   const slots=barsData[selectedBar].slots??[];
   if(!slots.length||selectedSlot>=slots.length)selectedSlot=-1;
 }
-
-function removeAt(arr,idx){if(idx>=0&&idx<arr.length)arr.splice(idx,1)}
-
 function syncBarModifiers(){
   const hasTab=activeTab>=0&&Boolean(tabsData[activeTab]),hasBar=hasTab&&selectedBar>=0&&Boolean(barsData[selectedBar]);
   $('addBarBtn').disabled=!hasTab;
   $('moveBarUpBtn').disabled=!hasBar||selectedBar<=0;
   $('moveBarDownBtn').disabled=!hasBar||selectedBar>=barsData.length-1;
-  $('duplicateBarBtn').disabled=!hasBar;
-  $('editBarBtn').disabled=!hasBar;
-  $('deleteBarBtn').disabled=!hasBar;
+  $('duplicateBarBtn').disabled=!hasBar;$('editBarBtn').disabled=!hasBar;$('deleteBarBtn').disabled=!hasBar;
+  $('barIoBtn').disabled=!hasTab;
 }
-
 function refreshSelectionUi(){renderBars();updateInspector();syncBarModifiers();syncInspectorScroll()}
 
 function renderAll(){
@@ -302,7 +300,6 @@ function renderAll(){
   $('duplicateTabBtn').disabled=!hasTab;$('editTabBtn').disabled=!hasTab;$('deleteTabBtn').disabled=!hasTab;
   syncBarModifiers();renderTabs();renderBars();updateInspector();syncInspectorScroll();
 }
-
 function renderTabs(){
   const nav=$('tabsContainer');
   if(!tabsData.length)return nav.replaceChildren();
@@ -325,13 +322,11 @@ function applyProfileData(raw){
   selectedBar=barsData.length?0:-1;selectedSlot=-1;
   persist();renderAll();
 }
-
 async function fetchJson(url){
   const res=await fetch(url,{cache:'no-store'});
   if(!res.ok)throw new Error(`HTTP ${res.status}`);
   return JSON.parse(await res.text());
 }
-
 async function initData(){
   try{const saved=localStorage.getItem(STORAGE_KEY);if(saved){applyProfileData(JSON.parse(saved));showToast('Configuración restaurada');return}}catch{}
   if(location.protocol!=='file:'){
@@ -342,34 +337,50 @@ async function initData(){
 }
 
 function clearDragIndicators(){
-  document.querySelectorAll('.wow-slot.drag-over,.wow-slot.drop-before').forEach(el=>el.classList.remove('drag-over','drop-before'));
+  document.querySelectorAll('.wow-slot.drag-over,.wow-slot.drop-before,.wow-slot.drop-after').forEach(el=>el.classList.remove('drag-over','drop-before','drop-after'));
   document.querySelectorAll('.wow-bar-frame.drag-over-bar').forEach(el=>el.classList.remove('drag-over-bar'));
 }
-
+function autoScrollDuringDrag(row,clientX,clientY){
+  if(row){
+    const r=row.getBoundingClientRect(),edge=44,step=18;
+    if(clientX>r.right-edge&&clientX<=r.right+24)row.scrollLeft+=step;
+    else if(clientX<r.left+edge&&clientX>=r.left-24)row.scrollLeft-=step;
+  }
+  if(typeof clientY==='number'){
+    const vh=window.innerHeight,vEdge=64,vStep=20;
+    if(clientY>vh-vEdge)window.scrollBy({top:vStep,behavior:'auto'});
+    else if(clientY<vEdge)window.scrollBy({top:-vStep,behavior:'auto'});
+  }
+}
 function calcDropIndex(row,x){
   const els=[...row.querySelectorAll('.wow-slot')];
   const idx=els.findIndex(el=>{const r=el.getBoundingClientRect();return x<r.left+r.width/2});
   return idx===-1?els.length:idx;
 }
-
+function highlightRowDropPosition(row,clientX){
+  const els=[...row.querySelectorAll('.wow-slot')];
+  els.forEach(el=>el.classList.remove('drop-before','drop-after'));
+  if(!els.length)return;
+  const idx=calcDropIndex(row,clientX);
+  (idx<els.length?els[idx]:els[els.length-1]).classList.add(idx<els.length?'drop-before':'drop-after');
+}
 function swapSlots(from,to){
   const a=barsData[from.bIdx]?.slots?.[from.sIdx],b=barsData[to.bIdx]?.slots?.[to.sIdx];
   if(!a||!b)return;
   for(const k of['name','tag','icon','macro'])[a[k],b[k]]=[b[k]||'',a[k]||''];
   selectedBar=to.bIdx;selectedSlot=to.sIdx;dragSrc=null;
-  persist();renderBars();updateInspector();showToast(`Intercambiado a tecla [${b.key}]`);
+  persist();renderBars();updateInspector();showToast(`Intercambiado a [${b.key||b.name}]`);
 }
-
 function moveSlotToBar(from,toBIdx,rawIdx){
   const src=barsData[from.bIdx],dst=barsData[toBIdx];
   if(!src?.slots?.[from.sIdx]||!dst)return;
   dst.slots??=[];
-  const[moved]=src.slots.splice(from.sIdx,1);
+  const sameBar=from.bIdx===toBIdx,[moved]=src.slots.splice(from.sIdx,1);
   let idx=Math.max(0,Math.min(rawIdx,dst.slots.length));
-  if(from.bIdx===toBIdx&&from.sIdx<rawIdx)idx=Math.max(0,idx-1);
+  if(sameBar&&from.sIdx<rawIdx)idx=Math.max(0,Math.min(dst.slots.length,rawIdx-1));
   dst.slots.splice(idx,0,moved);
   selectedBar=toBIdx;selectedSlot=idx;dragSrc=null;
-  persist();refreshSelectionUi();showToast(`Movido a ${barHeading(dst,toBIdx)} [${moved.key}]`);
+  persist();refreshSelectionUi();showToast(`Movido a ${barHeading(dst,toBIdx)} [${moved.key||moved.name}]`);
 }
 
 function openTabModal(idx=null){
@@ -378,7 +389,6 @@ function openTabModal(idx=null){
   $('tabNameInput').value=tab?.name||'';$('tabLongNameInput').value=tab?.longName||'';$('tabIconInput').value=tab?.icon||'';
   toggleModal('tabModal',true);$('tabNameInput').focus();
 }
-
 function saveTabFromModal(){
   const rawName=$('tabNameInput').value.trim()||(editTabIdx!==null?tabsData[editTabIdx].name:`Pestaña ${tabsData.length+1}`);
   const longName=$('tabLongNameInput').value.trim()||rawName.toUpperCase(),icon=$('tabIconInput').value.trim();
@@ -392,35 +402,22 @@ function saveTabFromModal(){
   }
   editTabIdx=null;persist();toggleModal('tabModal',false);renderAll();
 }
-
 function moveCurrentTab(delta){
-  const target=activeTab+delta;
-  if(activeTab<0||target<0||target>=tabsData.length)return;
-  if(tabsData[activeTab])tabsData[activeTab].bars=barsData;
-  const[moved]=tabsData.splice(activeTab,1);
-  tabsData.splice(target,0,moved);
-  activeTab=target;barsData=moved.bars??[];
+  if(activeTab>=0&&tabsData[activeTab])tabsData[activeTab].bars=barsData;
+  if(!moveItem(tabsData,activeTab,delta))return;
+  activeTab+=delta;barsData=tabsData[activeTab].bars??=[];
   persist();renderAll();showToast(delta<0?'Pestaña movida a la izquierda':'Pestaña movida a la derecha');
 }
-
 function duplicateCurrentTab(){
-  const tab=tabsData[activeTab];if(!tab)return;
-  const copy=structuredClone(tab);
-  tabsData.splice(++activeTab,0,copy);
-  barsData=copy.bars;selectedBar=barsData.length?0:-1;selectedSlot=-1;
+  const next=cloneAt(tabsData,activeTab);if(next<0)return;
+  activeTab=next;barsData=tabsData[activeTab].bars;selectedBar=barsData.length?0:-1;selectedSlot=-1;
   persist();renderAll();showToast('Pestaña duplicada');
 }
-
 function deleteCurrentTab(){
   if(activeTab<0||!tabsData[activeTab])return;
   removeAt(tabsData,activeTab);
   if(!tabsData.length){activeTab=selectedBar=selectedSlot=-1;barsData=[]}
-  else{
-    activeTab=Math.min(activeTab,tabsData.length-1);
-    barsData=tabsData[activeTab].bars??=[];
-    selectedBar=barsData.length?Math.min(selectedBar,barsData.length-1):-1;
-    selectedSlot=-1;
-  }
+  else{activeTab=Math.min(activeTab,tabsData.length-1);barsData=tabsData[activeTab].bars??=[];selectedBar=barsData.length?Math.min(selectedBar,barsData.length-1):-1;selectedSlot=-1}
   persist();renderAll();showToast('Pestaña eliminada');
 }
 
@@ -432,7 +429,6 @@ function openBarModal(idx=null){
   $('barInitialSlotsSelect').value='empty0';$('barInitialSlotsRow').classList.toggle('hidden',Boolean(bar));
   toggleModal('barModal',true);$('barTitleInput').focus();
 }
-
 function saveBarFromModal(){
   if(activeTab<0||!tabsData[activeTab])return;
   const title=$('barTitleInput').value.trim(),badge=$('barBadgeInput').value.trim(),subtitle=$('barSubtitleInput').value.trim();
@@ -448,79 +444,131 @@ function saveBarFromModal(){
   }
   editBarIdx=null;persist();toggleModal('barModal',false);renderAll();
 }
-
 function duplicateSelectedBar(){
-  const bar=barsData[selectedBar];if(!bar)return;
-  barsData.splice(++selectedBar,0,structuredClone(bar));selectedSlot=-1;
-  persist();renderAll();showToast('Barra duplicada');
+  const next=cloneAt(barsData,selectedBar);if(next<0)return;
+  selectedBar=next;selectedSlot=-1;persist();renderAll();showToast('Barra duplicada');
 }
-
 function moveSelectedBar(delta){
-  const target=selectedBar+delta;
-  if(selectedBar<0||target<0||target>=barsData.length)return;
-  const[moved]=barsData.splice(selectedBar,1);barsData.splice(target,0,moved);selectedBar=target;
-  persist();renderAll();
+  if(!moveItem(barsData,selectedBar,delta))return;
+  selectedBar+=delta;persist();renderAll();showToast(delta<0?'Barra subida':'Barra bajada');
 }
-
 function deleteSelectedBar(){
   removeAt(barsData,selectedBar);
-  selectedBar=barsData.length?Math.min(selectedBar,barsData.length-1):-1;
-  selectedSlot=-1;
+  selectedBar=barsData.length?Math.min(selectedBar,barsData.length-1):-1;selectedSlot=-1;
   persist();renderAll();showToast('Barra eliminada');
 }
 
 function createSlotInBar(bIdx){
   const bar=barsData[bIdx];if(!bar)return;
-  bar.slots??=[];
-  const idx=bar.slots.length;
+  bar.slots??=[];const idx=bar.slots.length;
   bar.slots.push(newSlot(KEY_SEQ[idx]??String(idx+1)));
-  selectedBar=bIdx;persist();refreshSelectionUi();showToast(`Slot creado en ${barHeading(bar,bIdx)}`);
+  selectedBar=bIdx;selectedSlot=idx;persist();refreshSelectionUi();showToast(`Slot creado en ${barHeading(bar,bIdx)}`);
 }
-
 function duplicateCurrentSlot(){
-  const bar=barsData[selectedBar],slot=currentSlot();if(!bar||!slot)return;
-  bar.slots.splice(++selectedSlot,0,structuredClone(slot));
-  persist();renderAll();showToast('Slot duplicado');
+  const slots=barsData[selectedBar]?.slots;if(!slots||selectedSlot<0)return;
+  const next=cloneAt(slots,selectedSlot);if(next<0)return;
+  selectedSlot=next;persist();renderAll();showToast('Slot duplicado');
 }
-
 function deleteCurrentSlot(){
-  const slots=barsData[selectedBar]?.slots;
-  if(!slots)return;
+  const slots=barsData[selectedBar]?.slots;if(!slots||selectedSlot<0)return;
   removeAt(slots,selectedSlot);
   selectedSlot=slots.length?Math.min(selectedSlot,slots.length-1):-1;
   persist();renderAll();showToast('Slot eliminado');
 }
 
+function getScopedJson(scope){
+  if(activeTab>=0&&tabsData[activeTab])tabsData[activeTab].bars=barsData;
+  if(scope==='tab')return tabsData[activeTab]?formatTabJson(tabsData[activeTab]):'';
+  if(scope==='bar')return barsData[selectedBar]?formatBarJson(barsData[selectedBar]):'';
+  if(scope==='slot'){const s=currentSlot();return s?slotJsonLine(s):''}
+  return formatCompactJson(tabsData);
+}
+function getScopedFilename(scope){
+  if(scope==='tab')return`pestana-${slug(tabsData[activeTab]?.name||tabsData[activeTab]?.longName||'tab')}.json`;
+  if(scope==='bar')return`barra-${slug(barHeading(barsData[selectedBar],selectedBar))}.json`;
+  if(scope==='slot')return`slot-${slug(currentSlot()?.name||currentSlot()?.key||'slot')}.json`;
+  return'keybinds-wow.json';
+}
+function openIoModal(scope){
+  ioScope=scope;const fileName=getScopedFilename(scope);
+  const titles={global:'Importar / Exportar Configuración (.JSON)',tab:'Importar / Exportar Pestaña (.JSON)',bar:'Importar / Exportar Barra (.JSON)',slot:'Importar / Exportar Slot (.JSON)'};
+  const descs={
+    global:`Descarga ${fileName} para guardar toda la configuración o pega/sube un JSON global para aplicarlo.`,
+    tab:`Descarga ${fileName} con esta pestaña o pega/sube un JSON de pestaña para aplicarlo a la pestaña activa.`,
+    bar:`Descarga ${fileName} con esta barra y sus slots o pega/sube un JSON de barra para aplicarlo.`,
+    slot:`Descarga ${fileName} con este slot o pega/sube un JSON de slot para aplicarlo al slot seleccionado.`
+  };
+  $('exportModalTitle').textContent=titles[scope]||titles.global;
+  $('exportModalDesc').textContent=descs[scope]||descs.global;
+  $('downloadJsonLabel').textContent=`Descargar ${fileName}`;
+  $('exportTextarea').value=getScopedJson(scope);
+  toggleModal('exportModal',true);
+}
+function applyScopedJson(parsed,scope){
+  if(scope==='tab'){
+    const cleanTab=sanitizeTab(Array.isArray(parsed?.tabs)?parsed.tabs[0]:parsed,activeTab>=0?activeTab:0);
+    if(activeTab>=0&&tabsData[activeTab])tabsData[activeTab]=cleanTab;
+    else{tabsData.push(cleanTab);activeTab=tabsData.length-1}
+    barsData=cleanTab.bars;selectedBar=barsData.length?0:-1;selectedSlot=-1;
+    persist();renderAll();return`Pestaña importada: ${tabHeading(cleanTab)}`;
+  }
+  if(scope==='bar'){
+    if(activeTab<0||!tabsData[activeTab])throw new Error('Selecciona o crea una pestaña primero.');
+    const cleanBar=sanitizeBar(Array.isArray(parsed?.bars)?parsed.bars[0]:parsed,selectedBar>=0?selectedBar:0);
+    if(selectedBar>=0&&barsData[selectedBar])barsData[selectedBar]=cleanBar;
+    else{barsData.push(cleanBar);selectedBar=barsData.length-1}
+    selectedSlot=-1;persist();renderAll();return`Barra importada: ${barHeading(cleanBar,selectedBar)}`;
+  }
+  if(scope==='slot'){
+    const bar=barsData[selectedBar];if(!bar)throw new Error('Selecciona o crea una barra primero.');
+    bar.slots??=[];
+    const cleanSlot=sanitizeSlot(Array.isArray(parsed?.slots)?parsed.slots[0]:parsed,selectedSlot>=0?selectedSlot:bar.slots.length);
+    if(selectedSlot>=0&&bar.slots[selectedSlot])bar.slots[selectedSlot]=cleanSlot;
+    else{bar.slots.push(cleanSlot);selectedSlot=bar.slots.length-1}
+    persist();renderAll();return`Slot importado: [${cleanSlot.key}] ${cleanSlot.name}`;
+  }
+  applyProfileData(parsed);
+  return`Importado: ${parsed.tabs?.[0]?tabHeading(parsed.tabs[0]):'Sin pestañas'}`;
+}
+
+function syncSearchUi(query,matches){
+  const hasQuery=Boolean(query);
+  $('clearSearchBtn').classList.toggle('hidden',!hasQuery);
+  $('searchCount').classList.toggle('hidden',!hasQuery);
+  if(hasQuery)$('searchCount').textContent=String(matches);
+}
+function renderEmptyBars(msg){
+  syncSearchUi($('searchInput').value.trim().toLowerCase(),0);
+  $('barsContainer').innerHTML=`<div class="wow-bar-frame rounded-xl p-6 text-center text-xs text-slate-400 cursor-default">${msg}</div>`;
+}
 function renderBars(){
   const container=$('barsContainer'),query=$('searchInput').value.trim().toLowerCase();
-  if(!tabsData.length){container.innerHTML='<div class="wow-bar-frame rounded-xl p-6 text-center text-xs text-slate-400 cursor-default">No hay pestañas creadas. Usa "Nueva pestaña" para comenzar.</div>';return}
-  if(!barsData.length){container.innerHTML='<div class="wow-bar-frame rounded-xl p-6 text-center text-xs text-slate-400 cursor-default">Esta pestaña no tiene barras. Usa el botón de nueva barra para crear una.</div>';return}
-  const frag=document.createDocumentFragment();
+  const prevScrolls=[...container.querySelectorAll('.wow-slots-row')].map(r=>r.scrollLeft);
+  if(!tabsData.length)return renderEmptyBars('No hay pestañas creadas. Usa "Nueva pestaña" para comenzar.');
+  if(!barsData.length)return renderEmptyBars('Esta pestaña no tiene barras. Usa el botón de nueva barra para crear una.');
+  let matchCount=0;const frag=document.createDocumentFragment();
   barsData.forEach((bar,bIdx)=>{
-    const {badge='',title='',subtitle='',slots=[]}=bar,isSelBar=bIdx===selectedBar;
-    const hasHeader=Boolean(badge||title||subtitle);
+    const {badge='',title='',subtitle='',slots=[]}=bar,isSelBar=bIdx===selectedBar,hasHeader=Boolean(badge||title||subtitle);
     const wrapper=document.createElement('div');
     wrapper.className=`wow-bar-frame rounded-xl ${hasHeader?'p-3 sm:p-3.5 pb-2 sm:pb-2.5':'p-3 sm:p-3.5'} transition-colors${isSelBar?' bar-selected':''}`;
     wrapper.addEventListener('click',()=>{if(selectedBar!==bIdx||selectedSlot!==-1){selectedBar=bIdx;selectedSlot=-1;refreshSelectionUi()}});
     wrapper.addEventListener('dragover',e=>{
-      if(!dragSrc)return;
-      e.preventDefault();e.dataTransfer.dropEffect='move';
+      if(!dragSrc)return;e.preventDefault();e.dataTransfer.dropEffect='move';
       clearDragIndicators();wrapper.classList.add('drag-over-bar');
-      const row=wrapper.querySelector('.wow-slots-row'),els=row?[...row.querySelectorAll('.wow-slot')]:[];
-      const idx=els.length?calcDropIndex(row,e.clientX):-1;
-      if(idx>=0&&idx<els.length)els[idx].classList.add('drop-before');
+      const row=wrapper.querySelector('.wow-slots-row');
+      autoScrollDuringDrag(row,e.clientX,e.clientY);
+      if(row)highlightRowDropPosition(row,e.clientX);
     });
     wrapper.addEventListener('dragleave',e=>{if(!wrapper.contains(e.relatedTarget))wrapper.classList.remove('drag-over-bar')});
     wrapper.addEventListener('drop',e=>{
-      if(!dragSrc)return;
-      e.preventDefault();e.stopPropagation();
+      if(!dragSrc)return;e.preventDefault();e.stopPropagation();
       const row=wrapper.querySelector('.wow-slots-row'),idx=row?calcDropIndex(row,e.clientX):0;
       clearDragIndicators();moveSlotToBar(dragSrc,bIdx,idx);
     });
     if(hasHeader){
       const head=document.createElement('div');head.className='wow-bar-header';
       if(badge){const sp=document.createElement('span');sp.className=`px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${BADGE_CLS}`;sp.textContent=badge;head.append(sp)}
-      if(title){const h2=document.createElement('h2');h2.className='font-wow text-xs sm:text-sm font-bold text-slate-100 tracking-wide leading-snug whitespace-pre-line';h2.textContent=title;head.append(h2)}
+      if(title){const h2=document.createElement('h2');h2.className='font-wow text-xs sm:text-sm font-bold text-slate-100 tracking-tight leading-snug whitespace-pre-line';h2.textContent=title;head.append(h2)}
       if(subtitle){const sub=document.createElement('span');sub.className='text-[11px] text-slate-400 leading-snug ml-auto';sub.textContent=subtitle;head.append(sub)}
       wrapper.append(head);
     }
@@ -528,6 +576,7 @@ function renderBars(){
     slots.forEach((slot,sIdx)=>{
       const macro=slot.macro||'',tagText=(slot.tag||'').trim();
       const match=!query||[slot.name,tagText,slot.key,macro].some(v=>v.toLowerCase().includes(query));
+      if(query&&match)matchCount++;
       const el=document.createElement('div');
       el.className=`wow-slot group${isSelBar&&sIdx===selectedSlot?' selected':''}${!match?' opacity-25 grayscale':''}`;
       el.draggable=true;
@@ -538,125 +587,111 @@ function renderBars(){
       if(slot.key&&(slot.icon||'').trim()){
         const keySpan=document.createElement('span');
         keySpan.className='absolute top-0.5 right-1 font-mono font-bold text-[12px] sm:text-[14px] text-white wow-key-text tracking-tighter pointer-events-none';
-        keySpan.textContent=slot.key;
-        el.append(keySpan);
+        keySpan.textContent=slot.key;el.append(keySpan);
       }
       if(tagText){
         const tagSpan=document.createElement('span');
         tagSpan.className='absolute inset-x-0.5 bottom-0.5 text-[9px] leading-tight text-amber-200 font-semibold truncate text-center wow-tag-text pointer-events-none';
-        tagSpan.textContent=tagText;
-        el.append(tagSpan);
+        tagSpan.textContent=tagText;el.append(tagSpan);
       }
       el.addEventListener('click',e=>{e.stopPropagation();selectedBar=bIdx;selectedSlot=sIdx;refreshSelectionUi()});
       el.addEventListener('dragstart',e=>{e.stopPropagation();dragSrc={bIdx,sIdx};e.dataTransfer.effectAllowed='move';el.classList.add('opacity-50')});
       el.addEventListener('dragend',()=>{el.classList.remove('opacity-50');clearDragIndicators();dragSrc=null});
-      el.addEventListener('dragover',e=>{if(!dragSrc)return;e.preventDefault();e.stopPropagation();clearDragIndicators();el.classList.add('drag-over')});
-      el.addEventListener('dragleave',()=>el.classList.remove('drag-over'));
-      el.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();clearDragIndicators();if(dragSrc&&(dragSrc.bIdx!==bIdx||dragSrc.sIdx!==sIdx))swapSlots(dragSrc,{bIdx,sIdx});dragSrc=null});
+      el.addEventListener('dragover',e=>{
+        if(!dragSrc)return;e.preventDefault();e.stopPropagation();clearDragIndicators();
+        el.closest('.wow-bar-frame')?.classList.add('drag-over-bar');
+        autoScrollDuringDrag(row,e.clientX,e.clientY);
+        const r=el.getBoundingClientRect(),isLast=sIdx===slots.length-1;
+        if(e.clientX>r.left+r.width*0.75&&isLast)el.classList.add('drop-after');
+        else if(e.clientX<r.left+r.width*0.25)el.classList.add('drop-before');
+        else el.classList.add('drag-over');
+      });
+      el.addEventListener('dragleave',()=>el.classList.remove('drag-over','drop-before','drop-after'));
+      el.addEventListener('drop',e=>{
+        e.preventDefault();e.stopPropagation();clearDragIndicators();
+        if(!dragSrc)return;
+        const r=el.getBoundingClientRect(),dropAfter=sIdx===slots.length-1&&e.clientX>r.left+r.width*0.75;
+        if(dropAfter)moveSlotToBar(dragSrc,bIdx,slots.length);
+        else if(dragSrc.bIdx!==bIdx||dragSrc.sIdx!==sIdx)swapSlots(dragSrc,{bIdx,sIdx});
+        else dragSrc=null;
+      });
       row.append(el);
     });
     wrapper.append(row);frag.append(wrapper);
   });
-  container.replaceChildren(frag);
+  syncSearchUi(query,matchCount);container.replaceChildren(frag);
+  container.querySelectorAll('.wow-slots-row').forEach((r,i)=>{if(prevScrolls[i])r.scrollLeft=prevScrolls[i]});
 }
 
 function setKeyEditMode(active){
   editingKey=active&&Boolean(currentSlot());
-  $('inspKeyBadge').classList.toggle('hidden',editingKey);
-  $('inspKeyInput').classList.toggle('hidden',!editingKey);
+  $('inspKeyBadge').classList.toggle('hidden',editingKey);$('inspKeyInput').classList.toggle('hidden',!editingKey);
   if(editingKey){$('inspKeyInput').value=currentSlot().key||'';$('inspKeyInput').focus();$('inspKeyInput').select()}
 }
-
 function setIconPopoverState(open){
   iconPopoverOpen=open&&Boolean(currentSlot());
   $('iconPopover').classList.toggle('hidden',!iconPopoverOpen);
   if(iconPopoverOpen){$('inspIconInput').value=currentSlot().icon||'';$('inspIconInput').focus()}
 }
-
 function updateInspector(){
   const bar=barsData[selectedBar],slot=currentSlot(),hasSlot=Boolean(bar&&slot);
   const barEmpty=Boolean(bar&&!bar.slots?.length),useCreate=!bar||barEmpty||!hasSlot;
   if(!hasSlot){editingKey=false;iconPopoverOpen=false}
-  $('inspectorFields').classList.toggle('hidden',!hasSlot);
-  $('inspectorEmpty').classList.toggle('hidden',hasSlot);
-  $('deleteSlotBtn').disabled=!hasSlot;
-  $('inspIconBtn').disabled=!hasSlot;
-  $('inspKeyBadge').disabled=!hasSlot;
-  $('inspTitle').classList.toggle('hidden',!hasSlot);
-  $('inspTag').classList.toggle('hidden',!hasSlot);
-  $('inspTitleStatic').classList.toggle('hidden',hasSlot);
-  $('inspKeyBadge').classList.toggle('hidden',editingKey);
-  $('inspKeyInput').classList.toggle('hidden',!editingKey);
+  $('inspectorFields').classList.toggle('hidden',!hasSlot);$('inspectorEmpty').classList.toggle('hidden',hasSlot);
+  $('deleteSlotBtn').disabled=!hasSlot;$('slotIoBtn').disabled=!bar;
+  $('inspIconBtn').disabled=!hasSlot;$('inspKeyBadge').disabled=!hasSlot;
+  ['inspTitle','inspTag'].forEach(id=>$(id).classList.toggle('hidden',!hasSlot));
+  $('inspKeyBadge').classList.toggle('hidden',editingKey);$('inspKeyInput').classList.toggle('hidden',!editingKey);
   $('iconPopover').classList.toggle('hidden',!iconPopoverOpen);
-
-  const btn=$('slotActionBtn');
-  btn.disabled=!bar;
-  $('slotActionIcon').className=useCreate?'fa-solid fa-plus':'fa-regular fa-clone';
+  const btn=$('slotActionBtn');btn.disabled=!bar;
+  $('slotActionIcon').className=useCreate?'fa-solid fa-plus text-[13px]':'fa-regular fa-clone text-[13px]';
   $('slotActionText').textContent=useCreate?'Crear slot':'Duplicar';
-  btn.className=`px-3 py-1.5 rounded-lg text-xs font-semibold ${useCreate?'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40':'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600'} disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1.5 cursor-pointer`;
+  btn.className=`px-3.5 py-2 min-h-[34px] rounded-lg text-xs font-semibold ${useCreate?'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40':'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600'} disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1.5 cursor-pointer`;
   if(!hasSlot){
-    $('inspIcon').src=placeholderIcon('');
-    $('inspKeyBadge').textContent='—';
-    $('inspTitleStatic').textContent=bar?'Barra (No es un slot)':(activeTab>=0?'Sin Barras':'Sin Pestañas');
+    $('inspIcon').src=placeholderIcon('');$('inspKeyBadge').textContent='—';
     $('inspBarName').textContent=bar?barHeading(bar,selectedBar):(activeTab>=0?'Cree al menos una barra':'Primero, cree al menos una pestaña');
-    $('inspectorEmptyMsg').textContent=bar?(barEmpty?'Barra sin slots. Puedes pulsar en "Crear slot" si deseas agregar uno.':'Barra seleccionada sin slot concreto. Pulsa "Crear slot" o elige un slot.'):'No hay nada seleccionado.';
+    $('inspectorEmptyMsg').textContent=bar?(barEmpty?'Barra sin slots. Puedes pulsar en "Crear slot" si deseas agregar uno.':'Barra seleccionada sin slot concreto. Pulsa "Crear slot" o elige un slot.'):'No hay ningún slot seleccionado.';
     return;
   }
-  $('inspIcon').src=iconUrl(slot.icon,slot.key);
-  $('inspKeyBadge').textContent=slot.key||'—';
-  if(!editingKey)$('inspKeyInput').value=slot.key||'';
-  $('inspTitle').value=slot.name??'';
-  $('inspTag').value=slot.tag??'';
+  $('inspIcon').src=iconUrl(slot.icon,slot.key);$('inspKeyBadge').textContent=slot.key||'—';
+  if(editingKey)$('inspKeyInput').value=slot.key||'';
+  $('inspTitle').value=slot.name??'';$('inspTag').value=slot.tag??'';
   $('inspBarName').textContent=barHeading(bar,selectedBar);
-  if(!iconPopoverOpen)$('inspIconInput').value=slot.icon||'';
-  $('editMacro').value=slot.macro||'';
+  $('inspIconInput').value=slot.icon||'';$('editMacro').value=slot.macro||'';
 }
-
 function updateSelectedSlot(notify=false){
   const slot=currentSlot();if(!slot)return;
   Object.assign(slot,{
     key:editingKey?$('inspKeyInput').value:(slot.key||''),
-    name:$('inspTitle').value||'Sin asignar',
-    tag:$('inspTag').value||'',
-    icon:iconPopoverOpen?$('inspIconInput').value:(slot.icon||''),
-    macro:$('editMacro').value
+    name:$('inspTitle').value||'Sin asignar',tag:$('inspTag').value||'',
+    icon:iconPopoverOpen?$('inspIconInput').value:(slot.icon||''),macro:$('editMacro').value
   });
-  $('inspIcon').src=iconUrl(slot.icon,slot.key);
-  $('inspKeyBadge').textContent=slot.key||'—';
+  $('inspIcon').src=iconUrl(slot.icon,slot.key);$('inspKeyBadge').textContent=slot.key||'—';
   persist(notify);renderBars();
 }
-
 function syncInspectorScroll(){
-  const panel=$('inspectorPanel'),main=$('mainWorkspace');
-  if(!panel||!main)return;
-  if(window.innerWidth<1024){panel.style.transform='';return}
+  const panel=$('inspectorPanel'),main=$('mainWorkspace');if(!panel||!main)return;
   panel.style.transform='';
-  const mRect=main.getBoundingClientRect(),pRect=panel.getBoundingClientRect();
-  const topOffset=24,baseTop=mRect.top+window.scrollY;
-  const desiredTop=Math.max(baseTop,window.scrollY+topOffset);
-  const maxTop=Math.max(baseTop,mRect.bottom+window.scrollY-pRect.height);
-  const offset=Math.max(0,Math.min(desiredTop,maxTop)-baseTop);
+  if(window.innerWidth<1024)return;
+  const mRect=main.getBoundingClientRect(),pRect=panel.getBoundingClientRect(),topOffset=24,baseTop=mRect.top+window.scrollY;
+  const offset=Math.max(0,Math.min(Math.max(baseTop,window.scrollY+topOffset),Math.max(baseTop,mRect.bottom+window.scrollY-pRect.height))-baseTop);
   panel.style.transform=offset>0?`translateY(${Math.round(offset)}px)`:'';
 }
-
 function scheduleInspectorScroll(){
-  if(scrollRaf)return;
-  scrollRaf=requestAnimationFrame(()=>{scrollRaf=0;syncInspectorScroll()});
+  if(!scrollRaf)scrollRaf=requestAnimationFrame(()=>{scrollRaf=0;syncInspectorScroll()});
 }
-
 function downloadJsonFile(){
-  const url=URL.createObjectURL(new Blob([persist()],{type:'application/json'}));
-  Object.assign(document.createElement('a'),{href:url,download:'keybinds-wow.json'}).click();
-  URL.revokeObjectURL(url);showToast('Archivo keybinds-wow.json descargado');
+  const content=$('exportTextarea').value.trim()||getScopedJson(ioScope);
+  const url=URL.createObjectURL(new Blob([content],{type:'application/json'})),fileName=getScopedFilename(ioScope);
+  Object.assign(document.createElement('a'),{href:url,download:fileName}).click();
+  URL.revokeObjectURL(url);showToast(`Archivo ${fileName} descargado`);
 }
-
 function importFromTextarea(){
   try{
-    const parsed=JSON.parse($('exportTextarea').value);applyProfileData(parsed);toggleModal('exportModal',false);
-    showToast(`Importado: ${parsed.tabs?.[0]?tabHeading(parsed.tabs[0]):'Sin pestañas'}`);
+    const msg=applyScopedJson(JSON.parse($('exportTextarea').value),ioScope);
+    toggleModal('exportModal',false);showToast(msg);
   }catch(err){showToast(`Error: ${err?.message||'JSON inválido'}`)}
 }
-
 function handleJsonFileUpload(e){
   const file=e.target.files?.[0];if(!file)return;
   const reader=new FileReader();
@@ -675,11 +710,14 @@ $('moveTabRightBtn').addEventListener('click',()=>moveCurrentTab(1));
 $('duplicateTabBtn').addEventListener('click',duplicateCurrentTab);
 $('editTabBtn').addEventListener('click',()=>openTabModal(activeTab));
 $('deleteTabBtn').addEventListener('click',deleteCurrentTab);
+$('tabIoBtn').addEventListener('click',()=>openIoModal('tab'));
 $('moveBarUpBtn').addEventListener('click',()=>moveSelectedBar(-1));
 $('moveBarDownBtn').addEventListener('click',()=>moveSelectedBar(1));
 $('duplicateBarBtn').addEventListener('click',duplicateSelectedBar);
 $('editBarBtn').addEventListener('click',()=>openBarModal(selectedBar));
 $('deleteBarBtn').addEventListener('click',deleteSelectedBar);
+$('barIoBtn').addEventListener('click',()=>openIoModal('bar'));
+$('slotIoBtn').addEventListener('click',()=>openIoModal('slot'));
 [['closeTabModalBtn','tabModal'],['cancelTabModalBtn','tabModal'],['closeBarModalBtn','barModal'],['cancelBarModalBtn','barModal'],['closeExportBtn','exportModal']].forEach(([b,m])=>$(b).addEventListener('click',()=>toggleModal(m,false)));
 $('saveTabModalBtn').addEventListener('click',saveTabFromModal);
 $('tabNameInput').addEventListener('keydown',e=>{if(e.key==='Enter')saveTabFromModal()});
@@ -688,7 +726,8 @@ $('saveBarModalBtn').addEventListener('click',saveBarFromModal);
 $('deleteSlotBtn').addEventListener('click',deleteCurrentSlot);
 $('slotActionBtn').addEventListener('click',()=>{const bar=barsData[selectedBar];if(bar)(!bar.slots?.length||!currentSlot())?createSlotInBar(selectedBar):duplicateCurrentSlot()});
 $('searchInput').addEventListener('input',renderBars);
-$('openExportBtn').addEventListener('click',()=>{$('exportTextarea').value=persist();toggleModal('exportModal',true)});
+$('clearSearchBtn').addEventListener('click',()=>{$('searchInput').value='';renderBars();$('searchInput').focus()});
+$('openExportBtn').addEventListener('click',()=>openIoModal('global'));
 $('uploadJsonBtn').addEventListener('click',()=>$('jsonFileInput').click());
 $('jsonFileInput').addEventListener('change',handleJsonFileUpload);
 $('applyJsonBtn').addEventListener('click',importFromTextarea);
@@ -702,27 +741,23 @@ $('inspIconInput').addEventListener('keydown',e=>{
   if(e.key==='Enter'){e.preventDefault();updateSelectedSlot(true);setIconPopoverState(false)}
   if(e.key==='Escape'){e.stopPropagation();setIconPopoverState(false)}
 });
-
 $('inspKeyBadge').addEventListener('click',e=>{e.stopPropagation();if(currentSlot())setKeyEditMode(true)});
 $('inspKeyInput').addEventListener('input',()=>updateSelectedSlot());
-$('inspKeyInput').addEventListener('blur',()=>{updateSelectedSlot(true);setKeyEditMode(false)});
+$('inspKeyInput').addEventListener('blur',()=>{if(skipKeyBlurSave){skipKeyBlurSave=false;return}updateSelectedSlot(true);setKeyEditMode(false)});
 $('inspKeyInput').addEventListener('keydown',e=>{
-  if(e.key==='Enter'){e.preventDefault();updateSelectedSlot(true);setKeyEditMode(false)}
-  if(e.key==='Escape'){e.stopPropagation();setKeyEditMode(false)}
+  if(e.key==='Enter'){e.preventDefault();skipKeyBlurSave=true;updateSelectedSlot(true);setKeyEditMode(false)}
+  if(e.key==='Escape'){e.stopPropagation();skipKeyBlurSave=true;setKeyEditMode(false)}
 });
-
 ['inspTitle','inspTag','editMacro'].forEach(id=>$(id).addEventListener('input',()=>updateSelectedSlot()));
 
 document.addEventListener('click',e=>{
   if(iconPopoverOpen&&!$('iconPopover').contains(e.target)&&!$('inspIconBtn').contains(e.target)){updateSelectedSlot(true);setIconPopoverState(false)}
   if(editingKey&&!$('inspKeyInput').contains(e.target)&&!$('inspKeyBadge').contains(e.target)){updateSelectedSlot(true);setKeyEditMode(false)}
 });
-
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape')['tabModal','barModal','exportModal'].forEach(m=>toggleModal(m,false));
   if(!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)&&e.key==='Delete'&&currentSlot()){e.preventDefault();deleteCurrentSlot()}
 });
-
 window.addEventListener('scroll',scheduleInspectorScroll,{passive:true});
 window.addEventListener('resize',scheduleInspectorScroll,{passive:true});
 window.addEventListener('DOMContentLoaded',initData);
