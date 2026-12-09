@@ -207,7 +207,7 @@ const barHeading=(b,i)=>b?.title||b?.badge||`Barra ${i+1}`;
 const currentSlot=()=>selectedSlot>=0?barsData[selectedBar]?.slots?.[selectedSlot]:undefined;
 const toggleModal=(id,show)=>{const m=$(id);if(!m)return;m.classList.toggle('hidden',!show);m.classList.toggle('flex',show)};
 const closeAllModals=()=>MODALS.forEach(m=>toggleModal(m,false));
-const newSlot=(key,name='Sin asignar')=>({key,name,tag:'',icon:'',macro:''});
+const newSlot=(key,name='')=>({key,name,tag:'',icon:'',macro:''});
 const slug=s=>String(s||'').trim().toLowerCase().replace(/[^a-z0-9-_]+/g,'-').replace(/^-+|-+$/g,'')||'item';
 const removeAt=(arr,idx)=>{if(idx>=0&&idx<arr.length)arr.splice(idx,1)};
 const moveItem=(arr,from,delta)=>{const to=from+delta;if(from<0||to<0||to>=arr.length)return false;const[m]=arr.splice(from,1);arr.splice(to,0,m);return true};
@@ -673,7 +673,7 @@ function updateSelectedSlot(notify=false){
   const slot=currentSlot();if(!slot)return;
   Object.assign(slot,{
     key:editingKey?$('inspKeyInput').value:(slot.key||''),
-    name:$('inspTitle').value||'Sin asignar',tag:$('inspTag').value||'',
+    name:$('inspTitle').value||'',tag:$('inspTag').value||'',
     icon:iconPopoverOpen?$('inspIconInput').value:(slot.icon||''),macro:$('editMacro').value
   });
   $('inspIcon').src=iconUrl(slot.icon,slot.key);$('inspKeyBadge').textContent=slot.key||'—';
