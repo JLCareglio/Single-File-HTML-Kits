@@ -26,8 +26,9 @@ body{background-color:var(--wow-bg);background-image:radial-gradient(ellipse 90%
 .wow-bar-frame{background:linear-gradient(180deg,#162124 0%,#0e1517 100%);border:1.5px solid #6e5332;border-radius:3px;box-shadow:0 8px 22px rgba(0,0,0,.72),inset 0 1px 0 rgba(217,182,120,.2);cursor:pointer;min-width:0;max-width:100%}
 .wow-bar-frame.bar-selected{border-color:#e3be76;box-shadow:0 0 14px rgba(27,125,184,.34),0 8px 22px rgba(0,0,0,.72),inset 0 1px 0 rgba(217,182,120,.32)}
 .wow-bar-frame.drag-over-bar{border-color:#38b6ff;box-shadow:0 0 14px rgba(56,182,255,.36),0 8px 22px rgba(0,0,0,.72)}
-.wow-bar-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:10px;padding:0 2px;min-width:0}
+.wow-bar-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:3px;margin-bottom:6px;padding:0 2px;min-width:0}
 .wow-slots-row{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--slot-gap);overflow-x:auto;overflow-y:hidden;max-width:100%;scrollbar-gutter:stable;padding-bottom:2px}
+.wow-slots-row.is-wrapped{flex-wrap:wrap;overflow-x:visible;overflow-y:visible;scrollbar-gutter:auto;padding-bottom:0}
 .wow-slot{position:relative;flex:0 0 var(--slot-size);width:var(--slot-size);height:var(--slot-size);min-width:var(--slot-size);min-height:var(--slot-size);max-width:var(--slot-size);max-height:var(--slot-size);background:#090f11;border:1.5px solid #6e5332;border-radius:2px;box-shadow:0 2px 4px rgba(0,0,0,.65);transition:border-color .15s cubic-bezier(.2,0,0,1),box-shadow .15s cubic-bezier(.2,0,0,1),opacity .15s ease,margin .15s ease;cursor:pointer;overflow:hidden;contain:strict}
 .wow-slot:hover{border-color:#e3be76;box-shadow:0 0 11px rgba(27,125,184,.5);z-index:20}
 .wow-slot.selected{border-color:#f2d492;box-shadow:0 0 14px rgba(227,190,118,.7)}
@@ -98,7 +99,7 @@ textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
 
 <main id="mainWorkspace" class="w-full flex-1 flex flex-col lg:flex-row lg:items-start gap-6 min-w-0">
 <section id="barsSection" aria-label="Editor de barras de acción, keybinds y macros" class="flex-1 flex flex-col gap-3.5 min-w-0">
-<div id="barsContainer" class="flex flex-col gap-3.5 min-w-0"></div>
+<div id="barsContainer" class="flex flex-col gap-1 min-w-0"></div>
 <div id="bottomAddBarWrap" class="hidden pt-1"></div>
 </section>
 
@@ -207,11 +208,11 @@ textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
 const BASE_TITLE='Barras de Acción para World of Warcraft',JSON_FILE='./keybinds-wow.json',REMOTE_JSON_URL='https://gist.githubusercontent.com/JLCareglio/409587728958c8ebd32e34710091568d/raw/keybinds-wow.json',STORAGE_KEY='wow_keybinds_v2',FILTER_KEY='wow_keybinds_filters_v1',BADGE_CLS='bg-[#1b7db8]/20 text-[#93d5fa] border-[#1b7db8]/50';
 const KEY_SEQ=['1','2','3','4','5','6','7','8','9','0','-','='];
 const MODALS=['tabModal','barModal','exportModal'];
-const VIS_DEFS=[['tags','Ver Etiquetas'],['keys','Ver Atajos'],['titles','Ver Titulos'],['subtitles','Ver Subtitulos'],['badges','Ver Insignias']];
-let visFilters=Object.fromEntries(VIS_DEFS.map(([k])=>[k,true]));
+const VIS_DEFS=[['tags','Ver Etiquetas'],['keys','Ver Atajos'],['titles','Titulos'],['subtitles','Subtitulos'],['badges','Insignias'],['lineWrap','Soft Wrap']];
+let visFilters={...Object.fromEntries(VIS_DEFS.map(([k])=>[k,true])),lineWrap:false};
 try{Object.assign(visFilters,JSON.parse(localStorage.getItem(FILTER_KEY)||'{}'))}catch{}
 let tabsData=[],activeTab=-1,barsData=[],selectedBar=-1,selectedSlot=-1,editTabIdx=null,editBarIdx=null,dragSrc=null,toastTimer,scrollRaf=0;
-let editingKey=false,iconPopoverOpen=false,skipKeyBlurSave=false,ioScope='global',pendingScrollSlot=null;
+let editingKey=false,iconPopoverOpen=false,skipKeyBlurSave=false,ioScope='global',pendingScrollSlot=null,pendingScrollBar=null;
 const $=id=>document.getElementById(id);
 const BLANK_IMG='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 const placeholderIcon=label=>{const t=(label||'').trim().slice(0,4);return t?`https://placehold.co/64x64/0d1619/e3be76?text=${encodeURIComponent(t)}`:BLANK_IMG};
@@ -233,7 +234,7 @@ function renderVisFilters(){
   VIS_DEFS.forEach(([key,label])=>{
     const lbl=document.createElement('label');lbl.className='flt-toggle';
     const inp=Object.assign(document.createElement('input'),{type:'checkbox',checked:Boolean(visFilters[key]),className:'sr-only'});
-    inp.addEventListener('change',()=>{visFilters[key]=inp.checked;try{localStorage.setItem(FILTER_KEY,JSON.stringify(visFilters))}catch{}renderBars()});
+    inp.addEventListener('change',()=>{visFilters[key]=inp.checked;try{localStorage.setItem(FILTER_KEY,JSON.stringify(visFilters))}catch{}renderBars();syncInspectorScroll()});
     const dot=document.createElement('span');dot.className='flt-dot';
     const txt=document.createElement('span');txt.textContent=label;
     lbl.append(inp,dot,txt);frag.append(lbl);
@@ -310,7 +311,7 @@ function syncBottomAddBar(){
   btn.type='button';
   btn.className='w-full py-3 px-4 rounded-[3px] border border-dashed border-[#729648]/70 bg-[#4f6b32]/20 hover:bg-[#4f6b32]/35 hover:border-[#9bc465] text-[#c9e09b] text-xs font-bold tracking-wide transition flex items-center justify-center gap-2 cursor-pointer shadow';
   btn.innerHTML='<i class="fa-solid fa-plus text-[13px]"></i><span>Agregar Barra de Accion</span>';
-  btn.addEventListener('click',e=>{e.stopPropagation();createBarDirect()});
+  btn.addEventListener('click',e=>{e.stopPropagation();createBarDirect(barsData.length)});
   wrap.replaceChildren(btn);
 }
 function refreshSelectionUi(){renderBars();updateInspector();syncBottomAddBar();syncInspectorScroll()}
@@ -366,7 +367,7 @@ function clearDragIndicators(){
   document.querySelectorAll('.wow-bar-frame.drag-over-bar').forEach(el=>el.classList.remove('drag-over-bar'));
 }
 function autoScrollDuringDrag(row,clientX,clientY){
-  if(row){
+  if(row&&!visFilters.lineWrap){
     const r=row.getBoundingClientRect(),edge=44,step=18;
     if(clientX>r.right-edge&&clientX<=r.right+24)row.scrollLeft+=step;
     else if(clientX<r.left+edge&&clientX>=r.left-24)row.scrollLeft-=step;
@@ -377,16 +378,26 @@ function autoScrollDuringDrag(row,clientX,clientY){
     else if(clientY<vEdge)window.scrollBy({top:-vStep,behavior:'auto'});
   }
 }
-function calcDropIndex(row,x){
+function calcDropIndex(row,x,y){
   const els=[...row.querySelectorAll('.wow-slot')];
-  const idx=els.findIndex(el=>{const r=el.getBoundingClientRect();return x<r.left+r.width/2});
+  if(!els.length)return 0;
+  if(!visFilters.lineWrap){
+    const idx=els.findIndex(el=>{const r=el.getBoundingClientRect();return x<r.left+r.width/2});
+    return idx===-1?els.length:idx;
+  }
+  const idx=els.findIndex(el=>{
+    const r=el.getBoundingClientRect();
+    if(y<r.top-4)return true;
+    if(y<=r.bottom+4&&x<r.left+r.width/2)return true;
+    return false;
+  });
   return idx===-1?els.length:idx;
 }
-function highlightRowDropPosition(row,clientX){
+function highlightRowDropPosition(row,clientX,clientY){
   const els=[...row.querySelectorAll('.wow-slot')];
   els.forEach(el=>el.classList.remove('drop-before','drop-after'));
   if(!els.length)return;
-  const idx=calcDropIndex(row,clientX);
+  const idx=calcDropIndex(row,clientX,clientY);
   (idx<els.length?els[idx]:els[els.length-1]).classList.add(idx<els.length?'drop-before':'drop-after');
 }
 function swapSlots(from,to){
@@ -454,7 +465,7 @@ function createBarDirect(atIdx=null){
   const insertAt=typeof atIdx==='number'?Math.max(0,Math.min(atIdx,barsData.length)):(selectedBar>=0?Math.min(selectedBar+1,barsData.length):barsData.length);
   const bar={title:'',badge:'',subtitle:'',slots:[]};
   barsData.splice(insertAt,0,bar);
-  selectedBar=insertAt;selectedSlot=-1;
+  selectedBar=insertAt;selectedSlot=-1;pendingScrollBar=insertAt;
   persist();renderAll();showToast(`Barra creada: ${barHeading(bar,insertAt)}`);
 }
 function openBarModal(idx=null){
@@ -488,13 +499,13 @@ function deleteSelectedBar(){
 
 function buildBarEditToolbar(bIdx){
   const bar=document.createElement('div');
-  bar.className = 'bar-edit-toolbar inline-flex items-center gap-1 w-fit';
+  bar.className = 'bar-edit-toolbar inline-flex self-end items-center gap-1 w-fit pt-1';
   bar.addEventListener('click',e=>e.stopPropagation());
   const defs=[
+    ['Nueva barra debajo','fa-solid fa-plus','bg-[#4f6b32]/35 hover:bg-[#4f6b32]/50 text-[#c9e09b] border border-[#729648]/60',false,()=>createBarDirect(bIdx+1)],
     ['Subir barra','fa-solid fa-chevron-up','bg-[#172327] hover:bg-[#1f3035] text-[#cad6d2] border border-[#35494a]',bIdx<=0,()=>moveSelectedBar(-1)],
     ['Bajar barra','fa-solid fa-chevron-down','bg-[#172327] hover:bg-[#1f3035] text-[#cad6d2] border border-[#35494a]',bIdx>=barsData.length-1,()=>moveSelectedBar(1)],
     ['Duplicar barra','fa-regular fa-clone','bg-[#172327] hover:bg-[#1f3035] text-[#e6ede8] border border-[#35494a]',false,duplicateSelectedBar],
-    ['Nueva barra debajo','fa-solid fa-plus','bg-[#4f6b32]/35 hover:bg-[#4f6b32]/50 text-[#c9e09b] border border-[#729648]/60',false,()=>createBarDirect(bIdx+1)],
     ['Editar barra','fa-solid fa-pen','bg-[#9c6f3b]/25 hover:bg-[#9c6f3b]/38 text-[#ebd096] border border-[#9c6f3b]/55',false,()=>openBarModal(bIdx)],
     ['Borrar barra','fa-solid fa-trash','bg-rose-950/55 hover:bg-rose-900/65 text-rose-200 border border-rose-700/60',false,deleteSelectedBar],
     ['Importar / Exportar barra','fa-solid fa-file-code','bg-[#1b7db8]/20 hover:bg-[#1b7db8]/34 text-[#93d5fa] border border-[#1b7db8]/48',false,()=>openIoModal('bar')]
@@ -508,12 +519,20 @@ function buildBarEditToolbar(bIdx){
   return bar;
 }
 
+function scrollBarIntoView(bIdx){
+  const group=$('barsContainer')?.querySelector(`[data-bar-idx="${bIdx}"]`);
+  if(!group)return;
+  group.scrollIntoView({behavior:'auto',block:'nearest'});
+  syncInspectorScroll();
+}
 function scrollSlotIntoRowView(bIdx,sIdx){
   const row=$('barsContainer')?.querySelector(`[data-bar-idx="${bIdx}"] .wow-slots-row`);
   const slotEl=row?.children?.[sIdx];
-  if(!row||!slotEl||row.scrollWidth<=row.clientWidth)return;
+  if(!row||!slotEl)return;
+  if(visFilters.lineWrap){slotEl.scrollIntoView({behavior:'auto',block:'nearest'});return}
+  if(row.scrollWidth<=row.clientWidth)return;
   const targetLeft=Math.max(0,Math.min(row.scrollWidth-row.clientWidth,slotEl.offsetLeft+slotEl.offsetWidth-row.clientWidth+12));
-  row.scrollLeft=targetLeft
+  row.scrollLeft=targetLeft;
 }
 function createSlotInBar(bIdx){
   const bar=barsData[bIdx];if(!bar)return;
@@ -597,13 +616,13 @@ function syncSearchUi(query,matches){
   if(hasQuery)$('searchCount').textContent=String(matches);
 }
 function renderEmptyBars(msg){
-  pendingScrollSlot=null;
+  pendingScrollSlot=null;pendingScrollBar=null;
   syncSearchUi($('searchInput').value.trim().toLowerCase(),0);
   $('barsContainer').innerHTML=`<div class="wow-bar-frame p-6 text-center text-xs text-[#9bb0ac] cursor-default">${msg}</div>`;
 }
 function renderBars(){
   const container=$('barsContainer'),query=$('searchInput').value.trim().toLowerCase();
-  const prevScrolls=[...container.querySelectorAll('.wow-slots-row')].map(r=>r.scrollLeft);
+  const prevScrolls=!visFilters.lineWrap?[...container.querySelectorAll('.wow-slots-row')].map(r=>r.scrollLeft):[];
   if(!tabsData.length)return renderEmptyBars('No hay pestañas creadas. Usa "Nueva pestaña" para comenzar.');
   if(!barsData.length)return renderEmptyBars('Esta pestaña no tiene barras. Usa "Agregar Barra de Accion" para crear una.');
   let matchCount=0;const frag=document.createDocumentFragment();
@@ -612,11 +631,11 @@ function renderBars(){
     const showBadge=Boolean(badge&&visFilters.badges),showTitle=Boolean(title&&visFilters.titles),showSub=Boolean(subtitle&&visFilters.subtitles);
     const hasHeader=showBadge||showTitle||showSub;
     const group=document.createElement('div');
-    group.className='flex flex-col gap-1.5 min-w-0';
+    group.className='flex flex-col gap-0.5 min-w-0';
     group.dataset.barIdx=String(bIdx);
     if(isSelBar)group.append(buildBarEditToolbar(bIdx));
     const wrapper=document.createElement('div');
-    wrapper.className=`wow-bar-frame ${hasHeader?'p-3 sm:p-3.5 pb-2 sm:pb-2.5':'p-3 sm:p-3.5'} transition-colors${isSelBar?' bar-selected':''}`;
+    wrapper.className=`wow-bar-frame p-2 transition-colors${isSelBar?' bar-selected':''}`;
     wrapper.addEventListener('click',e=>{
       e.stopPropagation();
       if(selectedBar===bIdx&&selectedSlot===-1){selectedBar=-1;refreshSelectionUi();return}
@@ -627,12 +646,12 @@ function renderBars(){
       clearDragIndicators();wrapper.classList.add('drag-over-bar');
       const row=wrapper.querySelector('.wow-slots-row');
       autoScrollDuringDrag(row,e.clientX,e.clientY);
-      if(row)highlightRowDropPosition(row,e.clientX);
+      if(row)highlightRowDropPosition(row,e.clientX,e.clientY);
     });
     wrapper.addEventListener('dragleave',e=>{if(!wrapper.contains(e.relatedTarget))wrapper.classList.remove('drag-over-bar')});
     wrapper.addEventListener('drop',e=>{
       if(!dragSrc)return;e.preventDefault();e.stopPropagation();
-      const row=wrapper.querySelector('.wow-slots-row'),idx=row?calcDropIndex(row,e.clientX):0;
+      const row=wrapper.querySelector('.wow-slots-row'),idx=row?calcDropIndex(row,e.clientX,e.clientY):0;
       clearDragIndicators();moveSlotToBar(dragSrc,bIdx,idx);
     });
     if(hasHeader){
@@ -642,7 +661,7 @@ function renderBars(){
       if(showSub){const sub=document.createElement('span');sub.className='text-[11px] text-[#9bb0ac] leading-snug ml-auto';sub.textContent=subtitle;head.append(sub)}
       wrapper.append(head);
     }
-    const row=document.createElement('div');row.className='wow-slots-row';
+    const row=document.createElement('div');row.className=`wow-slots-row${visFilters.lineWrap?' is-wrapped':''}`;
     slots.forEach((slot,sIdx)=>{
       const macro=slot.macro||'',tagText=(slot.tag||'').trim();
       const match=!query||[slot.name,tagText,slot.key,macro].some(v=>v.toLowerCase().includes(query));
@@ -696,7 +715,11 @@ function renderBars(){
     wrapper.append(row);group.append(wrapper);frag.append(group);
   });
   syncSearchUi(query,matchCount);container.replaceChildren(frag);
-  container.querySelectorAll('.wow-slots-row').forEach((r,i)=>{if(prevScrolls[i])r.scrollLeft=prevScrolls[i]});
+  if(!visFilters.lineWrap)container.querySelectorAll('.wow-slots-row').forEach((r,i)=>{if(prevScrolls[i])r.scrollLeft=prevScrolls[i]});
+  if(pendingScrollBar!==null){
+    const barIdx=pendingScrollBar;pendingScrollBar=null;
+    requestAnimationFrame(()=>scrollBarIntoView(barIdx));
+  }
   if(pendingScrollSlot){
     const{bIdx,sIdx}=pendingScrollSlot;pendingScrollSlot=null;
     requestAnimationFrame(()=>scrollSlotIntoRowView(bIdx,sIdx));
@@ -729,7 +752,7 @@ function updateInspector(){
   btn.className=`px-3.5 py-2 min-h-[34px] rounded-[2px] text-xs font-semibold ${useCreate?'bg-[#4f6b32]/35 hover:bg-[#4f6b32]/50 text-[#c9e09b] border border-[#729648]/60':'bg-[#172327] hover:bg-[#1f3035] text-[#e6ede8] border border-[#35494a]'} disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1.5 cursor-pointer`;
   if(!hasSlot){
     $('inspIcon').src=placeholderIcon('');$('inspKeyBadge').textContent='—';
-    $('inspBarName').textContent=bar?barHeading(bar,selectedBar):(activeTab>=0?'Ninguna barra seleccionada':'Primero, cree al menos una pestaña');
+    $('inspBarName').textContent=bar?barHeading(bar,selectedBar):(activeTab>=0?'Ninguna barra seleccionada':'Primero, creá al menos una pestaña');
     $('inspectorEmptyMsg').textContent=bar?(barEmpty?'Barra sin slots. Puedes pulsar en "Crear slot" si deseas agregar uno.':'Barra seleccionada sin slot concreto. Pulsa "Crear slot" o elige un slot.'):(activeTab>=0?'Selecciona una barra o usa "Agregar Barra de Accion".':'No hay ningún slot seleccionado.');
     return;
   }
