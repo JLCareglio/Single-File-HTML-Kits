@@ -208,7 +208,7 @@ textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
 const BASE_TITLE='Barras de Acción para World of Warcraft',JSON_FILE='./keybinds-wow.json',REMOTE_JSON_URL='https://gist.githubusercontent.com/JLCareglio/409587728958c8ebd32e34710091568d/raw/keybinds-wow.json',STORAGE_KEY='wow_keybinds_v2',FILTER_KEY='wow_keybinds_filters_v1',BADGE_CLS='bg-[#1b7db8]/20 text-[#93d5fa] border-[#1b7db8]/50';
 const KEY_SEQ=['1','2','3','4','5','6','7','8','9','0','-','='];
 const MODALS=['tabModal','barModal','exportModal'];
-const VIS_DEFS=[['tags','Ver Etiquetas'],['keys','Ver Atajos'],['titles','Titulos'],['subtitles','Subtitulos'],['badges','Insignias'],['lineWrap','Soft Wrap']];
+const VIS_DEFS=[['tags','Etiquetas'],['keys','Atajos'],['titles','Titulos'],['subtitles','Subtitulos'],['badges','Insignias'],['lineWrap','Soft Wrap']];
 let visFilters={...Object.fromEntries(VIS_DEFS.map(([k])=>[k,true])),lineWrap:false};
 try{Object.assign(visFilters,JSON.parse(localStorage.getItem(FILTER_KEY)||'{}'))}catch{}
 let tabsData=[],activeTab=-1,barsData=[],selectedBar=-1,selectedSlot=-1,editTabIdx=null,editBarIdx=null,dragSrc=null,toastTimer,scrollRaf=0;
