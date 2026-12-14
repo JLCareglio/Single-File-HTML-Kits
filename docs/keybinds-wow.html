@@ -110,6 +110,7 @@ textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
 <div class="flex items-center gap-1.5 ml-auto">
 <button id="slotActionBtn" type="button" class="px-3.5 py-2 min-h-[34px] rounded-[2px] text-xs font-semibold bg-[#172327] hover:bg-[#1f3035] text-[#e6ede8] border border-[#35494a] disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1.5 cursor-pointer"><i id="slotActionIcon" class="fa-regular fa-clone text-[13px]"></i><span id="slotActionText">Duplicar</span></button>
 <button id="slotIoBtn" type="button" title="Importar / Exportar slot" aria-label="Importar / Exportar slot" class="io-icon-btn"><i class="fa-solid fa-file-code text-[18px]"></i></button>
+<button id="scrollToBarsBtn" type="button" title="Volver a barra seleccionada" aria-label="Volver a barra seleccionada" class="lg:hidden min-h-[34px] min-w-[34px] px-2.5 py-1.5 rounded-[2px] text-xs font-semibold bg-[#172327] hover:bg-[#1f3035] text-[#f2d492] border border-[#35494a] hover:border-[#d9b678] transition inline-flex items-center justify-center cursor-pointer"><i class="fa-solid fa-arrow-up"></i></button>
 </div>
 </div>
 
@@ -228,6 +229,8 @@ const removeAt=(arr,idx)=>{if(idx>=0&&idx<arr.length)arr.splice(idx,1)};
 const moveItem=(arr,from,delta)=>{const to=from+delta;if(from<0||to<0||to>=arr.length)return false;const[m]=arr.splice(from,1);arr.splice(to,0,m);return true};
 const cloneAt=(arr,idx)=>idx>=0&&idx<arr.length?(arr.splice(idx+1,0,structuredClone(arr[idx])),idx+1):-1;
 const clearBarSelection=()=>{if(selectedBar!==-1||selectedSlot!==-1){selectedBar=-1;selectedSlot=-1;refreshSelectionUi()}};
+const jumpToInspectorMobile=()=>{if(window.innerWidth<1024)$('inspectorPanel')?.scrollIntoView({behavior:'auto',block:'nearest'})};
+const jumpToBarsMobile=()=>{if(window.innerWidth<1024){const target=selectedBar>=0?$('barsContainer')?.querySelector(`[data-bar-idx="${selectedBar}"]`)||$('barsSection'):$('barsSection');target?.scrollIntoView({behavior:'auto',block:'nearest'})}};
 
 function renderVisFilters(){
   const box=$('visFilters'),frag=document.createDocumentFragment();
@@ -499,7 +502,7 @@ function deleteSelectedBar(){
 
 function buildBarEditToolbar(bIdx){
   const bar=document.createElement('div');
-  bar.className = 'bar-edit-toolbar inline-flex self-end items-center gap-1 w-fit pt-1';
+  bar.className='bar-edit-toolbar inline-flex self-end items-center gap-1 w-fit pt-1';
   bar.addEventListener('click',e=>e.stopPropagation());
   const defs=[
     ['Nueva barra debajo','fa-solid fa-plus','bg-[#4f6b32]/35 hover:bg-[#4f6b32]/50 text-[#c9e09b] border border-[#729648]/60',false,()=>createBarDirect(bIdx+1)],
@@ -683,7 +686,11 @@ function renderBars(){
         tagSpan.className='absolute inset-x-0.5 bottom-0.5 text-[9px] leading-tight text-[#f2d492] font-semibold truncate text-center wow-tag-text pointer-events-none';
         tagSpan.textContent=tagText;el.append(tagSpan);
       }
-      el.addEventListener('click',e=>{e.stopPropagation();selectedBar=bIdx;selectedSlot=sIdx;refreshSelectionUi()});
+      el.addEventListener('click',e=>{
+        e.stopPropagation();
+        if(selectedBar===bIdx&&selectedSlot===sIdx)return jumpToInspectorMobile();
+        selectedBar=bIdx;selectedSlot=sIdx;refreshSelectionUi();
+      });
       el.addEventListener('dragstart',e=>{e.stopPropagation();dragSrc={bIdx,sIdx};e.dataTransfer.effectAllowed='move';el.classList.add('opacity-50')});
       el.addEventListener('dragend',()=>{el.classList.remove('opacity-50');clearDragIndicators();dragSrc=null});
       el.addEventListener('dragover',e=>{
@@ -815,6 +822,7 @@ $('editTabBtn').addEventListener('click',()=>openTabModal(activeTab));
 $('deleteTabBtn').addEventListener('click',deleteCurrentTab);
 $('tabIoBtn').addEventListener('click',()=>openIoModal('tab'));
 $('slotIoBtn').addEventListener('click',()=>openIoModal('slot'));
+$('scrollToBarsBtn').addEventListener('click',e=>{e.stopPropagation();jumpToBarsMobile()});
 [['closeTabModalBtn','tabModal'],['cancelTabModalBtn','tabModal'],['closeBarModalBtn','barModal'],['cancelBarModalBtn','barModal'],['closeExportBtn','exportModal']].forEach(([b,m])=>$(b).addEventListener('click',()=>toggleModal(m,false)));
 MODALS.forEach(m=>{$(m).addEventListener('click',e=>{if(e.target===$(m))toggleModal(m,false)})});
 $('saveTabModalBtn').addEventListener('click',saveTabFromModal);
