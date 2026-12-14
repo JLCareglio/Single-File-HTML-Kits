@@ -3,141 +3,152 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KEYBINDS, MACROS Y ROTACIONES</title>
+<title>Barras de Acción para World of Warcraft — Keybinds y Macros</title>
+<meta name="description" content="Crea, Organiza y Personaliza Barras de Acción para World of Warcraft centradas en Keybinds y Macros. Plantillas de barras, keybinds universales, macros y ejemplos por clase y rol listos para usar.">
+<meta name="keywords" content="barras de accion world of warcraft, keybinds wow, macros wow, keybinds universales, macros universales, plantillas barras wow, configuracion teclas wow, clases y roles wow">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Barras de Acción para World of Warcraft — Keybinds y Macros">
+<meta property="og:description" content="Crea, Organiza y Personaliza Barras de Acción para World of Warcraft centradas en keybinds universales, macros y ejemplos de habilidades por clase y rol.">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','system-ui','-apple-system','sans-serif'],wow:['Inter','system-ui','-apple-system','sans-serif'],mono:['JetBrains Mono','ui-monospace','monospace']},colors:{wow:{gold:'#FFD100',rogue:'#FFF569',panel:'#121318',border:'#3a3222',slot:'#0b0c0f'}}}}}</script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','system-ui','-apple-system','sans-serif'],wow:['Inter','system-ui','-apple-system','sans-serif'],mono:['JetBrains Mono','ui-monospace','monospace']},colors:{wow:{cobalt:'#0e5a8a',crest:'#1b7db8',bronze:'#9c6f3b',sand:'#d9b678',moss:'#4f6b32',valley:'#1c2829'}}}}}</script>
 <style>
-:root{--wow-bg:#0c0e12;--slot-size:48px;--slot-gap:7px}
+:root{--wow-bg:#0d1416;--slot-size:48px;--slot-gap:7px}
 @media (min-width:640px){:root{--slot-size:58px;--slot-gap:8px}}
 @media (min-width:1024px){:root{--slot-size:62px;--slot-gap:8px}}
-body{background-color:var(--wow-bg);background-image:radial-gradient(circle at 50% 0%,rgba(30,58,95,.25) 0%,transparent 60%),radial-gradient(circle at 50% 100%,rgba(120,82,25,.15) 0%,transparent 60%);color:#e2e8f0;min-height:100vh}
+body{background-color:var(--wow-bg);background-image:radial-gradient(ellipse 90% 48% at 50% 0%,rgba(27,125,184,.24) 0%,rgba(28,40,41,.16) 45%,transparent 75%),radial-gradient(ellipse 85% 45% at 50% 100%,rgba(79,107,50,.22) 0%,rgba(156,111,59,.1) 50%,transparent 78%);color:#e6ede8;min-height:100vh}
 .font-wow{font-family:'Inter',system-ui,-apple-system,sans-serif}
-.wow-bar-frame{background:linear-gradient(180deg,#1b1c22 0%,#101115 100%);border:2px solid #4a4131;box-shadow:0 10px 30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,215,0,.15);cursor:pointer;min-width:0;max-width:100%}
-.wow-bar-frame.bar-selected{border-color:#ffd100;box-shadow:0 0 18px rgba(255,209,0,.22),0 10px 30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,215,0,.25)}
-.wow-bar-frame.drag-over-bar{border-color:#38bdf8;box-shadow:0 0 16px rgba(56,189,248,.35),0 10px 30px rgba(0,0,0,.8)}
+.wow-bar-frame{background:linear-gradient(180deg,#162124 0%,#0e1517 100%);border:1.5px solid #6e5332;border-radius:3px;box-shadow:0 8px 22px rgba(0,0,0,.72),inset 0 1px 0 rgba(217,182,120,.2);cursor:pointer;min-width:0;max-width:100%}
+.wow-bar-frame.bar-selected{border-color:#e3be76;box-shadow:0 0 14px rgba(27,125,184,.34),0 8px 22px rgba(0,0,0,.72),inset 0 1px 0 rgba(217,182,120,.32)}
+.wow-bar-frame.drag-over-bar{border-color:#38b6ff;box-shadow:0 0 14px rgba(56,182,255,.36),0 8px 22px rgba(0,0,0,.72)}
 .wow-bar-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:10px;padding:0 2px;min-width:0}
 .wow-slots-row{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--slot-gap);overflow-x:auto;overflow-y:hidden;max-width:100%;scrollbar-gutter:stable;padding-bottom:2px}
-.wow-slot{position:relative;flex:0 0 var(--slot-size);width:var(--slot-size);height:var(--slot-size);min-width:var(--slot-size);min-height:var(--slot-size);max-width:var(--slot-size);max-height:var(--slot-size);background:#08090c;border:2px solid #3c362a;border-radius:6px;box-shadow:0 2px 4px rgba(0,0,0,.6);transition:border-color .15s cubic-bezier(.2,0,0,1),box-shadow .15s cubic-bezier(.2,0,0,1),opacity .15s ease,margin .15s ease;cursor:pointer;overflow:hidden;contain:strict}
-.wow-slot:hover{border-color:#FFD100;box-shadow:0 0 15px rgba(255,209,0,.45);z-index:20}
-.wow-slot.selected{border-color:#FFF569;box-shadow:0 0 18px rgba(255,245,105,.7)}
-.wow-slot.drag-over{border-color:#38bdf8;box-shadow:0 0 18px rgba(56,189,248,.8)}
-.wow-slot.drop-before{margin-left:14px;border-left:3px solid #38bdf8}
-.wow-slot.drop-after{margin-right:14px;border-right:3px solid #38bdf8}
-.wow-key-text{text-shadow:-1.5px -1.5px 0 #000,1.5px -1.5px 0 #000,-1.5px 1.5px 0 #000,1.5px 1.5px 0 #000,0 2px 3px rgba(0,0,0,.95)}
-.wow-tag-text{text-shadow:-1.25px -1.25px 0 #000,1.25px -1.25px 0 #000,-1.25px 1.25px 0 #000,1.25px 1.25px 0 #000,0 1.5px 2px rgba(0,0,0,.95)}
-.wow-tooltip{background:rgba(11,13,23,.96);border:1.5px solid #6b614d;box-shadow:0 12px 32px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.08);backdrop-filter:blur(8px)}
+.wow-slot{position:relative;flex:0 0 var(--slot-size);width:var(--slot-size);height:var(--slot-size);min-width:var(--slot-size);min-height:var(--slot-size);max-width:var(--slot-size);max-height:var(--slot-size);background:#090f11;border:1.5px solid #6e5332;border-radius:2px;box-shadow:0 2px 4px rgba(0,0,0,.65);transition:border-color .15s cubic-bezier(.2,0,0,1),box-shadow .15s cubic-bezier(.2,0,0,1),opacity .15s ease,margin .15s ease;cursor:pointer;overflow:hidden;contain:strict}
+.wow-slot:hover{border-color:#e3be76;box-shadow:0 0 11px rgba(27,125,184,.5);z-index:20}
+.wow-slot.selected{border-color:#f2d492;box-shadow:0 0 14px rgba(227,190,118,.7)}
+.wow-slot.drag-over{border-color:#38b6ff;box-shadow:0 0 14px rgba(56,182,255,.78)}
+.wow-slot.drop-before{margin-left:14px;border-left:3px solid #38b6ff}
+.wow-slot.drop-after{margin-right:14px;border-right:3px solid #38b6ff}
+.add-slot-btn{position:relative;flex:0 0 var(--slot-size);width:var(--slot-size);height:var(--slot-size);min-width:var(--slot-size);min-height:var(--slot-size);max-width:var(--slot-size);max-height:var(--slot-size);border-radius:2px;border:1px solid rgba(114,150,72,.6);background:rgba(79,107,50,.35);color:#c9e09b;display:inline-flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;transition:all .15s ease;flex-shrink:0}
+.add-slot-btn:hover{background:rgba(79,107,50,.5);border-color:#9bc465;color:#e6f5c6}
+.wow-key-text{text-shadow:-1.5px -1.5px 0 #070b0c,1.5px -1.5px 0 #070b0c,-1.5px 1.5px 0 #070b0c,1.5px 1.5px 0 #070b0c,0 2px 3px rgba(0,0,0,.95)}
+.wow-tag-text{text-shadow:-1.25px -1.25px 0 #070b0c,1.25px -1.25px 0 #070b0c,-1.25px 1.25px 0 #070b0c,1.25px 1.25px 0 #070b0c,0 1.5px 2px rgba(0,0,0,.95)}
+.wow-tooltip{background:rgba(12,19,21,.97);border:1.5px solid #85653d;border-radius:3px;box-shadow:0 10px 28px rgba(0,0,0,.86),inset 0 0 0 1px rgba(27,125,184,.16);backdrop-filter:blur(8px)}
 textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
-.tab-btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:9px 15px 9px 9px;min-height:38px;border-radius:8px;border:1px solid rgba(51,65,85,.8);background:#0d1015;color:#cbd5e1;font-size:13px;font-weight:700;letter-spacing:.02em;cursor:pointer;transition:all .15s ease}
-.tab-btn:hover{color:#fff;border-color:rgba(245,158,11,.5)}
-.tab-btn .tab-icon{position:relative;width:44px;height:44px;margin-left:-10px;margin-top:-12px;margin-bottom:-12px;border-radius:8px;border:2px solid #475569;background:#050608;overflow:hidden;flex-shrink:0;box-shadow:0 4px 10px rgba(0,0,0,.85);transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+.tab-btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;min-height:38px;border-radius:3px;border:1px solid #394d4a;background:#10191c;color:#d6e2dc;font-size:13px;font-weight:700;letter-spacing:.02em;cursor:pointer;transition:all .15s ease}
+.tab-btn:hover{color:#fff;border-color:#9c6f3b;background:#152226}
+.tab-btn .tab-icon{position:relative;width:42px;height:42px;margin-left:-8px;margin-top:-10px;margin-bottom:-10px;border-radius:2px;border:1.5px solid #6e5332;background:#080e10;overflow:hidden;flex-shrink:0;box-shadow:0 3px 8px rgba(0,0,0,.85);transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
 .tab-btn .tab-icon img{width:100%;height:100%;object-fit:cover;display:block}
-.tab-btn:hover .tab-icon{transform:scale(1.06);border-color:rgba(255,209,0,.65)}
-.tab-btn.active{background:linear-gradient(180deg,#2a2317 0%,#18140d 100%);border-color:#ffd100;color:#ffd100;box-shadow:0 0 14px rgba(255,209,0,.22)}
-.tab-btn.active .tab-icon{transform:scale(1.06);border-color:#ffd100;box-shadow:0 0 12px rgba(255,209,0,.45),0 4px 8px rgba(0,0,0,.8)}
-.io-icon-btn{min-height:34px;min-width:34px;padding:7px 10px;border-radius:8px;font-size:12px;display:inline-flex;align-items:center;justify-content:center;background:rgba(139,92,246,.2);color:#c4b5fd;border:1px solid rgba(139,92,246,.42);transition:all .15s ease;cursor:pointer}
-.io-icon-btn:hover:not(:disabled){background:rgba(139,92,246,.32);color:#ddd6fe}
+.tab-btn:hover .tab-icon{transform:scale(1.04);border-color:#d9b678}
+.tab-btn.active{background:linear-gradient(180deg,#153242 0%,#0f1c20 100%);border-color:#d9b678;color:#f2d492;box-shadow:0 0 12px rgba(27,125,184,.3)}
+.tab-btn.active .tab-icon{transform:scale(1.04);border-color:#e3be76;box-shadow:0 0 10px rgba(27,125,184,.45),0 3px 6px rgba(0,0,0,.8)}
+.io-icon-btn{min-height:34px;min-width:34px;padding:7px 10px;border-radius:2px;font-size:12px;display:inline-flex;align-items:center;justify-content:center;background:rgba(27,125,184,.2);color:#93d5fa;border:1px solid rgba(27,125,184,.48);transition:all .15s ease;cursor:pointer}
+.io-icon-btn:hover:not(:disabled){background:rgba(27,125,184,.34);color:#e0f4ff;border-color:#d9b678}
 .io-icon-btn:disabled{opacity:.35;pointer-events:none}
-::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:#0c0d12}::-webkit-scrollbar-thumb{background:#3c362a;border-radius:4px}::-webkit-scrollbar-thumb:hover{background:#5c5342}
+.bar-act-btn{padding:5px 8px;min-height:28px;border-radius:2px;font-size:11px;display:inline-flex;align-items:center;justify-content:center;transition:all .15s ease;cursor:pointer}
+.bar-act-btn:disabled{opacity:.35;pointer-events:none}
+.flt-toggle{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;min-height:28px;border-radius:2px;border:1px solid #35494a;background:#0b1214;color:#9bb0ac;font-size:11px;font-weight:600;cursor:pointer;user-select:none;transition:all .15s ease}
+.flt-toggle:hover{border-color:#9c6f3b;color:#e6ede8}
+.flt-toggle:has(input:checked){background:rgba(27,125,184,.18);border-color:#d9b678;color:#f2d492}
+.flt-dot{width:20px;height:11px;border-radius:999px;background:#263638;position:relative;transition:background .15s ease;flex-shrink:0}
+.flt-dot::after{content:'';position:absolute;top:1.5px;left:1.5px;width:8px;height:8px;border-radius:999px;background:#9bb0ac;transition:transform .15s ease,background .15s ease}
+.flt-toggle input:checked+.flt-dot{background:#1b7db8}
+.flt-toggle input:checked+.flt-dot::after{transform:translateX(9px);background:#f2d492}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:#0b1012}::-webkit-scrollbar-thumb{background:#5e472b;border-radius:1px}::-webkit-scrollbar-thumb:hover{background:#85653d}
 </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased p-3 md:p-6">
 <div class="max-w-7xl w-full mx-auto flex-1 flex flex-col">
-<header class="bg-[#151921]/95 border border-[#4a3d28] rounded-xl p-4 md:p-6 mb-5 shadow-2xl">
-<div class="border-b border-[#2c3342] pb-5 flex flex-wrap items-start justify-between gap-3">
-<h1 class="font-wow text-xl sm:text-2xl md:text-3xl font-extrabold text-[#ffd100] tracking-tight leading-tight min-w-0 break-words">KEYBINDS, MACROS Y ROTACIONES <span id="tabLongName" class="block whitespace-pre-line text-base sm:text-lg md:text-xl font-semibold text-amber-200/90 tracking-normal mt-1">Sin pestañas</span></h1>
+<header class="bg-[#121c1f]/95 border border-[#6e5332] rounded-[3px] p-4 md:p-6 mb-5 shadow-xl">
+<div class="border-b border-[#293a3c] pb-5 flex flex-wrap items-start justify-between gap-3">
+<h1 class="font-wow text-xl sm:text-2xl md:text-3xl font-extrabold text-[#e3be76] tracking-tight leading-tight min-w-0 break-words">Barras de Acción para World of Warcraft <span id="tabLongName" class="block whitespace-pre-line text-base sm:text-lg md:text-xl font-semibold text-[#8ed0f5] tracking-normal mt-1">Sin pestañas</span></h1>
 <div class="flex items-center gap-2 ml-auto">
-<button id="openExportBtn" type="button" title="Importar / Exportar configuración global" aria-label="Importar / Exportar configuración global" class="io-icon-btn shadow-md"><i class="fa-solid fa-file-code text-[18px]"></i></button>
+<button id="openExportBtn" type="button" title="Importar / Exportar configuración global" aria-label="Importar / Exportar configuración global" class="io-icon-btn shadow"><i class="fa-solid fa-file-code text-[18px]"></i></button>
 </div>
 </div>
 <div class="flex flex-col gap-3 pt-4">
 <div class="flex flex-wrap items-center justify-between gap-2">
 <div class="flex flex-wrap items-center justify-start gap-2">
-<button id="addTabBtn" type="button" class="px-3.5 py-2 min-h-[34px] rounded-lg text-xs font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-plus text-[13px]"></i>Nueva pestaña</button>
-<button id="moveTabLeftBtn" type="button" title="Mover pestaña a la izquierda" aria-label="Mover pestaña a la izquierda" class="px-3 py-2 min-h-[34px] rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-600/80 transition flex items-center gap-1 cursor-pointer disabled:opacity-35 disabled:pointer-events-none"><i class="fa-solid fa-chevron-left text-[13px]"></i></button>
-<button id="moveTabRightBtn" type="button" title="Mover pestaña a la derecha" aria-label="Mover pestaña a la derecha" class="px-3 py-2 min-h-[34px] rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-600/80 transition flex items-center gap-1 cursor-pointer disabled:opacity-35 disabled:pointer-events-none"><i class="fa-solid fa-chevron-right text-[13px]"></i></button>
-<button id="duplicateTabBtn" type="button" title="Duplicar pestaña" class="px-3.5 py-2 min-h-[34px] rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-600/80 transition flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:pointer-events-none"><i class="fa-regular fa-clone text-[13px]"></i>Duplicar pestaña</button>
-<button id="editTabBtn" type="button" title="Editar pestaña" class="px-3.5 py-2 min-h-[34px] rounded-lg text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 transition flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:pointer-events-none"><i class="fa-solid fa-pen text-[13px]"></i>Editar pestaña</button>
-<button id="deleteTabBtn" type="button" title="Borrar pestaña" class="px-3.5 py-2 min-h-[34px] rounded-lg text-xs font-semibold bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/35 transition flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:pointer-events-none"><i class="fa-solid fa-trash text-[13px]"></i>Borrar pestaña</button>
+<button id="addTabBtn" type="button" class="px-3.5 py-2 min-h-[34px] rounded-[2px] text-xs font-semibold bg-[#4f6b32]/35 hover:bg-[#4f6b32]/50 text-[#c9e09b] border border-[#729648]/60 transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-plus text-[13px]"></i>Nueva pestaña</button>
+<button id="moveTabLeftBtn" type="button" title="Mover pestaña a la izquierda" aria-label="Mover pestaña a la izquierda" class="px-3 py-2 min-h-[34px] rounded-[2px] text-xs font-semibold bg-[#172327] hover:bg-[#1f3035] text-[#cad6d2] border border-[#35494a] transition flex items-center gap-1 cursor-pointer disabled:opacity-35 disabled:pointer-events-none"><i class="fa-solid fa-chevron-left text-[13px]"></i></button>
+<button id="moveTabRightBtn" type="button" title="Mover pestaña a la derecha" aria-label="Mover pestaña a la derecha" class="px-3 py-2 min-h-[34px] rounded-[2px] text-xs font-semibold bg-[#172327] hover:bg-[#1f3035] text-[#cad6d2] border border-[#35494a] transition flex items-center gap-1 cursor-pointer disabled:opacity-35 disabled:pointer-events-none"><i class="fa-solid fa-chevron-right text-[13px]"></i></button>
+<button id="duplicateTabBtn" type="button" title="Duplicar pestaña" class="px-3.5 py-2 min-h-[34px] rounded-[2px] text-xs font-semibold bg-[#172327] hover:bg-[#1f3035] text-[#e6ede8] border border-[#35494a] transition flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:pointer-events-none"><i class="fa-regular fa-clone text-[13px]"></i>Duplicar pestaña</button>
+<button id="editTabBtn" type="button" title="Editar pestaña" class="px-3.5 py-2 min-h-[34px] rounded-[2px] text-xs font-semibold bg-[#9c6f3b]/25 hover:bg-[#9c6f3b]/38 text-[#ebd096] border border-[#9c6f3b]/55 transition flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:pointer-events-none"><i class="fa-solid fa-pen text-[13px]"></i>Editar pestaña</button>
+<button id="deleteTabBtn" type="button" title="Borrar pestaña" class="px-3.5 py-2 min-h-[34px] rounded-[2px] text-xs font-semibold bg-rose-950/55 hover:bg-rose-900/65 text-rose-200 border border-rose-700/60 transition flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:pointer-events-none"><i class="fa-solid fa-trash text-[13px]"></i>Borrar pestaña</button>
 </div>
 <button id="tabIoBtn" type="button" title="Importar / Exportar pestaña" aria-label="Importar / Exportar pestaña" class="io-icon-btn ml-auto"><i class="fa-solid fa-file-code text-[18px]"></i></button>
 </div>
-<nav id="tabsContainer" class="flex flex-wrap items-center gap-3.5"></nav>
+<nav id="tabsContainer" aria-label="Perfiles de barras de acción, clases, roles y macros" class="flex flex-wrap items-center gap-3.5"></nav>
+<div class="pt-3 mt-1 border-t border-[#293a3c] flex flex-col items-start gap-2">
+<div class="relative w-full max-w-[600px] flex items-center">
+<i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-[#7f9694] text-xs pointer-events-none"></i>
+<input type="text" id="searchInput" placeholder="Buscar habilidad, macro, etiqueta o keybind..." class="w-full bg-[#0b1214] border border-[#35494a] focus:border-[#d9b678] rounded-[2px] pl-8 pr-16 py-2 min-h-[34px] text-xs text-[#e6ede8] placeholder-[#7f9694] outline-none transition">
+<span id="searchCount" class="hidden absolute right-8 top-1/2 -translate-y-1/2 text-[10px] font-mono px-1.5 py-0.5 rounded-[2px] bg-[#1b7db8]/20 text-[#93d5fa] border border-[#1b7db8]/50 pointer-events-none">0</span>
+<button id="clearSearchBtn" type="button" title="Limpiar búsqueda" aria-label="Limpiar búsqueda" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-[2px] text-[#9bb0ac] hover:text-white hover:bg-[#1a282c] flex items-center justify-center text-xs cursor-pointer transition"><i class="fa-solid fa-xmark"></i></button>
+</div>
+<div id="visFilters" class="flex flex-wrap items-center gap-1.5"></div>
+</div>
 </div>
 </header>
 
 <main id="mainWorkspace" class="w-full flex-1 flex flex-col lg:flex-row lg:items-start gap-6 min-w-0">
-<section class="flex-1 flex flex-col gap-3.5 min-w-0">
-<div class="sticky top-3 z-30 bg-[#151921]/95 backdrop-blur-md border border-[#3a3222]/90 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 shadow-lg">
-<div class="relative flex-1 min-w-[140px] flex items-center">
-<i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs pointer-events-none"></i>
-<input type="text" id="searchInput" placeholder="Buscar hechizo, etiqueta o tecla..." class="w-full bg-slate-900/90 border border-slate-700/80 focus:border-amber-400 rounded-lg pl-8 pr-16 py-2 min-h-[34px] text-xs text-slate-200 placeholder-slate-500 outline-none transition">
-<span id="searchCount" class="hidden absolute right-8 top-1/2 -translate-y-1/2 text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 pointer-events-none">0</span>
-<button id="clearSearchBtn" type="button" title="Limpiar búsqueda" aria-label="Limpiar búsqueda" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded text-slate-400 hover:text-white hover:bg-slate-800 flex items-center justify-center text-xs cursor-pointer transition"><i class="fa-solid fa-xmark"></i></button>
-</div>
-<div class="flex flex-wrap items-center justify-end gap-1.5 ml-auto">
-<button id="addBarBtn" type="button" title="Nueva barra" aria-label="Nueva barra" class="px-3 py-2 min-h-[34px] rounded-lg text-xs bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 transition shadow-md cursor-pointer disabled:opacity-40 disabled:pointer-events-none"><i class="fa-solid fa-plus text-[13px]"></i></button>
-<button id="moveBarUpBtn" type="button" title="Subir barra" aria-label="Subir barra" class="px-3 py-2 min-h-[34px] rounded-lg text-xs bg-slate-800/85 hover:bg-slate-700 text-slate-300 border border-slate-700/80 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"><i class="fa-solid fa-chevron-up text-[13px]"></i></button>
-<button id="moveBarDownBtn" type="button" title="Bajar barra" aria-label="Bajar barra" class="px-3 py-2 min-h-[34px] rounded-lg text-xs bg-slate-800/85 hover:bg-slate-700 text-slate-300 border border-slate-700/80 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"><i class="fa-solid fa-chevron-down text-[13px]"></i></button>
-<button id="duplicateBarBtn" type="button" title="Duplicar barra" aria-label="Duplicar barra" class="px-3 py-2 min-h-[34px] rounded-lg text-xs bg-slate-800/85 hover:bg-slate-700 text-slate-200 border border-slate-700/80 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"><i class="fa-regular fa-clone text-[13px]"></i></button>
-<button id="editBarBtn" type="button" title="Editar barra" aria-label="Editar barra" class="px-3 py-2 min-h-[34px] rounded-lg text-xs bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"><i class="fa-solid fa-pen text-[13px]"></i></button>
-<button id="deleteBarBtn" type="button" title="Borrar barra" aria-label="Borrar barra" class="px-3 py-2 min-h-[34px] rounded-lg text-xs bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/35 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"><i class="fa-solid fa-trash text-[13px]"></i></button>
-<button id="barIoBtn" type="button" title="Importar / Exportar barra" aria-label="Importar / Exportar barra" class="io-icon-btn"><i class="fa-solid fa-file-code text-[18px]"></i></button>
-</div>
-</div>
+<section id="barsSection" aria-label="Editor de barras de acción, keybinds y macros" class="flex-1 flex flex-col gap-3.5 min-w-0">
 <div id="barsContainer" class="flex flex-col gap-3.5 min-w-0"></div>
+<div id="bottomAddBarWrap" class="hidden pt-1"></div>
 </section>
 
-<aside class="w-full lg:w-96 flex-shrink-0 flex flex-col gap-4 min-w-0">
-<div id="inspectorPanel" class="wow-tooltip rounded-xl p-5 flex flex-col gap-4 lg:sticky lg:top-6 will-change-transform">
-<div class="bg-slate-950/75 -mx-5 -mt-5 px-5 py-3 rounded-t-xl border-b border-slate-800 flex items-center justify-between gap-2">
-<button id="deleteSlotBtn" type="button" class="px-3.5 py-2 min-h-[34px] rounded-lg text-xs font-semibold bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/40 disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-trash text-[13px]"></i>Eliminar slot</button>
+<aside aria-label="Inspector de keybind y macro" class="w-full lg:w-96 flex-shrink-0 flex flex-col gap-4 min-w-0">
+<div id="inspectorPanel" class="wow-tooltip p-5 flex flex-col gap-4 lg:sticky lg:top-6 will-change-transform">
+<div class="bg-[#0b1214]/90 -mx-5 -mt-5 px-5 py-3 border-b border-[#293a3c] flex items-center justify-between gap-2">
+<button id="deleteSlotBtn" type="button" class="px-3.5 py-2 min-h-[34px] rounded-[2px] text-xs font-semibold bg-rose-950/55 hover:bg-rose-900/65 text-rose-200 border border-rose-700/60 disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-trash text-[13px]"></i>Eliminar slot</button>
 <div class="flex items-center gap-1.5 ml-auto">
-<button id="slotActionBtn" type="button" class="px-3.5 py-2 min-h-[34px] rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1.5 cursor-pointer"><i id="slotActionIcon" class="fa-regular fa-clone text-[13px]"></i><span id="slotActionText">Duplicar</span></button>
+<button id="slotActionBtn" type="button" class="px-3.5 py-2 min-h-[34px] rounded-[2px] text-xs font-semibold bg-[#172327] hover:bg-[#1f3035] text-[#e6ede8] border border-[#35494a] disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1.5 cursor-pointer"><i id="slotActionIcon" class="fa-regular fa-clone text-[13px]"></i><span id="slotActionText">Duplicar</span></button>
 <button id="slotIoBtn" type="button" title="Importar / Exportar slot" aria-label="Importar / Exportar slot" class="io-icon-btn"><i class="fa-solid fa-file-code text-[18px]"></i></button>
 </div>
 </div>
 
-<div id="inspectorHeader" class="border-b border-slate-800 pb-3.5 flex flex-col gap-2">
+<div id="inspectorHeader" class="border-b border-[#293a3c] pb-3.5 flex flex-col gap-2">
 <div class="flex items-start gap-3">
-<button id="inspIconBtn" type="button" title="Clic para editar nombre del icono" class="relative w-[72px] h-[72px] rounded-lg border-2 border-amber-400/80 hover:border-amber-300 overflow-hidden flex-shrink-0 shadow-lg bg-[#14161d] cursor-pointer transition group focus:outline-none">
+<button id="inspIconBtn" type="button" title="Clic para editar nombre del icono" class="relative w-[72px] h-[72px] rounded-[2px] border-2 border-[#d9b678]/85 hover:border-[#f2d492] overflow-hidden flex-shrink-0 shadow-lg bg-[#0d1619] cursor-pointer transition group focus:outline-none">
 <img id="inspIcon" alt="" class="w-full h-full object-cover">
-<span class="opacity-0 group-hover:opacity-100 transition-opacity absolute inset-x-0 bottom-0 bg-black/80 text-[9px] font-mono text-amber-300 py-0.5 text-center">Icono</span>
+<span class="opacity-0 group-hover:opacity-100 transition-opacity absolute inset-x-0 bottom-0 bg-[#070c0e]/90 text-[9px] font-mono text-[#e3be76] py-0.5 text-center">Icono</span>
 </button>
 <div class="flex-1 min-w-0 flex flex-col gap-1">
 <div class="flex items-center gap-1.5 min-h-[24px] min-w-0">
-<button id="inspKeyBadge" type="button" title="Clic para editar atajo" class="min-w-[32px] min-h-[26px] px-2.5 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 font-mono font-bold text-xs text-center cursor-pointer transition flex-shrink-0">—</button>
-<input type="text" id="inspKeyInput" aria-label="Atajo (Tecla)" placeholder="Q, sMwU" maxlength="10" class="hidden w-16 bg-slate-900 border border-amber-400 rounded px-2 py-1 text-xs font-mono font-bold text-amber-300 outline-none flex-shrink-0">
-<input type="text" id="inspTitle" aria-label="Habilidad / Acción" placeholder="Nombre de habilidad o acción" class="hidden min-w-0 flex-1 bg-slate-950/60 hover:bg-slate-900/80 focus:bg-slate-900 border border-slate-800/90 hover:border-slate-700 focus:border-amber-400 rounded px-2.5 py-1 font-wow text-xs font-bold text-white outline-none transition">
+<button id="inspKeyBadge" type="button" title="Clic para editar keybind" class="min-w-[32px] min-h-[26px] px-2.5 py-1 rounded-[2px] bg-[#1b7db8]/25 hover:bg-[#1b7db8]/38 border border-[#38b6ff]/50 text-[#9ee0ff] font-mono font-bold text-xs text-center cursor-pointer transition flex-shrink-0">—</button>
+<input type="text" id="inspKeyInput" aria-label="Keybind (Tecla)" placeholder="Q, sMwU" maxlength="10" class="hidden w-16 bg-[#091012] border border-[#d9b678] rounded-[2px] px-2 py-1 text-xs font-mono font-bold text-[#f2d492] outline-none flex-shrink-0">
+<input type="text" id="inspTitle" aria-label="Habilidad / Acción" placeholder="Nombre de habilidad o acción" class="hidden min-w-0 flex-1 bg-[#091012]/80 hover:bg-[#0e171a] focus:bg-[#0e171a] border border-[#293a3c] hover:border-[#3f5759] focus:border-[#d9b678] rounded-[2px] px-2.5 py-1 font-wow text-xs font-bold text-white outline-none transition">
 </div>
-<input type="text" id="inspTag" aria-label="Etiqueta / Leyenda" placeholder="Sin Etiqueta" class="hidden w-full bg-slate-950/60 hover:bg-slate-900/80 focus:bg-slate-900 border border-slate-800/90 hover:border-slate-700 focus:border-amber-400 rounded px-2.5 py-1 text-[11px] text-amber-200 placeholder-slate-500 outline-none transition">
-<p id="inspBarName" class="text-[11px] text-slate-400 leading-tight break-words">Sin pestaña</p>
+<input type="text" id="inspTag" aria-label="Etiqueta / Leyenda" placeholder="Sin Etiqueta" class="hidden w-full bg-[#091012]/80 hover:bg-[#0e171a] focus:bg-[#0e171a] border border-[#293a3c] hover:border-[#3f5759] focus:border-[#d9b678] rounded-[2px] px-2.5 py-1 text-[11px] text-[#e3be76] placeholder-[#7f9694] outline-none transition">
+<p id="inspBarName" class="text-[11px] text-[#9bb0ac] leading-tight break-words">Sin pestaña</p>
 </div>
 </div>
 
-<div id="iconPopover" class="hidden bg-slate-950/95 border border-amber-500/40 rounded-lg p-2.5 flex flex-col gap-1.5 shadow-xl">
+<div id="iconPopover" class="hidden bg-[#091012]/95 border border-[#85653d] rounded-[2px] p-2.5 flex flex-col gap-1.5 shadow-xl">
 <div class="flex items-center justify-between gap-2">
-<label for="inspIconInput" class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Icono (nombre)</label>
-<a href="https://www.wowhead.com/icons" target="_blank" rel="noopener noreferrer" class="text-[10px] text-amber-400/90 hover:text-amber-300 underline underline-offset-2 transition">Buscar Iconos</a>
+<label for="inspIconInput" class="text-[10px] font-bold uppercase tracking-wider text-[#e3be76]">Icono (nombre)</label>
+<a href="https://www.wowhead.com/icons" target="_blank" rel="noopener noreferrer" class="text-[10px] text-[#8ed0f5] hover:text-[#c4e8fc] underline underline-offset-2 transition">Buscar Iconos</a>
 </div>
-<input type="text" id="inspIconInput" placeholder="ej: spell_shadow_lifedrain" class="w-full bg-slate-900 border border-slate-700 focus:border-amber-400 rounded px-2.5 py-2 text-[11px] font-mono text-slate-200 outline-none transition">
+<input type="text" id="inspIconInput" placeholder="ej: spell_shadow_lifedrain" class="w-full bg-[#0e171a] border border-[#35494a] focus:border-[#d9b678] rounded-[2px] px-2.5 py-2 text-[11px] font-mono text-[#e6ede8] outline-none transition">
 </div>
 </div>
 
 <div id="inspectorFields" class="flex flex-col gap-4 hidden">
 <div>
 <div class="flex items-center justify-between mb-1">
-<label for="editMacro" class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Macro / Nota</label>
-<button id="copyMacroBtn" type="button" class="px-2.5 py-1 min-h-[30px] rounded text-[11px] text-sky-400 hover:text-sky-300 hover:bg-sky-500/10 flex items-center gap-1 cursor-pointer transition"><i class="fa-regular fa-copy"></i>Copiar</button>
+<label for="editMacro" class="text-[11px] font-bold uppercase tracking-wider text-[#e3be76]">Macro / Nota</label>
+<button id="copyMacroBtn" type="button" class="px-2.5 py-1 min-h-[30px] rounded-[2px] text-[11px] text-[#8ed0f5] hover:text-white hover:bg-[#1b7db8]/20 flex items-center gap-1 cursor-pointer transition"><i class="fa-regular fa-copy"></i>Copiar</button>
 </div>
-<textarea id="editMacro" rows="6" placeholder="#showtooltip&#10;/cast ..." class="auto-grow w-full bg-black/90 border border-amber-500/30 focus:border-amber-400 rounded-lg p-2.5 text-[11px] font-mono text-emerald-300 outline-none transition"></textarea>
+<textarea id="editMacro" rows="6" placeholder="#showtooltip&#10;/cast ..." class="auto-grow w-full bg-[#070c0e] border border-[#6e5332]/75 focus:border-[#d9b678] rounded-[2px] p-2.5 text-[11px] font-mono text-[#c2e096] outline-none transition"></textarea>
 </div>
 </div>
 
-<div id="inspectorEmpty" class="text-center py-4 text-xs text-slate-400 flex flex-col items-center gap-2">
+<div id="inspectorEmpty" class="text-center py-4 text-xs text-[#9bb0ac] flex flex-col items-center gap-2">
 <p id="inspectorEmptyMsg">No hay ningún slot seleccionado.</p>
 </div>
 </div>
@@ -146,61 +157,64 @@ textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
 </div>
 
 <div id="tabModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-<div class="wow-tooltip rounded-2xl max-w-lg w-full p-6 flex flex-col gap-4 border-2 border-amber-500/40">
-<div class="flex items-center justify-between border-b border-slate-800 pb-3"><h3 class="font-wow text-lg font-bold text-[#FFF569] flex items-center gap-2"><i class="fa-solid fa-layer-group text-amber-400"></i><span id="tabModalTitleText">Configurar Pestaña</span></h3><button id="closeTabModalBtn" type="button" class="text-slate-400 hover:text-white p-1.5 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button></div>
+<div class="wow-tooltip max-w-lg w-full p-6 flex flex-col gap-4 border border-[#85653d]">
+<div class="flex items-center justify-between border-b border-[#293a3c] pb-3"><h3 class="font-wow text-lg font-bold text-[#f2d492] flex items-center gap-2"><i class="fa-solid fa-layer-group text-[#38b6ff]"></i><span id="tabModalTitleText">Configurar Pestaña</span></h3><button id="closeTabModalBtn" type="button" class="text-[#9bb0ac] hover:text-white p-1.5 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button></div>
 <div class="flex flex-col gap-3">
-<div><label for="tabNameInput" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Nombre corto</label><input type="text" id="tabNameInput" placeholder="ej: Mago Fuego" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-3 py-2 text-xs text-white outline-none"></div>
-<div><label for="tabLongNameInput" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Nombre Largo / Descripción</label><textarea id="tabLongNameInput" rows="3" placeholder="ej: MAGO FUEGO — M+ / RAID" class="auto-grow w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-3 py-2 text-xs text-amber-200 outline-none"></textarea></div>
-<div><label for="tabIconInput" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Icono (nombre o URL)</label><input type="text" id="tabIconInput" placeholder="ej: classicon_mage" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-3 py-2 text-xs font-mono text-slate-300 outline-none"></div>
+<div><label for="tabNameInput" class="text-[11px] font-bold uppercase tracking-wider text-[#9bb0ac] block mb-1">Nombre corto</label><input type="text" id="tabNameInput" placeholder="ej: Mago Fuego" class="w-full bg-[#091012] border border-[#35494a] focus:border-[#d9b678] rounded-[2px] px-3 py-2 text-xs text-white outline-none"></div>
+<div><label for="tabLongNameInput" class="text-[11px] font-bold uppercase tracking-wider text-[#9bb0ac] block mb-1">Nombre Largo / Descripción</label><textarea id="tabLongNameInput" rows="3" placeholder="ej: MAGO FUEGO — BARRAS Y MACROS" class="auto-grow w-full bg-[#091012] border border-[#35494a] focus:border-[#d9b678] rounded-[2px] px-3 py-2 text-xs text-[#e3be76] outline-none"></textarea></div>
+<div><label for="tabIconInput" class="text-[11px] font-bold uppercase tracking-wider text-[#9bb0ac] block mb-1">Icono (nombre o URL)</label><input type="text" id="tabIconInput" placeholder="ej: classicon_mage" class="w-full bg-[#091012] border border-[#35494a] focus:border-[#d9b678] rounded-[2px] px-3 py-2 text-xs font-mono text-[#cad6d2] outline-none"></div>
 </div>
-<div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-800"><button id="cancelTabModalBtn" type="button" class="px-4 py-2 min-h-[36px] rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition cursor-pointer">Cancelar</button><button id="saveTabModalBtn" type="button" class="px-4 py-2 min-h-[36px] rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-black transition shadow-lg shadow-amber-500/20 cursor-pointer">Guardar pestaña</button></div>
+<div class="flex items-center justify-end gap-2 pt-2 border-t border-[#293a3c]"><button id="cancelTabModalBtn" type="button" class="px-4 py-2 min-h-[36px] rounded-[2px] text-xs font-semibold bg-[#172327] hover:bg-[#1f3035] text-[#e6ede8] border border-[#35494a] transition cursor-pointer">Cancelar</button><button id="saveTabModalBtn" type="button" class="px-4 py-2 min-h-[36px] rounded-[2px] text-xs font-bold bg-[#d9b678] hover:bg-[#ebd096] text-[#0b1214] transition shadow cursor-pointer">Guardar pestaña</button></div>
 </div>
 </div>
 
 <div id="barModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-<div class="wow-tooltip rounded-2xl max-w-lg w-full p-6 flex flex-col gap-4 border-2 border-amber-500/40">
-<div class="flex items-center justify-between border-b border-slate-800 pb-3"><h3 class="font-wow text-lg font-bold text-[#FFF569] flex items-center gap-2"><i class="fa-solid fa-bars-staggered text-amber-400"></i><span id="barModalTitleText">Configurar Barra</span></h3><button id="closeBarModalBtn" type="button" class="text-slate-400 hover:text-white p-1.5 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button></div>
+<div class="wow-tooltip max-w-lg w-full p-6 flex flex-col gap-4 border border-[#85653d]">
+<div class="flex items-center justify-between border-b border-[#293a3c] pb-3"><h3 class="font-wow text-lg font-bold text-[#f2d492] flex items-center gap-2"><i class="fa-solid fa-bars-staggered text-[#38b6ff]"></i><span id="barModalTitleText">Configurar Barra</span></h3><button id="closeBarModalBtn" type="button" class="text-[#9bb0ac] hover:text-white p-1.5 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button></div>
 <div class="flex flex-col gap-3">
-<div><label for="barTitleInput" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Título / Nota</label><textarea id="barTitleInput" rows="3" placeholder="Vacío para ahorrar espacio" class="auto-grow w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-3 py-2 text-xs text-white outline-none"></textarea></div>
+<div><label for="barTitleInput" class="text-[11px] font-bold uppercase tracking-wider text-[#9bb0ac] block mb-1">Título / Nota</label><textarea id="barTitleInput" rows="3" placeholder="Vacío para ahorrar espacio" class="auto-grow w-full bg-[#091012] border border-[#35494a] focus:border-[#d9b678] rounded-[2px] px-3 py-2 text-xs text-white outline-none"></textarea></div>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-<div><label for="barBadgeInput" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Insignia / Badge</label><input type="text" id="barBadgeInput" placeholder="ej: PRINCIPAL" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-3 py-2 text-xs font-mono text-amber-300 outline-none"></div>
-<div><label for="barSubtitleInput" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Subtítulo / Nota</label><input type="text" id="barSubtitleInput" placeholder="ej: Rotación base" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-3 py-2 text-xs text-slate-200 outline-none"></div>
+<div><label for="barBadgeInput" class="text-[11px] font-bold uppercase tracking-wider text-[#9bb0ac] block mb-1">Insignia / Badge</label><input type="text" id="barBadgeInput" placeholder="ej: KEYBINDS" class="w-full bg-[#091012] border border-[#35494a] focus:border-[#d9b678] rounded-[2px] px-3 py-2 text-xs font-mono text-[#8ed0f5] outline-none"></div>
+<div><label for="barSubtitleInput" class="text-[11px] font-bold uppercase tracking-wider text-[#9bb0ac] block mb-1">Subtítulo / Nota</label><input type="text" id="barSubtitleInput" placeholder="ej: Barra principal" class="w-full bg-[#091012] border border-[#35494a] focus:border-[#d9b678] rounded-[2px] px-3 py-2 text-xs text-[#e6ede8] outline-none"></div>
 </div>
 </div>
-<div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-800"><button id="cancelBarModalBtn" type="button" class="px-4 py-2 min-h-[36px] rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition cursor-pointer">Cancelar</button><button id="saveBarModalBtn" type="button" class="px-4 py-2 min-h-[36px] rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-black transition shadow-lg shadow-amber-500/20 cursor-pointer">Guardar barra</button></div>
+<div class="flex items-center justify-end gap-2 pt-2 border-t border-[#293a3c]"><button id="cancelBarModalBtn" type="button" class="px-4 py-2 min-h-[36px] rounded-[2px] text-xs font-semibold bg-[#172327] hover:bg-[#1f3035] text-[#e6ede8] border border-[#35494a] transition cursor-pointer">Cancelar</button><button id="saveBarModalBtn" type="button" class="px-4 py-2 min-h-[36px] rounded-[2px] text-xs font-bold bg-[#d9b678] hover:bg-[#ebd096] text-[#0b1214] transition shadow cursor-pointer">Guardar barra</button></div>
 </div>
 </div>
 
 <div id="exportModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-<div class="wow-tooltip rounded-2xl max-w-2xl w-full p-6 flex flex-col gap-4 border-2 border-amber-500/40">
-<div class="flex items-center justify-between border-b border-slate-800 pb-3"><h3 class="font-wow text-lg font-bold text-[#FFF569] flex items-center gap-2"><i class="fa-solid fa-scroll text-amber-400"></i><span id="exportModalTitle">Importar / Exportar Configuración (.JSON)</span></h3><button id="closeExportBtn" type="button" class="text-slate-400 hover:text-white p-1.5 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button></div>
-<p id="exportModalDesc" class="text-xs text-slate-300 leading-relaxed">Descarga keybinds-wow.json para guardar tu configuración o pega/sube un JSON para aplicarlo al instante.</p>
+<div class="wow-tooltip max-w-2xl w-full p-6 flex flex-col gap-4 border border-[#85653d]">
+<div class="flex items-center justify-between border-b border-[#293a3c] pb-3"><h3 class="font-wow text-lg font-bold text-[#f2d492] flex items-center gap-2"><i class="fa-solid fa-scroll text-[#38b6ff]"></i><span id="exportModalTitle">Importar / Exportar Configuración (.JSON)</span></h3><button id="closeExportBtn" type="button" class="text-[#9bb0ac] hover:text-white p-1.5 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button></div>
+<p id="exportModalDesc" class="text-xs text-[#cad6d2] leading-relaxed">Descarga keybinds-wow.json para guardar tu configuración o pega/sube un JSON para aplicarlo al instante.</p>
 <input type="file" id="jsonFileInput" accept=".json,application/json" class="hidden">
-<textarea id="exportTextarea" rows="11" class="w-full bg-[#07080b] border border-slate-700 rounded-xl p-3 font-mono text-xs text-emerald-300 outline-none focus:border-amber-400"></textarea>
+<textarea id="exportTextarea" rows="11" class="w-full bg-[#070c0e] border border-[#35494a] rounded-[2px] p-3 font-mono text-xs text-[#c2e096] outline-none focus:border-[#d9b678]"></textarea>
 <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
 <div class="flex flex-wrap items-center gap-2">
-<button id="uploadJsonBtn" type="button" class="px-4 py-2 min-h-[36px] rounded-lg text-xs font-semibold bg-purple-600/20 hover:bg-purple-600/30 text-purple-300 border border-purple-500/40 transition cursor-pointer"><i class="fa-solid fa-upload mr-1"></i>Subir .JSON</button>
-<button id="applyJsonBtn" type="button" class="px-4 py-2 min-h-[36px] rounded-lg text-xs font-semibold bg-sky-600/20 hover:bg-sky-600/30 text-sky-300 border border-sky-500/40 transition cursor-pointer"><i class="fa-solid fa-file-import mr-1"></i>Aplicar texto</button>
+<button id="uploadJsonBtn" type="button" class="px-4 py-2 min-h-[36px] rounded-[2px] text-xs font-semibold bg-[#1b7db8]/22 hover:bg-[#1b7db8]/35 text-[#93d5fa] border border-[#1b7db8]/55 transition cursor-pointer"><i class="fa-solid fa-upload mr-1"></i>Subir .JSON</button>
+<button id="applyJsonBtn" type="button" class="px-4 py-2 min-h-[36px] rounded-[2px] text-xs font-semibold bg-[#4f6b32]/30 hover:bg-[#4f6b32]/45 text-[#c9e09b] border border-[#729648]/55 transition cursor-pointer"><i class="fa-solid fa-file-import mr-1"></i>Aplicar texto</button>
 </div>
 <div class="flex flex-wrap items-center gap-2">
-<button id="copyExportBtn" type="button" class="px-4 py-2 min-h-[36px] rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 transition cursor-pointer"><i class="fa-regular fa-copy mr-1"></i>Copiar texto</button>
-<button id="downloadJsonBtn" type="button" class="px-4 py-2 min-h-[36px] rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-black transition shadow-lg shadow-amber-500/20 cursor-pointer"><i class="fa-solid fa-download mr-1"></i><span id="downloadJsonLabel">Descargar keybinds-wow.json</span></button>
+<button id="copyExportBtn" type="button" class="px-4 py-2 min-h-[36px] rounded-[2px] text-xs font-semibold bg-[#172327] hover:bg-[#1f3035] text-white border border-[#35494a] transition cursor-pointer"><i class="fa-regular fa-copy mr-1"></i>Copiar texto</button>
+<button id="downloadJsonBtn" type="button" class="px-4 py-2 min-h-[36px] rounded-[2px] text-xs font-bold bg-[#d9b678] hover:bg-[#ebd096] text-[#0b1214] transition shadow cursor-pointer"><i class="fa-solid fa-download mr-1"></i><span id="downloadJsonLabel">Descargar keybinds-wow.json</span></button>
 </div>
 </div>
 </div>
 </div>
 
-<div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none"><div class="bg-slate-900 border border-amber-400/60 text-amber-200 px-4 py-2.5 rounded-xl shadow-2xl text-xs font-medium flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i><span id="toastMsg">Acción completada</span></div></div>
+<div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none"><div class="bg-[#121c1f] border border-[#d9b678]/70 text-[#f2d492] px-4 py-2.5 rounded-[2px] shadow-xl text-xs font-medium flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#9ec46d]"></i><span id="toastMsg">Acción completada</span></div></div>
 
 <script>
-const JSON_FILE='./keybinds-wow.json',REMOTE_JSON_URL='https://gist.githubusercontent.com/JLCareglio/409587728958c8ebd32e34710091568d/raw/keybinds-wow.json',STORAGE_KEY='wow_keybinds_v2',BADGE_CLS='bg-amber-500/15 text-amber-300 border-amber-500/40';
+const BASE_TITLE='Barras de Acción para World of Warcraft',JSON_FILE='./keybinds-wow.json',REMOTE_JSON_URL='https://gist.githubusercontent.com/JLCareglio/409587728958c8ebd32e34710091568d/raw/keybinds-wow.json',STORAGE_KEY='wow_keybinds_v2',FILTER_KEY='wow_keybinds_filters_v1',BADGE_CLS='bg-[#1b7db8]/20 text-[#93d5fa] border-[#1b7db8]/50';
 const KEY_SEQ=['1','2','3','4','5','6','7','8','9','0','-','='];
 const MODALS=['tabModal','barModal','exportModal'];
+const VIS_DEFS=[['tags','Ver Etiquetas'],['keys','Ver Atajos'],['titles','Ver Titulos'],['subtitles','Ver Subtitulos'],['badges','Ver Insignias']];
+let visFilters=Object.fromEntries(VIS_DEFS.map(([k])=>[k,true]));
+try{Object.assign(visFilters,JSON.parse(localStorage.getItem(FILTER_KEY)||'{}'))}catch{}
 let tabsData=[],activeTab=-1,barsData=[],selectedBar=-1,selectedSlot=-1,editTabIdx=null,editBarIdx=null,dragSrc=null,toastTimer,scrollRaf=0;
 let editingKey=false,iconPopoverOpen=false,skipKeyBlurSave=false,ioScope='global',pendingScrollSlot=null;
 const $=id=>document.getElementById(id);
 const BLANK_IMG='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-const placeholderIcon=label=>{const t=(label||'').trim().slice(0,4);return t?`https://placehold.co/64x64/14161d/FFD100?text=${encodeURIComponent(t)}`:BLANK_IMG};
+const placeholderIcon=label=>{const t=(label||'').trim().slice(0,4);return t?`https://placehold.co/64x64/0d1619/e3be76?text=${encodeURIComponent(t)}`:BLANK_IMG};
 const iconUrl=(name,fb='')=>{const c=(name||'').trim();return!c?placeholderIcon(fb):c.startsWith('http')?c:`https://wow.zamimg.com/images/wow/icons/large/${c.toLowerCase()}.jpg`};
 const tabHeading=t=>t?.longName||t?.name||'Sin pestañas';
 const barHeading=(b,i)=>b?.title||b?.badge||`Barra ${i+1}`;
@@ -212,6 +226,20 @@ const slug=s=>String(s||'').trim().toLowerCase().replace(/[^a-z0-9-_]+/g,'-').re
 const removeAt=(arr,idx)=>{if(idx>=0&&idx<arr.length)arr.splice(idx,1)};
 const moveItem=(arr,from,delta)=>{const to=from+delta;if(from<0||to<0||to>=arr.length)return false;const[m]=arr.splice(from,1);arr.splice(to,0,m);return true};
 const cloneAt=(arr,idx)=>idx>=0&&idx<arr.length?(arr.splice(idx+1,0,structuredClone(arr[idx])),idx+1):-1;
+const clearBarSelection=()=>{if(selectedBar!==-1||selectedSlot!==-1){selectedBar=-1;selectedSlot=-1;refreshSelectionUi()}};
+
+function renderVisFilters(){
+  const box=$('visFilters'),frag=document.createDocumentFragment();
+  VIS_DEFS.forEach(([key,label])=>{
+    const lbl=document.createElement('label');lbl.className='flt-toggle';
+    const inp=Object.assign(document.createElement('input'),{type:'checkbox',checked:Boolean(visFilters[key]),className:'sr-only'});
+    inp.addEventListener('change',()=>{visFilters[key]=inp.checked;try{localStorage.setItem(FILTER_KEY,JSON.stringify(visFilters))}catch{}renderBars()});
+    const dot=document.createElement('span');dot.className='flt-dot';
+    const txt=document.createElement('span');txt.textContent=label;
+    lbl.append(inp,dot,txt);frag.append(lbl);
+  });
+  box.replaceChildren(frag);
+}
 
 function sanitizeSlot(s,i=0){
   if(!s||typeof s!=='object'||typeof s.key!=='string'||typeof s.name!=='string')throw new Error(`Slot #${i+1} requiere "key" y "name".`);
@@ -269,29 +297,33 @@ function normalizeSelection(){
   activeTab=Math.max(0,Math.min(activeTab,tabsData.length-1));
   barsData=tabsData[activeTab].bars??=[];
   if(!barsData.length){selectedBar=selectedSlot=-1;return}
-  selectedBar=Math.max(0,Math.min(selectedBar,barsData.length-1));
+  if(selectedBar>=barsData.length)selectedBar=barsData.length-1;
+  if(selectedBar<0){selectedSlot=-1;return}
   const slots=barsData[selectedBar].slots??[];
   if(!slots.length||selectedSlot>=slots.length)selectedSlot=-1;
 }
-function syncBarModifiers(){
-  const hasTab=activeTab>=0&&Boolean(tabsData[activeTab]),hasBar=hasTab&&selectedBar>=0&&Boolean(barsData[selectedBar]);
-  $('addBarBtn').disabled=!hasTab;
-  $('moveBarUpBtn').disabled=!hasBar||selectedBar<=0;
-  $('moveBarDownBtn').disabled=!hasBar||selectedBar>=barsData.length-1;
-  $('duplicateBarBtn').disabled=!hasBar;$('editBarBtn').disabled=!hasBar;$('deleteBarBtn').disabled=!hasBar;
-  $('barIoBtn').disabled=!hasTab;
+function syncBottomAddBar(){
+  const wrap=$('bottomAddBarWrap'),hasTab=activeTab>=0&&Boolean(tabsData[activeTab]);
+  wrap.classList.toggle('hidden',!hasTab);
+  if(!hasTab)return wrap.replaceChildren();
+  const btn=document.createElement('button');
+  btn.type='button';
+  btn.className='w-full py-3 px-4 rounded-[3px] border border-dashed border-[#729648]/70 bg-[#4f6b32]/20 hover:bg-[#4f6b32]/35 hover:border-[#9bc465] text-[#c9e09b] text-xs font-bold tracking-wide transition flex items-center justify-center gap-2 cursor-pointer shadow';
+  btn.innerHTML='<i class="fa-solid fa-plus text-[13px]"></i><span>Agregar Barra de Accion</span>';
+  btn.addEventListener('click',e=>{e.stopPropagation();createBarDirect()});
+  wrap.replaceChildren(btn);
 }
-function refreshSelectionUi(){renderBars();updateInspector();syncBarModifiers();syncInspectorScroll()}
+function refreshSelectionUi(){renderBars();updateInspector();syncBottomAddBar();syncInspectorScroll()}
 
 function renderAll(){
   normalizeSelection();
   const hasTab=activeTab>=0&&tabsData[activeTab],heading=hasTab?tabHeading(tabsData[activeTab]):'Sin pestañas';
   $('tabLongName').textContent=heading;
-  document.title=hasTab?`KEYBINDS, MACROS Y ROTACIONES: ${heading}`:'KEYBINDS, MACROS Y ROTACIONES';
+  document.title=hasTab?`${BASE_TITLE}: ${heading}`:BASE_TITLE;
   $('moveTabLeftBtn').disabled=!hasTab||activeTab<=0;
   $('moveTabRightBtn').disabled=!hasTab||activeTab>=tabsData.length-1;
   $('duplicateTabBtn').disabled=!hasTab;$('editTabBtn').disabled=!hasTab;$('deleteTabBtn').disabled=!hasTab;
-  syncBarModifiers();renderTabs();renderBars();updateInspector();syncInspectorScroll();
+  renderTabs();renderBars();updateInspector();syncBottomAddBar();syncInspectorScroll();
 }
 function renderTabs(){
   const nav=$('tabsContainer');
@@ -312,7 +344,7 @@ function renderTabs(){
 function applyProfileData(raw){
   tabsData=sanitizeData(raw);
   activeTab=tabsData.length?0:-1;barsData=activeTab>=0?tabsData[0].bars:[];
-  selectedBar=barsData.length?0:-1;selectedSlot=-1;
+  selectedBar=-1;selectedSlot=-1;
   persist();renderAll();
 }
 async function fetchJson(url){
@@ -406,20 +438,20 @@ function moveCurrentTab(delta){
 }
 function duplicateCurrentTab(){
   const next=cloneAt(tabsData,activeTab);if(next<0)return;
-  activeTab=next;barsData=tabsData[activeTab].bars;selectedBar=barsData.length?0:-1;selectedSlot=-1;
+  activeTab=next;barsData=tabsData[activeTab].bars;selectedBar=-1;selectedSlot=-1;
   persist();renderAll();showToast('Pestaña duplicada');
 }
 function deleteCurrentTab(){
   if(activeTab<0||!tabsData[activeTab])return;
   removeAt(tabsData,activeTab);
   if(!tabsData.length){activeTab=selectedBar=selectedSlot=-1;barsData=[]}
-  else{activeTab=Math.min(activeTab,tabsData.length-1);barsData=tabsData[activeTab].bars??=[];selectedBar=barsData.length?Math.min(selectedBar,barsData.length-1):-1;selectedSlot=-1}
+  else{activeTab=Math.min(activeTab,tabsData.length-1);barsData=tabsData[activeTab].bars??=[];selectedBar=-1;selectedSlot=-1}
   persist();renderAll();showToast('Pestaña eliminada');
 }
 
-function createBarDirect(){
+function createBarDirect(atIdx=null){
   if(activeTab<0||!tabsData[activeTab])return;
-  const insertAt=selectedBar>=0?Math.min(selectedBar+1,barsData.length):barsData.length;
+  const insertAt=typeof atIdx==='number'?Math.max(0,Math.min(atIdx,barsData.length)):(selectedBar>=0?Math.min(selectedBar+1,barsData.length):barsData.length);
   const bar={title:'',badge:'',subtitle:'',slots:[]};
   barsData.splice(insertAt,0,bar);
   selectedBar=insertAt;selectedSlot=-1;
@@ -454,8 +486,30 @@ function deleteSelectedBar(){
   persist();renderAll();showToast('Barra eliminada');
 }
 
+function buildBarEditToolbar(bIdx){
+  const bar=document.createElement('div');
+  bar.className = 'bar-edit-toolbar inline-flex items-center gap-1 w-fit';
+  bar.addEventListener('click',e=>e.stopPropagation());
+  const defs=[
+    ['Subir barra','fa-solid fa-chevron-up','bg-[#172327] hover:bg-[#1f3035] text-[#cad6d2] border border-[#35494a]',bIdx<=0,()=>moveSelectedBar(-1)],
+    ['Bajar barra','fa-solid fa-chevron-down','bg-[#172327] hover:bg-[#1f3035] text-[#cad6d2] border border-[#35494a]',bIdx>=barsData.length-1,()=>moveSelectedBar(1)],
+    ['Duplicar barra','fa-regular fa-clone','bg-[#172327] hover:bg-[#1f3035] text-[#e6ede8] border border-[#35494a]',false,duplicateSelectedBar],
+    ['Nueva barra debajo','fa-solid fa-plus','bg-[#4f6b32]/35 hover:bg-[#4f6b32]/50 text-[#c9e09b] border border-[#729648]/60',false,()=>createBarDirect(bIdx+1)],
+    ['Editar barra','fa-solid fa-pen','bg-[#9c6f3b]/25 hover:bg-[#9c6f3b]/38 text-[#ebd096] border border-[#9c6f3b]/55',false,()=>openBarModal(bIdx)],
+    ['Borrar barra','fa-solid fa-trash','bg-rose-950/55 hover:bg-rose-900/65 text-rose-200 border border-rose-700/60',false,deleteSelectedBar],
+    ['Importar / Exportar barra','fa-solid fa-file-code','bg-[#1b7db8]/20 hover:bg-[#1b7db8]/34 text-[#93d5fa] border border-[#1b7db8]/48',false,()=>openIoModal('bar')]
+  ];
+  defs.forEach(([title,icon,cls,disabled,fn])=>{
+    const btn=Object.assign(document.createElement('button'),{type:'button',title,ariaLabel:title,disabled,className:`bar-act-btn ${cls}`});
+    btn.innerHTML=`<i class="${icon}"></i>`;
+    btn.addEventListener('click',fn);
+    bar.append(btn);
+  });
+  return bar;
+}
+
 function scrollSlotIntoRowView(bIdx,sIdx){
-  const row=$('barsContainer')?.children?.[bIdx]?.querySelector('.wow-slots-row');
+  const row=$('barsContainer')?.querySelector(`[data-bar-idx="${bIdx}"] .wow-slots-row`);
   const slotEl=row?.children?.[sIdx];
   if(!row||!slotEl||row.scrollWidth<=row.clientWidth)return;
   const targetLeft=Math.max(0,Math.min(row.scrollWidth-row.clientWidth,slotEl.offsetLeft+slotEl.offsetWidth-row.clientWidth+12));
@@ -514,7 +568,7 @@ function applyScopedJson(parsed,scope){
     const cleanTab=sanitizeTab(Array.isArray(parsed?.tabs)?parsed.tabs[0]:parsed,activeTab>=0?activeTab:0);
     if(activeTab>=0&&tabsData[activeTab])tabsData[activeTab]=cleanTab;
     else{tabsData.push(cleanTab);activeTab=tabsData.length-1}
-    barsData=cleanTab.bars;selectedBar=barsData.length?0:-1;selectedSlot=-1;
+    barsData=cleanTab.bars;selectedBar=-1;selectedSlot=-1;
     persist();renderAll();return`Pestaña importada: ${tabHeading(cleanTab)}`;
   }
   if(scope==='bar'){
@@ -545,19 +599,29 @@ function syncSearchUi(query,matches){
 function renderEmptyBars(msg){
   pendingScrollSlot=null;
   syncSearchUi($('searchInput').value.trim().toLowerCase(),0);
-  $('barsContainer').innerHTML=`<div class="wow-bar-frame rounded-xl p-6 text-center text-xs text-slate-400 cursor-default">${msg}</div>`;
+  $('barsContainer').innerHTML=`<div class="wow-bar-frame p-6 text-center text-xs text-[#9bb0ac] cursor-default">${msg}</div>`;
 }
 function renderBars(){
   const container=$('barsContainer'),query=$('searchInput').value.trim().toLowerCase();
   const prevScrolls=[...container.querySelectorAll('.wow-slots-row')].map(r=>r.scrollLeft);
   if(!tabsData.length)return renderEmptyBars('No hay pestañas creadas. Usa "Nueva pestaña" para comenzar.');
-  if(!barsData.length)return renderEmptyBars('Esta pestaña no tiene barras. Usa el botón de nueva barra para crear una.');
+  if(!barsData.length)return renderEmptyBars('Esta pestaña no tiene barras. Usa "Agregar Barra de Accion" para crear una.');
   let matchCount=0;const frag=document.createDocumentFragment();
   barsData.forEach((bar,bIdx)=>{
-    const {badge='',title='',subtitle='',slots=[]}=bar,isSelBar=bIdx===selectedBar,hasHeader=Boolean(badge||title||subtitle);
+    const {badge='',title='',subtitle='',slots=[]}=bar,isSelBar=bIdx===selectedBar;
+    const showBadge=Boolean(badge&&visFilters.badges),showTitle=Boolean(title&&visFilters.titles),showSub=Boolean(subtitle&&visFilters.subtitles);
+    const hasHeader=showBadge||showTitle||showSub;
+    const group=document.createElement('div');
+    group.className='flex flex-col gap-1.5 min-w-0';
+    group.dataset.barIdx=String(bIdx);
+    if(isSelBar)group.append(buildBarEditToolbar(bIdx));
     const wrapper=document.createElement('div');
-    wrapper.className=`wow-bar-frame rounded-xl ${hasHeader?'p-3 sm:p-3.5 pb-2 sm:pb-2.5':'p-3 sm:p-3.5'} transition-colors${isSelBar?' bar-selected':''}`;
-    wrapper.addEventListener('click',()=>{if(selectedBar!==bIdx||selectedSlot!==-1){selectedBar=bIdx;selectedSlot=-1;refreshSelectionUi()}});
+    wrapper.className=`wow-bar-frame ${hasHeader?'p-3 sm:p-3.5 pb-2 sm:pb-2.5':'p-3 sm:p-3.5'} transition-colors${isSelBar?' bar-selected':''}`;
+    wrapper.addEventListener('click',e=>{
+      e.stopPropagation();
+      if(selectedBar===bIdx&&selectedSlot===-1){selectedBar=-1;refreshSelectionUi();return}
+      selectedBar=bIdx;selectedSlot=-1;refreshSelectionUi();
+    });
     wrapper.addEventListener('dragover',e=>{
       if(!dragSrc)return;e.preventDefault();e.dataTransfer.dropEffect='move';
       clearDragIndicators();wrapper.classList.add('drag-over-bar');
@@ -573,9 +637,9 @@ function renderBars(){
     });
     if(hasHeader){
       const head=document.createElement('div');head.className='wow-bar-header';
-      if(badge){const sp=document.createElement('span');sp.className=`px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${BADGE_CLS}`;sp.textContent=badge;head.append(sp)}
-      if(title){const h2=document.createElement('h2');h2.className='font-wow text-xs sm:text-sm font-bold text-slate-100 tracking-tight leading-snug whitespace-pre-line';h2.textContent=title;head.append(h2)}
-      if(subtitle){const sub=document.createElement('span');sub.className='text-[11px] text-slate-400 leading-snug ml-auto';sub.textContent=subtitle;head.append(sub)}
+      if(showBadge){const sp=document.createElement('span');sp.className=`px-2 py-0.5 rounded-[2px] text-[10px] font-mono font-bold border ${BADGE_CLS}`;sp.textContent=badge;head.append(sp)}
+      if(showTitle){const h2=document.createElement('h2');h2.className='font-wow text-xs sm:text-sm font-bold text-[#e6ede8] tracking-tight leading-snug whitespace-pre-line';h2.textContent=title;head.append(h2)}
+      if(showSub){const sub=document.createElement('span');sub.className='text-[11px] text-[#9bb0ac] leading-snug ml-auto';sub.textContent=subtitle;head.append(sub)}
       wrapper.append(head);
     }
     const row=document.createElement('div');row.className='wow-slots-row';
@@ -590,14 +654,14 @@ function renderBars(){
       const img=Object.assign(document.createElement('img'),{src:iconUrl(slot.icon,slot.key),alt:slot.name,className:'w-full h-full object-cover pointer-events-none'});
       img.addEventListener('error',()=>img.src=placeholderIcon(slot.key),{once:true});
       el.append(img);
-      if(slot.key&&(slot.icon||'').trim()){
+      if(slot.key&&(slot.icon||'').trim()&&visFilters.keys){
         const keySpan=document.createElement('span');
         keySpan.className='absolute top-0.5 right-1 font-mono font-bold text-[12px] sm:text-[14px] text-white wow-key-text tracking-tighter pointer-events-none';
         keySpan.textContent=slot.key;el.append(keySpan);
       }
-      if(tagText){
+      if(tagText&&visFilters.tags){
         const tagSpan=document.createElement('span');
-        tagSpan.className='absolute inset-x-0.5 bottom-0.5 text-[9px] leading-tight text-amber-200 font-semibold truncate text-center wow-tag-text pointer-events-none';
+        tagSpan.className='absolute inset-x-0.5 bottom-0.5 text-[9px] leading-tight text-[#f2d492] font-semibold truncate text-center wow-tag-text pointer-events-none';
         tagSpan.textContent=tagText;el.append(tagSpan);
       }
       el.addEventListener('click',e=>{e.stopPropagation();selectedBar=bIdx;selectedSlot=sIdx;refreshSelectionUi()});
@@ -623,7 +687,13 @@ function renderBars(){
       });
       row.append(el);
     });
-    wrapper.append(row);frag.append(wrapper);
+    if(isSelBar){
+      const addSlotBtn=Object.assign(document.createElement('button'),{type:'button',title:'Crear slot',ariaLabel:'Crear slot',className:'add-slot-btn'});
+      addSlotBtn.innerHTML='<i class="fa-solid fa-plus"></i>';
+      addSlotBtn.addEventListener('click',e=>{e.stopPropagation();createSlotInBar(bIdx)});
+      row.append(addSlotBtn);
+    }
+    wrapper.append(row);group.append(wrapper);frag.append(group);
   });
   syncSearchUi(query,matchCount);container.replaceChildren(frag);
   container.querySelectorAll('.wow-slots-row').forEach((r,i)=>{if(prevScrolls[i])r.scrollLeft=prevScrolls[i]});
@@ -656,11 +726,11 @@ function updateInspector(){
   const btn=$('slotActionBtn');btn.disabled=!bar;
   $('slotActionIcon').className=useCreate?'fa-solid fa-plus text-[13px]':'fa-regular fa-clone text-[13px]';
   $('slotActionText').textContent=useCreate?'Crear slot':'Duplicar';
-  btn.className=`px-3.5 py-2 min-h-[34px] rounded-lg text-xs font-semibold ${useCreate?'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40':'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600'} disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1.5 cursor-pointer`;
+  btn.className=`px-3.5 py-2 min-h-[34px] rounded-[2px] text-xs font-semibold ${useCreate?'bg-[#4f6b32]/35 hover:bg-[#4f6b32]/50 text-[#c9e09b] border border-[#729648]/60':'bg-[#172327] hover:bg-[#1f3035] text-[#e6ede8] border border-[#35494a]'} disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1.5 cursor-pointer`;
   if(!hasSlot){
     $('inspIcon').src=placeholderIcon('');$('inspKeyBadge').textContent='—';
-    $('inspBarName').textContent=bar?barHeading(bar,selectedBar):(activeTab>=0?'Cree al menos una barra':'Primero, cree al menos una pestaña');
-    $('inspectorEmptyMsg').textContent=bar?(barEmpty?'Barra sin slots. Puedes pulsar en "Crear slot" si deseas agregar uno.':'Barra seleccionada sin slot concreto. Pulsa "Crear slot" o elige un slot.'):'No hay ningún slot seleccionado.';
+    $('inspBarName').textContent=bar?barHeading(bar,selectedBar):(activeTab>=0?'Ninguna barra seleccionada':'Primero, cree al menos una pestaña');
+    $('inspectorEmptyMsg').textContent=bar?(barEmpty?'Barra sin slots. Puedes pulsar en "Crear slot" si deseas agregar uno.':'Barra seleccionada sin slot concreto. Pulsa "Crear slot" o elige un slot.'):(activeTab>=0?'Selecciona una barra o usa "Agregar Barra de Accion".':'No hay ningún slot seleccionado.');
     return;
   }
   $('inspIcon').src=iconUrl(slot.icon,slot.key);$('inspKeyBadge').textContent=slot.key||'—';
@@ -712,7 +782,7 @@ function handleJsonFileUpload(e){
 $('tabsContainer').addEventListener('click',e=>{
   const btn=e.target.closest('.tab-btn');if(!btn)return;
   const idx=[...$('tabsContainer').children].indexOf(btn);
-  if(idx!==-1&&tabsData[idx]){activeTab=idx;barsData=tabsData[idx].bars||[];selectedBar=barsData.length?0:-1;selectedSlot=-1;persist();renderAll()}
+  if(idx!==-1&&tabsData[idx]){activeTab=idx;barsData=tabsData[idx].bars||[];selectedBar=-1;selectedSlot=-1;persist();renderAll()}
 });
 $('addTabBtn').addEventListener('click',createTabDirect);
 $('moveTabLeftBtn').addEventListener('click',()=>moveCurrentTab(-1));
@@ -721,18 +791,11 @@ $('duplicateTabBtn').addEventListener('click',duplicateCurrentTab);
 $('editTabBtn').addEventListener('click',()=>openTabModal(activeTab));
 $('deleteTabBtn').addEventListener('click',deleteCurrentTab);
 $('tabIoBtn').addEventListener('click',()=>openIoModal('tab'));
-$('moveBarUpBtn').addEventListener('click',()=>moveSelectedBar(-1));
-$('moveBarDownBtn').addEventListener('click',()=>moveSelectedBar(1));
-$('duplicateBarBtn').addEventListener('click',duplicateSelectedBar);
-$('editBarBtn').addEventListener('click',()=>openBarModal(selectedBar));
-$('deleteBarBtn').addEventListener('click',deleteSelectedBar);
-$('barIoBtn').addEventListener('click',()=>openIoModal('bar'));
 $('slotIoBtn').addEventListener('click',()=>openIoModal('slot'));
 [['closeTabModalBtn','tabModal'],['cancelTabModalBtn','tabModal'],['closeBarModalBtn','barModal'],['cancelBarModalBtn','barModal'],['closeExportBtn','exportModal']].forEach(([b,m])=>$(b).addEventListener('click',()=>toggleModal(m,false)));
 MODALS.forEach(m=>{$(m).addEventListener('click',e=>{if(e.target===$(m))toggleModal(m,false)})});
 $('saveTabModalBtn').addEventListener('click',saveTabFromModal);
 $('tabNameInput').addEventListener('keydown',e=>{if(e.key==='Enter')saveTabFromModal()});
-$('addBarBtn').addEventListener('click',createBarDirect);
 $('saveBarModalBtn').addEventListener('click',saveBarFromModal);
 $('deleteSlotBtn').addEventListener('click',deleteCurrentSlot);
 $('slotActionBtn').addEventListener('click',()=>{const bar=barsData[selectedBar];if(bar)(!bar.slots?.length||!currentSlot())?createSlotInBar(selectedBar):duplicateCurrentSlot()});
@@ -764,14 +827,20 @@ $('inspKeyInput').addEventListener('keydown',e=>{
 document.addEventListener('click',e=>{
   if(iconPopoverOpen&&!$('iconPopover').contains(e.target)&&!$('inspIconBtn').contains(e.target)){updateSelectedSlot(true);setIconPopoverState(false)}
   if(editingKey&&!$('inspKeyInput').contains(e.target)&&!$('inspKeyBadge').contains(e.target)){updateSelectedSlot(true);setKeyEditMode(false)}
+  const inModal=MODALS.some(m=>!$(m).classList.contains('hidden')&&$(m).contains(e.target));
+  const inBarOrInsp=e.target.closest('.wow-bar-frame,.bar-edit-toolbar,#inspectorPanel,#bottomAddBarWrap');
+  if(!inModal&&!inBarOrInsp)clearBarSelection();
 });
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape')closeAllModals();
+  if(e.key==='Escape'){
+    if(MODALS.some(m=>!$(m).classList.contains('hidden')))return closeAllModals();
+    clearBarSelection();
+  }
   if(!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)&&e.key==='Delete'&&currentSlot()){e.preventDefault();deleteCurrentSlot()}
 });
 window.addEventListener('scroll',scheduleInspectorScroll,{passive:true});
 window.addEventListener('resize',scheduleInspectorScroll,{passive:true});
-window.addEventListener('DOMContentLoaded',initData);
+window.addEventListener('DOMContentLoaded',()=>{renderVisFilters();initData()});
 </script>
 </body>
 </html>
