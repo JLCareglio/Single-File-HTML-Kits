@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Barras de Acción para World of Warcraft — Keybinds y Macros</title>
 <meta name="description" content="Crea, Organiza y Personaliza Barras de Acción para World of Warcraft centradas en Keybinds y Macros. Plantillas de barras, keybinds universales, macros y ejemplos por clase y rol listos para usar.">
-<meta name="keywords" content="barras de accion world of warcraft, keybinds wow, macros wow, keybinds universales, macros universales, plantillas barras wow, configuracion teclas wow, clases y roles wow">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
@@ -16,16 +15,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','system-ui','-apple-system','sans-serif'],wow:['Inter','system-ui','-apple-system','sans-serif'],mono:['JetBrains Mono','ui-monospace','monospace']},colors:{wow:{cobalt:'#0e5a8a',crest:'#1b7db8',bronze:'#9c6f3b',sand:'#d9b678',moss:'#4f6b32',valley:'#1c2829'}}}}}</script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','system-ui','-apple-system','sans-serif'],mono:['JetBrains Mono','ui-monospace','monospace']}}}}</script>
 <style>
 :root{--wow-bg:#0d1416;--slot-size:48px;--slot-gap:7px;--r-sm:2px;--r-md:3px;--b-w:1.5px;--ctrl-h:38px}
 @media (min-width:640px){:root{--slot-size:58px;--slot-gap:8px}}
 @media (min-width:1024px){:root{--slot-size:62px;--slot-gap:8px}}
 body{background-color:var(--wow-bg);background-image:radial-gradient(ellipse 90% 48% at 50% 0%,rgba(27,125,184,.24) 0%,rgba(28,40,41,.16) 45%,transparent 75%),radial-gradient(ellipse 85% 45% at 50% 100%,rgba(79,107,50,.22) 0%,rgba(156,111,59,.1) 50%,transparent 78%);color:#e6ede8;min-height:100vh}
-.font-wow{font-family:'Inter',system-ui,-apple-system,sans-serif}
 .wow-surface{background:rgba(12,19,21,.97);border:var(--b-w) solid #85653d;border-radius:var(--r-md);box-shadow:0 10px 28px rgba(0,0,0,.86),inset 0 0 0 1px rgba(27,125,184,.16);backdrop-filter:blur(8px)}
 .wow-bar-frame{background:linear-gradient(180deg,#162124 0%,#0e1517 100%);border:var(--b-w) solid #6e5332;border-radius:var(--r-md);box-shadow:0 8px 22px rgba(0,0,0,.72),inset 0 1px 0 rgba(217,182,120,.2);cursor:pointer;min-width:0;max-width:100%}
-.wow-bar-frame.bar-selected{border-color:#e3be76;box-shadow:0 0 14px rgba(27,125,184,.34),0 8px 22px rgba(0,0,0,.72),inset 0 1px 0 rgba(217,182,120,.32)}
+.wow-bar-frame:focus-visible,.wow-bar-frame.bar-selected{border-color:#e3be76;outline:none}
+.wow-bar-frame.bar-selected{box-shadow:0 0 14px rgba(27,125,184,.34),0 8px 22px rgba(0,0,0,.72),inset 0 1px 0 rgba(217,182,120,.32)}
 .wow-bar-frame.drag-over-bar{border-color:#38b6ff;box-shadow:0 0 14px rgba(56,182,255,.36),0 8px 22px rgba(0,0,0,.72)}
 .wow-bar-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;margin-bottom:6px;padding:0 2px;min-width:0}
 .wow-slots-row{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--slot-gap);overflow-x:auto;overflow-y:hidden;max-width:100%;scrollbar-gutter:stable;padding-bottom:2px}
@@ -33,15 +32,14 @@ body{background-color:var(--wow-bg);background-image:radial-gradient(ellipse 90%
 .wow-slot,.add-slot-btn{position:relative;flex:0 0 var(--slot-size);width:var(--slot-size);height:var(--slot-size);min-width:var(--slot-size);min-height:var(--slot-size);max-width:var(--slot-size);max-height:var(--slot-size);border-radius:var(--r-sm);border-width:var(--b-w);border-style:solid;cursor:pointer;touch-action:manipulation}
 .wow-slot{background:#090f11;border-color:#6e5332;box-shadow:0 2px 4px rgba(0,0,0,.65);overflow:hidden;contain:strict}
 .wow-slot:hover,.wow-slot:focus-visible{border-color:#e3be76;box-shadow:0 0 11px rgba(27,125,184,.5);z-index:20;outline:none}
-.wow-bar-frame:focus-visible{border-color:#e3be76;outline:none}
 .wow-slot.selected{border-color:#f2d492;box-shadow:0 0 14px rgba(227,190,118,.7)}
 .wow-slot.drag-over{border-color:#38b6ff;box-shadow:0 0 14px rgba(56,182,255,.78)}
 .wow-slot.drop-before{margin-left:14px;border-left:3px solid #38b6ff}
 .wow-slot.drop-after{margin-right:14px;border-right:3px solid #38b6ff}
 .add-slot-btn{border-style:dashed;border-color:rgba(134,179,82,.75);background:rgba(79,107,50,.28);color:#d7ee9f;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
 .add-slot-btn:hover{background:rgba(79,107,50,.48);border-color:#a7d36c;color:#f2fbe0}
+.wow-key-text,.wow-tag-text{text-shadow:-1.25px -1.25px 0 #070b0c,1.25px -1.25px 0 #070b0c,-1.25px 1.25px 0 #070b0c,1.25px 1.25px 0 #070b0c,0 2px 3px rgba(0,0,0,.95)}
 .wow-key-text{text-shadow:-1.5px -1.5px 0 #070b0c,1.5px -1.5px 0 #070b0c,-1.5px 1.5px 0 #070b0c,1.5px 1.5px 0 #070b0c,0 2px 3px rgba(0,0,0,.95)}
-.wow-tag-text{text-shadow:-1.25px -1.25px 0 #070b0c,1.25px -1.25px 0 #070b0c,-1.25px 1.25px 0 #070b0c,1.25px 1.25px 0 #070b0c,0 1.5px 2px rgba(0,0,0,.95)}
 textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
 .tab-btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:6px 13px 6px 6px;min-height:42px;border-radius:var(--r-md);border:var(--b-w) solid #3c5355;background:#10191c;color:#d6e2dc;font-size:12px;font-weight:700;letter-spacing:.02em;cursor:pointer;touch-action:manipulation}
 .tab-btn:hover{color:#fff;border-color:#9c6f3b;background:#152226}
@@ -92,7 +90,7 @@ textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
 <div class="max-w-7xl w-full mx-auto flex-1 flex flex-col">
 <header class="bg-[#121c1f]/95 border-[1.5px] border-[#6e5332] rounded-[3px] p-4 md:p-6 mb-5 shadow-xl">
 <div class="border-b border-[#293a3c] pb-5 flex flex-wrap items-start justify-between gap-3">
-<h1 class="font-wow text-xl sm:text-2xl md:text-3xl font-extrabold text-[#e3be76] tracking-tight leading-tight min-w-0 break-words">Barras de Acción para World of Warcraft <span id="tabLongName" class="block whitespace-pre-line text-base sm:text-lg md:text-xl font-semibold text-[#8ed0f5] tracking-normal mt-1">Sin pestañas</span></h1>
+<h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-[#e3be76] tracking-tight leading-tight min-w-0 break-words">Barras de Acción para World of Warcraft <span id="tabLongName" class="block whitespace-pre-line text-base sm:text-lg md:text-xl font-semibold text-[#8ed0f5] tracking-normal mt-1">Sin pestañas</span></h1>
 <div id="globalCrudWrap" class="flex items-center gap-1.5 ml-auto">
 <button id="openExportBtn" type="button" title="Importar / Exportar configuración global" aria-label="Importar / Exportar configuración global" class="wf-btn wf-btn-icon wf-io"><i class="fa-solid fa-file-code"></i></button>
 </div>
@@ -163,8 +161,8 @@ textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
 <div class="flex items-center gap-1.5 min-w-0">
 <button id="inspKeyBadge" type="button" title="Clic para editar keybind" class="wf-btn wf-io font-mono px-2.5 flex-shrink-0">—</button>
 <input type="text" id="inspKeyInput" aria-label="Keybind (Tecla)" placeholder="Q, sMwU" maxlength="10" class="wf-input hidden w-20 font-mono font-bold text-[#f2d492] flex-shrink-0">
-<input type="text" id="inspTitle" aria-label="Habilidad / Acción" placeholder="Nombre de habilidad o acción" class="wf-input hidden min-w-0 flex-1 font-wow font-bold text-white">
-<span id="inspTitleReadonly" class="hidden min-w-0 flex-1 font-wow font-bold text-sm text-[#f2f6f4] truncate"></span>
+<input type="text" id="inspTitle" aria-label="Habilidad / Acción" placeholder="Nombre de habilidad o acción" class="wf-input hidden min-w-0 flex-1 font-bold text-white">
+<span id="inspTitleReadonly" class="hidden min-w-0 flex-1 font-bold text-sm text-[#f2f6f4] truncate"></span>
 </div>
 <input type="text" id="inspTag" aria-label="Etiqueta / Leyenda" placeholder="Sin Etiqueta" class="wf-input hidden w-full text-[#e3be76]">
 <span id="inspTagReadonly" class="hidden w-full text-xs font-semibold text-[#e3be76] truncate"></span>
@@ -201,7 +199,7 @@ textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
 
 <div id="tabModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
 <div class="wow-surface max-w-lg w-full p-6 flex flex-col gap-4">
-<div class="flex items-center justify-between border-b border-[#293a3c] pb-3"><h3 class="font-wow text-lg font-bold text-[#f2d492] flex items-center gap-2"><i class="fa-solid fa-layer-group text-[#38b6ff]"></i><span id="tabModalTitleText">Configurar Pestaña</span></h3><button id="closeTabModalBtn" type="button" class="wf-btn wf-btn-icon wf-neutral text-[#9bb0ac]"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="flex items-center justify-between border-b border-[#293a3c] pb-3"><h3 class="text-lg font-bold text-[#f2d492] flex items-center gap-2"><i class="fa-solid fa-layer-group text-[#38b6ff]"></i><span id="tabModalTitleText">Configurar Pestaña</span></h3><button id="closeTabModalBtn" type="button" class="wf-btn wf-btn-icon wf-neutral text-[#9bb0ac]"><i class="fa-solid fa-xmark"></i></button></div>
 <div class="flex flex-col gap-3">
 <div><label for="tabNameInput" class="wf-label">Nombre corto</label><input type="text" id="tabNameInput" placeholder="ej: Mago Fuego" class="wf-input w-full text-white"></div>
 <div><label for="tabLongNameInput" class="wf-label">Nombre Largo / Descripción</label><textarea id="tabLongNameInput" rows="3" placeholder="ej: MAGO FUEGO — BARRAS Y MACROS" class="wf-input auto-grow w-full text-[#e3be76]"></textarea></div>
@@ -213,7 +211,7 @@ textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
 
 <div id="barModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
 <div class="wow-surface max-w-lg w-full p-6 flex flex-col gap-4">
-<div class="flex items-center justify-between border-b border-[#293a3c] pb-3"><h3 class="font-wow text-lg font-bold text-[#f2d492] flex items-center gap-2"><i class="fa-solid fa-bars-staggered text-[#38b6ff]"></i><span id="barModalTitleText">Configurar Barra</span></h3><button id="closeBarModalBtn" type="button" class="wf-btn wf-btn-icon wf-neutral text-[#9bb0ac]"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="flex items-center justify-between border-b border-[#293a3c] pb-3"><h3 class="text-lg font-bold text-[#f2d492] flex items-center gap-2"><i class="fa-solid fa-bars-staggered text-[#38b6ff]"></i><span id="barModalTitleText">Configurar Barra</span></h3><button id="closeBarModalBtn" type="button" class="wf-btn wf-btn-icon wf-neutral text-[#9bb0ac]"><i class="fa-solid fa-xmark"></i></button></div>
 <div class="flex flex-col gap-3">
 <div><label for="barTitleInput" class="wf-label">Título / Nota</label><textarea id="barTitleInput" rows="3" placeholder="Vacío para ahorrar espacio" class="wf-input auto-grow w-full text-white"></textarea></div>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -227,7 +225,7 @@ textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
 
 <div id="exportModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
 <div class="wow-surface max-w-2xl w-full p-6 flex flex-col gap-4">
-<div class="flex items-center justify-between border-b border-[#293a3c] pb-3"><h3 class="font-wow text-lg font-bold text-[#f2d492] flex items-center gap-2"><i class="fa-solid fa-scroll text-[#38b6ff]"></i><span id="exportModalTitle">Importar / Exportar Configuración (.JSON)</span></h3><button id="closeExportBtn" type="button" class="wf-btn wf-btn-icon wf-neutral text-[#9bb0ac]"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="flex items-center justify-between border-b border-[#293a3c] pb-3"><h3 class="text-lg font-bold text-[#f2d492] flex items-center gap-2"><i class="fa-solid fa-scroll text-[#38b6ff]"></i><span id="exportModalTitle">Importar / Exportar Configuración (.JSON)</span></h3><button id="closeExportBtn" type="button" class="wf-btn wf-btn-icon wf-neutral text-[#9bb0ac]"><i class="fa-solid fa-xmark"></i></button></div>
 <p id="exportModalDesc" class="text-xs text-[#cad6d2] leading-relaxed">Descarga keybinds-wow.json para guardar tu configuración o pega/sube un JSON para aplicarlo al instante.</p>
 <input type="file" id="jsonFileInput" accept=".json,application/json" class="hidden">
 <textarea id="exportTextarea" rows="11" class="wf-input w-full bg-[#070c0e] font-mono text-[#c2e096]"></textarea>
@@ -249,21 +247,22 @@ textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
 <script>
 const BASE_TITLE='Barras de Acción para World of Warcraft',JSON_FILE='./keybinds-wow.json',REMOTE_JSON_URL='https://gist.githubusercontent.com/JLCareglio/409587728958c8ebd32e34710091568d/raw/keybinds-wow.json',STORAGE_KEY='wow_keybinds_v2',FILTER_KEY='wow_keybinds_filters_v1';
 const KEY_SEQ=['1','2','3','4','5','6','7','8','9','0','-','='];
-const MODALS=['tabModal','barModal','exportModal'];
-const SLOT_DATA_KEYS=['name','tag','icon','macro'];
+const MODALS=['tabModal','barModal','exportModal'],SLOT_DATA_KEYS=['name','tag','icon','macro'];
 const VIS_DEFS=[['tags','Etiquetas'],['keys','Atajos'],['titles','Titulos'],['subtitles','Subtitulos'],['badges','Insignias'],['lineWrap','Soft Wrap'],['editMode','Modo Edición']];
 let visFilters={...Object.fromEntries(VIS_DEFS.map(([k])=>[k,true])),lineWrap:false,editMode:true};
 try{Object.assign(visFilters,JSON.parse(localStorage.getItem(FILTER_KEY)||'{}'))}catch{}
 const isEditMode=()=>Boolean(visFilters.editMode);
 let tabsData=[],activeTab=-1,barsData=[],selectedBar=-1,selectedSlot=-1,editTabIdx=null,editBarIdx=null,dragSrc=null,toastTimer,scrollRaf=0;
-let editingKey=false,iconPopoverOpen=false,skipKeyBlurSave=false,ioScope='global',pendingScrollSlot=null,pendingScrollBar=null,moveWithKey=false;
-let scrollAnchor=null;
+let editingKey=false,iconPopoverOpen=false,skipKeyBlurSave=false,ioScope='global',pendingScrollSlot=null,pendingScrollBar=null,moveWithKey=false,scrollAnchor=null;
 const $=id=>document.getElementById(id);
+const setHidden=(id,hide)=>{const el=$(id);if(el)el.classList.toggle('hidden',Boolean(hide))};
 const BLANK_IMG='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 const placeholderIcon=label=>{const t=(label||'').trim().slice(0,4);return t?`https://placehold.co/64x64/0d1619/e3be76?text=${encodeURIComponent(t)}`:BLANK_IMG};
 const iconUrl=(name,fb='')=>{const c=(name||'').trim();return!c?placeholderIcon(fb):c.startsWith('http')?c:`https://wow.zamimg.com/images/wow/icons/large/${c.toLowerCase()}.jpg`};
 const tabHeading=t=>t?.longName||t?.name||'Sin pestañas';
 const barHeading=(b,i)=>b?.title||b?.badge||`Barra ${i+1}`;
+const hasActiveTab=()=>activeTab>=0&&Boolean(tabsData[activeTab]);
+const hasSelectedBar=()=>selectedBar>=0&&Boolean(barsData[selectedBar]);
 const currentSlot=()=>selectedSlot>=0?barsData[selectedBar]?.slots?.[selectedSlot]:undefined;
 const toggleModal=(id,show)=>{const m=$(id);if(!m)return;m.classList.toggle('hidden',!show);m.classList.toggle('flex',show)};
 const closeAllModals=()=>MODALS.forEach(m=>toggleModal(m,false));
@@ -273,6 +272,7 @@ const removeAt=(arr,idx)=>{if(idx>=0&&idx<arr.length)arr.splice(idx,1)};
 const moveItem=(arr,from,delta)=>{const to=from+delta;if(from<0||to<0||to>=arr.length)return false;const[m]=arr.splice(from,1);arr.splice(to,0,m);return true};
 const cloneAt=(arr,idx)=>idx>=0&&idx<arr.length?(arr.splice(idx+1,0,structuredClone(arr[idx])),idx+1):-1;
 const clearBarSelection=()=>{if(selectedBar!==-1||selectedSlot!==-1){selectedBar=-1;selectedSlot=-1;refreshSelectionUi()}};
+const pointerY=e=>typeof e?.clientY==='number'&&e.clientY>0?e.clientY:null;
 const jumpToInspectorMobile=()=>{if(window.innerWidth<1024)$('inspectorPanel')?.scrollIntoView({behavior:'auto',block:'nearest'})};
 const jumpToBarsMobile=()=>{if(window.innerWidth<1024){const target=selectedBar>=0?$('barsContainer')?.querySelector(`[data-bar-idx="${selectedBar}"]`)||$('barsSection'):$('barsSection');target?.scrollIntoView({behavior:'auto',block:'nearest'})}};
 const swapSlotPayload=(a,b)=>{for(const k of SLOT_DATA_KEYS)[a[k],b[k]]=[b[k]||'',a[k]||'']};
@@ -300,12 +300,8 @@ function applyScrollCompensation(){
   const el=anchor.el&&anchor.el.isConnected?anchor.el:findElementForAnchor(anchor);
   let deltaY=0;
   if(el){
-    const nextRect=el.getBoundingClientRect(),grewDownward=nextRect.bottom>anchor.bottom+0.5;
-    if(typeof anchor.pointerClientY==='number'){
-      const pointerInElement=anchor.pointerClientY>=anchor.top-2&&anchor.pointerClientY<=anchor.bottom+2;
-      deltaY=(pointerInElement||(grewDownward&&anchor.pointerClientY>anchor.bottom))?nextRect.bottom-anchor.bottom:nextRect.top-anchor.top;
-      if(pointerInElement)deltaY=nextRect.top-anchor.top;
-    }else deltaY=nextRect.top-anchor.top;
+    const nextRect=el.getBoundingClientRect();
+    deltaY=nextRect.top-anchor.top;
   }else if(typeof anchor.pointerClientY==='number'&&typeof anchor.docY==='number'){
     deltaY=(window.scrollY+anchor.pointerClientY)-anchor.docY;
   }
@@ -313,7 +309,7 @@ function applyScrollCompensation(){
   syncInspectorScroll();
 }
 function canMoveAbility(delta){
-  if(!isEditMode()||selectedBar<0||selectedSlot<0)return false;
+  if(!isEditMode()||!hasSelectedBar()||selectedSlot<0)return false;
   const curSlots=barsData[selectedBar]?.slots||[];
   if(!curSlots[selectedSlot])return false;
   if(delta<0){
@@ -332,39 +328,56 @@ function findNeighborBar(startIdx,step){
 function moveAbilityAcrossBars(delta,btnEl=null){
   if(!canMoveAbility(delta))return;
   if(btnEl)captureScrollAnchor(btnEl,null,'btn',{btnId:btnEl.id||null});
-  const curSlots=barsData[selectedBar].slots;
-  if(moveWithKey){
-    if(delta<0&&selectedSlot>0){[curSlots[selectedSlot-1],curSlots[selectedSlot]]=[curSlots[selectedSlot],curSlots[selectedSlot-1]];selectedSlot-=1}
-    else if(delta>0&&selectedSlot<curSlots.length-1){[curSlots[selectedSlot],curSlots[selectedSlot+1]]=[curSlots[selectedSlot+1],curSlots[selectedSlot]];selectedSlot+=1}
-    else if(delta<0){const prevIdx=findNeighborBar(selectedBar,-1);if(prevIdx<0)return;const[moved]=curSlots.splice(selectedSlot,1);barsData[prevIdx].slots.push(moved);selectedBar=prevIdx;selectedSlot=barsData[prevIdx].slots.length-1}
-    else{const nextIdx=findNeighborBar(selectedBar,1);if(nextIdx<0)return;const[moved]=curSlots.splice(selectedSlot,1);barsData[nextIdx].slots.unshift(moved);selectedBar=nextIdx;selectedSlot=0}
-  }else if(delta<0&&selectedSlot>0){swapSlotPayload(curSlots[selectedSlot],curSlots[selectedSlot-1]);selectedSlot-=1}
-  else if(delta>0&&selectedSlot<curSlots.length-1){swapSlotPayload(curSlots[selectedSlot],curSlots[selectedSlot+1]);selectedSlot+=1}
-  else if(delta<0){const prevIdx=findNeighborBar(selectedBar,-1);if(prevIdx<0)return;const prevSlots=barsData[prevIdx].slots,targetIdx=prevSlots.length-1;swapSlotPayload(curSlots[selectedSlot],prevSlots[targetIdx]);selectedBar=prevIdx;selectedSlot=targetIdx}
-  else{const nextIdx=findNeighborBar(selectedBar,1);if(nextIdx<0)return;const nextSlots=barsData[nextIdx].slots;swapSlotPayload(curSlots[selectedSlot],nextSlots[0]);selectedBar=nextIdx;selectedSlot=0}
+  const curSlots=barsData[selectedBar].slots,prev=delta<0;
+  const inBar=prev?selectedSlot>0:selectedSlot<curSlots.length-1;
+  if(inBar){
+    const targetIdx=selectedSlot+delta;
+    if(moveWithKey)[curSlots[selectedSlot],curSlots[targetIdx]]=[curSlots[targetIdx],curSlots[selectedSlot]];
+    else swapSlotPayload(curSlots[selectedSlot],curSlots[targetIdx]);
+    selectedSlot=targetIdx;
+  }else{
+    const nbIdx=findNeighborBar(selectedBar,delta);
+    if(nbIdx<0)return;
+    const nbSlots=barsData[nbIdx].slots;
+    if(moveWithKey){
+      const[moved]=curSlots.splice(selectedSlot,1);
+      if(prev){nbSlots.push(moved);selectedSlot=nbSlots.length-1}
+      else{nbSlots.unshift(moved);selectedSlot=0}
+    }else{
+      const edgeIdx=prev?nbSlots.length-1:0;
+      swapSlotPayload(curSlots[selectedSlot],nbSlots[edgeIdx]);
+      selectedSlot=edgeIdx;
+    }
+    selectedBar=nbIdx;
+  }
   pendingScrollSlot={bIdx:selectedBar,sIdx:selectedSlot};
   persist();refreshSelectionUi();
 }
-function applyEditModeChrome(){
-  const edit=isEditMode(),hasTab=activeTab>=0&&Boolean(tabsData[activeTab]),hasBar=selectedBar>=0&&Boolean(barsData[selectedBar]),hasSlot=Boolean(hasBar&&currentSlot());
-  if(!edit){editingKey=false;iconPopoverOpen=false;dragSrc=null;clearDragIndicators();closeAllModals()}
-  $('globalCrudWrap')?.classList.toggle('hidden',!edit);
-  $('tabCrudActions')?.classList.toggle('hidden',!edit);
-  $('tabIoBtn')?.classList.toggle('hidden',!edit||!hasTab);
-  $('inspectorSlotCrudGroup')?.classList.toggle('hidden',!edit);
-  $('slotIoBtn')?.classList.toggle('hidden',!edit||!hasBar);
-  $('inspectorCrudBar')?.classList.toggle('hidden',!edit&&window.innerWidth>=1024);
-  $('jsonImportActions')?.classList.toggle('hidden',!edit);
-  $('exportTextarea')?.toggleAttribute('readonly',!edit);
-  $('inspIconOverlay')?.classList.toggle('hidden',!edit);
+function applyInspectorSlotVisibility(edit,hasSlot){
+  setHidden('inspIconOverlay',!edit);
   $('inspIconBtn')?.classList.toggle('opacity-45',!hasSlot);
-  $('inspKeyBadge')?.classList.toggle('hidden',!edit&&!hasSlot);
+  setHidden('inspKeyBadge',editingKey||(!edit&&!hasSlot));
   $('inspKeyBadge')?.classList.toggle('wf-key-readonly',!edit&&hasSlot);
-  $('inspTitle')?.classList.toggle('hidden',!edit||!hasSlot);
-  $('inspTitleReadonly')?.classList.toggle('hidden',edit||!hasSlot);
-  $('inspTag')?.classList.toggle('hidden',!edit||!hasSlot);
-  $('inspTagReadonly')?.classList.toggle('hidden',edit||!hasSlot);
+  setHidden('inspKeyInput',!editingKey);
+  setHidden('inspTitle',!edit||!hasSlot);
+  setHidden('inspTitleReadonly',edit||!hasSlot);
+  setHidden('inspTag',!edit||!hasSlot);
+  setHidden('inspTagReadonly',edit||!hasSlot);
+  setHidden('iconPopover',!iconPopoverOpen);
+}
+function applyEditModeChrome(){
+  const edit=isEditMode(),tabOk=hasActiveTab(),barOk=hasSelectedBar(),slotOk=Boolean(barOk&&currentSlot());
+  if(!edit){editingKey=false;iconPopoverOpen=false;dragSrc=null;clearDragIndicators();closeAllModals()}
+  setHidden('globalCrudWrap',!edit);
+  setHidden('tabCrudActions',!edit);
+  setHidden('tabIoBtn',!edit||!tabOk);
+  setHidden('inspectorSlotCrudGroup',!edit);
+  setHidden('slotIoBtn',!edit||!barOk);
+  setHidden('inspectorCrudBar',!edit&&window.innerWidth>=1024);
+  setHidden('jsonImportActions',!edit);
+  $('exportTextarea')?.toggleAttribute('readonly',!edit);
   $('editMacro')?.toggleAttribute('readonly',!edit);
+  applyInspectorSlotVisibility(edit,slotOk);
 }
 function renderVisFilters(){
   const box=$('visFilters'),frag=document.createDocumentFragment();
@@ -384,33 +397,36 @@ function renderVisFilters(){
   });
   box.replaceChildren(frag);
 }
-function sanitizeSlot(s,i=0){
-  if(!s||typeof s!=='object'||typeof s.key!=='string'||typeof s.name!=='string')throw new Error(`Slot #${i+1} requiere "key" y "name".`);
-  return{key:s.key,name:s.name,tag:String(s.tag||''),icon:String(s.icon||''),macro:String(s.macro||'')};
+function sanitizeNode(item,requiredKeys,defaults,errLabel){
+  if(!item||typeof item!=='object')throw new Error(`${errLabel} inválido.`);
+  for(const k of requiredKeys)if(typeof item[k]!=='string')throw new Error(`${errLabel} requiere "${k}".`);
+  const out={};
+  for(const[k,def]of Object.entries(defaults))out[k]=item[k]!==undefined?String(item[k]||''):def;
+  return out;
 }
+function sanitizeSlot(s,i=0){return sanitizeNode(s,['key','name'],{key:'',name:'',tag:'',icon:'',macro:''},`Slot #${i+1}`)}
 function sanitizeBar(bar,b=0){
-  if(!bar||typeof bar!=='object'||!Array.isArray(bar.slots))throw new Error(`Barra #${b+1} sin "slots".`);
-  return{title:String(bar.title||''),badge:String(bar.badge||''),subtitle:String(bar.subtitle||''),slots:bar.slots.map(sanitizeSlot)};
+  if(!Array.isArray(bar?.slots))throw new Error(`Barra #${b+1} sin "slots".`);
+  return{...sanitizeNode(bar,[],{title:'',badge:'',subtitle:''},`Barra #${b+1}`),slots:bar.slots.map(sanitizeSlot)};
 }
 function sanitizeTab(tab,t=0){
-  if(!tab||typeof tab!=='object'||!Array.isArray(tab.bars))throw new Error(`Pestaña #${t+1} sin "bars".`);
-  return{name:String(tab.name||tab.longName||`Pestaña ${t+1}`),longName:String(tab.longName||''),icon:String(tab.icon||''),bars:tab.bars.map(sanitizeBar)};
+  if(!Array.isArray(tab?.bars))throw new Error(`Pestaña #${t+1} sin "bars".`);
+  const fallbackName=String(tab.name||tab.longName||`Pestaña ${t+1}`);
+  return{...sanitizeNode(tab,[],{name:fallbackName,longName:'',icon:''},`Pestaña #${t+1}`),name:fallbackName,bars:tab.bars.map(sanitizeBar)};
 }
 const sanitizeData=data=>{if(!data||typeof data!=='object'||!Array.isArray(data.tabs))throw new Error('JSON inválido: falta "tabs".');return data.tabs.map(sanitizeTab)};
 const slotJsonLine=s=>JSON.stringify({key:s.key,name:s.name,tag:s.tag,icon:s.icon,macro:s.macro});
-function formatBarJson(bar,indent=''){
-  const slots=bar.slots||[],head=JSON.stringify({title:bar.title,badge:bar.badge,subtitle:bar.subtitle});
-  if(!slots.length)return`${indent}${head.slice(0,-1)},"slots":[]}`;
-  return`${indent}${head.slice(0,-1)},"slots":[\n${slots.map(s=>`${indent}  ${slotJsonLine(s)}`).join(',\n')}\n${indent}]}`;
-}
-function formatTabJson(tab){
-  const head=JSON.stringify({name:tab.name,longName:tab.longName,icon:tab.icon});
-  return`${head.slice(0,-1)},"bars":[\n${(tab.bars||[]).map(b=>formatBarJson(b,'  ')).join(',\n')}\n]}`;
-}
+const formatCollectionJson=(headObj,key,items,indent,fmtItem)=>{
+  const head=JSON.stringify(headObj).slice(0,-1);
+  if(!items?.length)return`${indent}${head},"${key}":[]}`;
+  return`${indent}${head},"${key}":[\n${items.map(it=>fmtItem(it,`${indent}  `)).join(',\n')}\n${indent}]}`;
+};
+const formatBarJson=(bar,indent='')=>formatCollectionJson({title:bar.title,badge:bar.badge,subtitle:bar.subtitle},'slots',bar.slots,indent,(s,pad)=>`${pad}${slotJsonLine(s)}`);
+const formatTabJson=tab=>formatCollectionJson({name:tab.name,longName:tab.longName,icon:tab.icon},'bars',tab.bars,'',formatBarJson);
 const formatCompactJson=tabs=>`{"tabs":[${tabs.map(formatTabJson).join(',')}]}`;
 function persist(notify=false){
   if(!isEditMode())return;
-  if(activeTab>=0&&tabsData[activeTab])tabsData[activeTab].bars=barsData;
+  if(hasActiveTab())tabsData[activeTab].bars=barsData;
   const json=formatCompactJson(tabsData);
   try{localStorage.setItem(STORAGE_KEY,json)}catch{}
   if(notify)showToast('Cambios guardados');
@@ -440,23 +456,20 @@ function normalizeSelection(){
   if(!slots.length||selectedSlot>=slots.length)selectedSlot=-1;
 }
 function syncBottomAddBar(){
-  const wrap=$('bottomAddBarWrap'),show=isEditMode()&&activeTab>=0&&Boolean(tabsData[activeTab]);
+  const wrap=$('bottomAddBarWrap'),show=isEditMode()&&hasActiveTab();
   wrap.classList.toggle('hidden',!show);
   if(!show)return wrap.replaceChildren();
-  const btn=document.createElement('button');
-  btn.type='button';
-  btn.className='w-full wf-btn wf-add border-dashed';
-  btn.innerHTML='<i class="fa-solid fa-plus"></i><span>Agregar Barra de Accion</span>';
+  const btn=Object.assign(document.createElement('button'),{type:'button',className:'w-full wf-btn wf-add border-dashed',innerHTML:'<i class="fa-solid fa-plus"></i><span>Agregar Barra de Accion</span>'});
   btn.addEventListener('click',e=>{e.stopPropagation();createBarDirect(barsData.length)});
   wrap.replaceChildren(btn);
 }
 function syncTabHeader(){
-  const hasTab=activeTab>=0&&tabsData[activeTab],heading=hasTab?tabHeading(tabsData[activeTab]):'Sin pestañas';
+  const ok=hasActiveTab(),heading=ok?tabHeading(tabsData[activeTab]):'Sin pestañas';
   $('tabLongName').textContent=heading;
-  document.title=hasTab?`${BASE_TITLE}: ${heading}`:BASE_TITLE;
-  $('moveTabLeftBtn').disabled=!hasTab||activeTab<=0;
-  $('moveTabRightBtn').disabled=!hasTab||activeTab>=tabsData.length-1;
-  $('duplicateTabBtn').disabled=!hasTab;$('editTabBtn').disabled=!hasTab;$('deleteTabBtn').disabled=!hasTab;
+  document.title=ok?`${BASE_TITLE}: ${heading}`:BASE_TITLE;
+  $('moveTabLeftBtn').disabled=!ok||activeTab<=0;
+  $('moveTabRightBtn').disabled=!ok||activeTab>=tabsData.length-1;
+  $('duplicateTabBtn').disabled=$('editTabBtn').disabled=$('deleteTabBtn').disabled=!ok;
 }
 function refreshSelectionUi(){
   normalizeSelection();
@@ -531,11 +544,10 @@ function autoScrollDuringDrag(row,clientX,clientY){
 function calcDropIndex(row,x,y){
   const els=[...row.querySelectorAll('.wow-slot')];
   if(!els.length)return 0;
-  if(!visFilters.lineWrap){
-    const idx=els.findIndex(el=>{const r=el.getBoundingClientRect();return x<r.left+r.width/2});
-    return idx===-1?els.length:idx;
-  }
-  const idx=els.findIndex(el=>{const r=el.getBoundingClientRect();return y<r.top-4||(y<=r.bottom+4&&x<r.left+r.width/2)});
+  const idx=els.findIndex(el=>{
+    const r=el.getBoundingClientRect();
+    return visFilters.lineWrap?(y<r.top-4||(y<=r.bottom+4&&x<r.left+r.width/2)):(x<r.left+r.width/2);
+  });
   return idx===-1?els.length:idx;
 }
 function highlightRowDropPosition(row,clientX,clientY){
@@ -590,7 +602,7 @@ function saveTabFromModal(){
 }
 function moveCurrentTab(delta){
   if(!isEditMode())return;
-  if(activeTab>=0&&tabsData[activeTab])tabsData[activeTab].bars=barsData;
+  if(hasActiveTab())tabsData[activeTab].bars=barsData;
   if(!moveItem(tabsData,activeTab,delta))return;
   activeTab+=delta;barsData=tabsData[activeTab].bars??=[];
   persist();renderAll();showToast(delta<0?'Pestaña movida a la izquierda':'Pestaña movida a la derecha');
@@ -602,14 +614,14 @@ function duplicateCurrentTab(){
   persist();renderAll();showToast('Pestaña duplicada');
 }
 function deleteCurrentTab(){
-  if(!isEditMode()||activeTab<0||!tabsData[activeTab])return;
+  if(!isEditMode()||!hasActiveTab())return;
   removeAt(tabsData,activeTab);
   if(!tabsData.length){activeTab=selectedBar=selectedSlot=-1;barsData=[]}
   else{activeTab=Math.min(activeTab,tabsData.length-1);barsData=tabsData[activeTab].bars??=[];selectedBar=-1;selectedSlot=-1}
   persist();renderAll();showToast('Pestaña eliminada');
 }
 function createBarDirect(atIdx=null){
-  if(!isEditMode()||activeTab<0||!tabsData[activeTab])return;
+  if(!isEditMode()||!hasActiveTab())return;
   const insertAt=typeof atIdx==='number'?Math.max(0,Math.min(atIdx,barsData.length)):(selectedBar>=0?Math.min(selectedBar+1,barsData.length):barsData.length);
   const bar={title:'',badge:'',subtitle:'',slots:[]};
   barsData.splice(insertAt,0,bar);
@@ -617,14 +629,14 @@ function createBarDirect(atIdx=null){
   persist();renderAll();showToast(`Barra creada: ${barHeading(bar,insertAt)}`);
 }
 function openBarModal(idx=null){
-  if(!isEditMode()||activeTab<0||!tabsData[activeTab]||idx===null||!barsData[idx])return;
+  if(!isEditMode()||!hasActiveTab()||idx===null||!barsData[idx])return;
   editBarIdx=idx;const bar=barsData[idx];
   $('barModalTitleText').textContent='Editar Barra';
   $('barTitleInput').value=bar.title??'';$('barBadgeInput').value=bar.badge||'';$('barSubtitleInput').value=bar.subtitle||'';
   toggleModal('barModal',true);$('barTitleInput').focus();
 }
 function saveBarFromModal(){
-  if(!isEditMode()||activeTab<0||!tabsData[activeTab]||editBarIdx===null||!barsData[editBarIdx])return;
+  if(!isEditMode()||!hasActiveTab()||editBarIdx===null||!barsData[editBarIdx])return;
   const title=$('barTitleInput').value.trim(),badge=$('barBadgeInput').value.trim(),subtitle=$('barSubtitleInput').value.trim();
   Object.assign(barsData[editBarIdx],{title,badge,subtitle});selectedBar=editBarIdx;
   const label=barHeading(barsData[selectedBar],selectedBar);
@@ -718,67 +730,74 @@ function deleteCurrentSlot(){
   selectedSlot=slots.length?Math.min(selectedSlot,slots.length-1):-1;
   persist();renderAll();showToast('Slot eliminado');
 }
-function getScopedJson(scope){
-  if(activeTab>=0&&tabsData[activeTab])tabsData[activeTab].bars=barsData;
-  if(scope==='tab')return tabsData[activeTab]?formatTabJson(tabsData[activeTab]):'';
-  if(scope==='bar')return barsData[selectedBar]?formatBarJson(barsData[selectedBar]):'';
-  if(scope==='slot'){const s=currentSlot();return s?slotJsonLine(s):''}
-  return formatCompactJson(tabsData);
-}
-function getScopedFilename(scope){
-  if(scope==='tab')return`pestana-${slug(tabsData[activeTab]?.name||tabsData[activeTab]?.longName||'tab')}.json`;
-  if(scope==='bar')return`barra-${slug(barHeading(barsData[selectedBar],selectedBar))}.json`;
-  if(scope==='slot')return`slot-${slug(currentSlot()?.name||currentSlot()?.key||'slot')}.json`;
-  return'keybinds-wow.json';
-}
+const IO_SCOPES={
+  global:{
+    title:'Importar / Exportar Configuración (.JSON)',
+    desc:f=>`Descarga ${f} para guardar toda la configuración o pega/sube un JSON global para aplicarlo.`,
+    file:()=>'keybinds-wow.json',
+    get:()=>formatCompactJson(tabsData),
+    apply:parsed=>{applyProfileData(parsed);return`Importado: ${parsed.tabs?.[0]?tabHeading(parsed.tabs[0]):'Sin pestañas'}`}
+  },
+  tab:{
+    title:'Importar / Exportar Pestaña (.JSON)',
+    desc:f=>`Descarga ${f} con esta pestaña o pega/sube un JSON de pestaña para aplicarlo a la pestaña activa.`,
+    file:()=>`pestana-${slug(tabsData[activeTab]?.name||tabsData[activeTab]?.longName||'tab')}.json`,
+    get:()=>hasActiveTab()?formatTabJson(tabsData[activeTab]):'',
+    apply:parsed=>{
+      const cleanTab=sanitizeTab(Array.isArray(parsed?.tabs)?parsed.tabs[0]:parsed,hasActiveTab()?activeTab:0);
+      if(hasActiveTab())tabsData[activeTab]=cleanTab;
+      else{tabsData.push(cleanTab);activeTab=tabsData.length-1}
+      barsData=cleanTab.bars;selectedBar=-1;selectedSlot=-1;
+      persist();renderAll();return`Pestaña importada: ${tabHeading(cleanTab)}`;
+    }
+  },
+  bar:{
+    title:'Importar / Exportar Barra (.JSON)',
+    desc:f=>`Descarga ${f} con esta barra y sus slots o pega/sube un JSON de barra para aplicarlo.`,
+    file:()=>`barra-${slug(barHeading(barsData[selectedBar],selectedBar))}.json`,
+    get:()=>hasSelectedBar()?formatBarJson(barsData[selectedBar]):'',
+    apply:parsed=>{
+      if(!hasActiveTab())throw new Error('Selecciona o crea una pestaña primero.');
+      const cleanBar=sanitizeBar(Array.isArray(parsed?.bars)?parsed.bars[0]:parsed,hasSelectedBar()?selectedBar:0);
+      if(hasSelectedBar())barsData[selectedBar]=cleanBar;
+      else{barsData.push(cleanBar);selectedBar=barsData.length-1}
+      selectedSlot=-1;persist();renderAll();return`Barra importada: ${barHeading(cleanBar,selectedBar)}`;
+    }
+  },
+  slot:{
+    title:'Importar / Exportar Slot (.JSON)',
+    desc:f=>`Descarga ${f} con este slot o pega/sube un JSON de slot para aplicarlo al slot seleccionado.`,
+    file:()=>`slot-${slug(currentSlot()?.name||currentSlot()?.key||'slot')}.json`,
+    get:()=>{const s=currentSlot();return s?slotJsonLine(s):''},
+    apply:parsed=>{
+      const bar=barsData[selectedBar];if(!bar)throw new Error('Selecciona o crea una barra primero.');
+      bar.slots??=[];
+      const cleanSlot=sanitizeSlot(Array.isArray(parsed?.slots)?parsed.slots[0]:parsed,selectedSlot>=0?selectedSlot:bar.slots.length);
+      if(selectedSlot>=0&&bar.slots[selectedSlot])bar.slots[selectedSlot]=cleanSlot;
+      else{bar.slots.push(cleanSlot);selectedSlot=bar.slots.length-1}
+      persist();renderAll();return`Slot importado: [${cleanSlot.key}] ${cleanSlot.name}`;
+    }
+  }
+};
+const scopeSpec=s=>IO_SCOPES[s]||IO_SCOPES.global;
 function openIoModal(scope){
   if(!isEditMode())return showToast('Activa el Modo Edición para importar o exportar');
-  ioScope=scope;const fileName=getScopedFilename(scope);
-  const titles={global:'Importar / Exportar Configuración (.JSON)',tab:'Importar / Exportar Pestaña (.JSON)',bar:'Importar / Exportar Barra (.JSON)',slot:'Importar / Exportar Slot (.JSON)'};
-  const descs={
-    global:`Descarga ${fileName} para guardar toda la configuración o pega/sube un JSON global para aplicarlo.`,
-    tab:`Descarga ${fileName} con esta pestaña o pega/sube un JSON de pestaña para aplicarlo a la pestaña activa.`,
-    bar:`Descarga ${fileName} con esta barra y sus slots o pega/sube un JSON de barra para aplicarlo.`,
-    slot:`Descarga ${fileName} con este slot o pega/sube un JSON de slot para aplicarlo al slot seleccionado.`
-  };
-  $('exportModalTitle').textContent=titles[scope]||titles.global;
-  $('exportModalDesc').textContent=descs[scope]||descs.global;
+  ioScope=scope;const spec=scopeSpec(scope),fileName=spec.file();
+  $('exportModalTitle').textContent=spec.title;
+  $('exportModalDesc').textContent=spec.desc(fileName);
   $('downloadJsonLabel').textContent=`Descargar ${fileName}`;
-  $('exportTextarea').value=getScopedJson(scope);
+  $('exportTextarea').value=spec.get();
   applyEditModeChrome();
   toggleModal('exportModal',true);
 }
 function applyScopedJson(parsed,scope){
   if(!isEditMode())throw new Error('Activa el Modo Edición para importar.');
-  if(scope==='tab'){
-    const cleanTab=sanitizeTab(Array.isArray(parsed?.tabs)?parsed.tabs[0]:parsed,activeTab>=0?activeTab:0);
-    if(activeTab>=0&&tabsData[activeTab])tabsData[activeTab]=cleanTab;
-    else{tabsData.push(cleanTab);activeTab=tabsData.length-1}
-    barsData=cleanTab.bars;selectedBar=-1;selectedSlot=-1;
-    persist();renderAll();return`Pestaña importada: ${tabHeading(cleanTab)}`;
-  }
-  if(scope==='bar'){
-    if(activeTab<0||!tabsData[activeTab])throw new Error('Selecciona o crea una pestaña primero.');
-    const cleanBar=sanitizeBar(Array.isArray(parsed?.bars)?parsed.bars[0]:parsed,selectedBar>=0?selectedBar:0);
-    if(selectedBar>=0&&barsData[selectedBar])barsData[selectedBar]=cleanBar;
-    else{barsData.push(cleanBar);selectedBar=barsData.length-1}
-    selectedSlot=-1;persist();renderAll();return`Barra importada: ${barHeading(cleanBar,selectedBar)}`;
-  }
-  if(scope==='slot'){
-    const bar=barsData[selectedBar];if(!bar)throw new Error('Selecciona o crea una barra primero.');
-    bar.slots??=[];
-    const cleanSlot=sanitizeSlot(Array.isArray(parsed?.slots)?parsed.slots[0]:parsed,selectedSlot>=0?selectedSlot:bar.slots.length);
-    if(selectedSlot>=0&&bar.slots[selectedSlot])bar.slots[selectedSlot]=cleanSlot;
-    else{bar.slots.push(cleanSlot);selectedSlot=bar.slots.length-1}
-    persist();renderAll();return`Slot importado: [${cleanSlot.key}] ${cleanSlot.name}`;
-  }
-  applyProfileData(parsed);
-  return`Importado: ${parsed.tabs?.[0]?tabHeading(parsed.tabs[0]):'Sin pestañas'}`;
+  return scopeSpec(scope).apply(parsed);
 }
 function syncSearchUi(query,matches){
   const hasQuery=Boolean(query);
-  $('clearSearchBtn').classList.toggle('hidden',!hasQuery);
-  $('searchCount').classList.toggle('hidden',!hasQuery);
+  setHidden('clearSearchBtn',!hasQuery);
+  setHidden('searchCount',!hasQuery);
   if(hasQuery)$('searchCount').textContent=String(matches);
 }
 function renderEmptyBars(msg){
@@ -795,7 +814,6 @@ function renderBars(){
   barsData.forEach((bar,bIdx)=>{
     const {badge='',title='',subtitle='',slots=[]}=bar,isSelBar=bIdx===selectedBar;
     const showBadge=Boolean(badge&&visFilters.badges),showTitle=Boolean(title&&visFilters.titles),showSub=Boolean(subtitle&&visFilters.subtitles);
-    const hasHeader=showBadge||showTitle||showSub;
     const group=document.createElement('div');
     group.className='flex flex-col gap-0.5 min-w-0';
     group.dataset.barIdx=String(bIdx);
@@ -805,10 +823,10 @@ function renderBars(){
     makeAccessibleSelectable(wrapper,`Seleccionar ${barHeading(bar,bIdx)}`);
     wrapper.addEventListener('click',e=>{
       e.stopPropagation();
-      const py=typeof e.clientY==='number'&&e.clientY>0?e.clientY:null;
-      captureScrollAnchor(wrapper,py,'bar',{bIdx});
-      if(selectedBar===bIdx&&selectedSlot===-1){selectedBar=-1;refreshSelectionUi();return}
-      selectedBar=bIdx;selectedSlot=-1;refreshSelectionUi();
+      captureScrollAnchor(wrapper,pointerY(e),'bar',{bIdx});
+      if(selectedBar===bIdx&&selectedSlot===-1)selectedBar=-1;
+      else{selectedBar=bIdx;selectedSlot=-1}
+      refreshSelectionUi();
     });
     if(edit){
       wrapper.addEventListener('dragover',e=>{
@@ -825,10 +843,10 @@ function renderBars(){
         clearDragIndicators();moveSlotToBar(dragSrc,bIdx,idx);
       });
     }
-    if(hasHeader){
+    if(showBadge||showTitle||showSub){
       const head=document.createElement('div');head.className='wow-bar-header';
       if(showBadge){const sp=document.createElement('span');sp.className='wf-badge';sp.textContent=badge;head.append(sp)}
-      if(showTitle){const h2=document.createElement('h2');h2.className='font-wow text-xs sm:text-sm font-bold text-[#e6ede8] tracking-tight leading-snug whitespace-pre-line';h2.textContent=title;head.append(h2)}
+      if(showTitle){const h2=document.createElement('h2');h2.className='text-xs sm:text-sm font-bold text-[#e6ede8] tracking-tight leading-snug whitespace-pre-line';h2.textContent=title;head.append(h2)}
       if(showSub){const sub=document.createElement('span');sub.className='text-xs text-[#9bb0ac] leading-snug ml-auto';sub.textContent=subtitle;head.append(sub)}
       wrapper.append(head);
     }
@@ -840,27 +858,23 @@ function renderBars(){
       const el=document.createElement('div');
       el.className=`wow-slot group${isSelBar&&sIdx===selectedSlot?' selected':''}${!match?' opacity-25 grayscale':''}`;
       el.draggable=edit;
-      const slotLabel=[slot.key&&`Tecla ${slot.key}`,slot.name||`Slot ${sIdx+1}`,tagText].filter(Boolean).join(' - ');
-      makeAccessibleSelectable(el,slotLabel);
+      makeAccessibleSelectable(el,[slot.key&&`Tecla ${slot.key}`,slot.name||`Slot ${sIdx+1}`,tagText].filter(Boolean).join(' - '));
       el.title=[slot.key&&`[${slot.key}]`,slot.name,tagText&&`(${tagText})`,macro&&`\n\n${macro}`].filter(Boolean).join(' ');
       const img=Object.assign(document.createElement('img'),{src:iconUrl(slot.icon,slot.key),alt:slot.name,className:'w-full h-full object-cover pointer-events-none'});
       img.addEventListener('error',()=>img.src=placeholderIcon(slot.key),{once:true});
       el.append(img);
       if(slot.key&&(slot.icon||'').trim()&&visFilters.keys){
-        const keySpan=document.createElement('span');
-        keySpan.className='absolute top-0.5 right-1 font-mono font-bold text-[12px] sm:text-[14px] text-white wow-key-text tracking-tighter pointer-events-none';
-        keySpan.textContent=slot.key;el.append(keySpan);
+        const keySpan=Object.assign(document.createElement('span'),{className:'absolute top-0.5 right-1 font-mono font-bold text-[12px] sm:text-[14px] text-white wow-key-text tracking-tighter pointer-events-none',textContent:slot.key});
+        el.append(keySpan);
       }
       if(tagText&&visFilters.tags){
-        const tagSpan=document.createElement('span');
-        tagSpan.className='absolute inset-x-0.5 bottom-0.5 text-[10px] leading-tight text-[#f2d492] font-semibold truncate text-center wow-tag-text pointer-events-none';
-        tagSpan.textContent=tagText;el.append(tagSpan);
+        const tagSpan=Object.assign(document.createElement('span'),{className:'absolute inset-x-0.5 bottom-0.5 text-[10px] leading-tight text-[#f2d492] font-semibold truncate text-center wow-tag-text pointer-events-none',textContent:tagText});
+        el.append(tagSpan);
       }
       el.addEventListener('click',e=>{
         e.stopPropagation();
-        const py=typeof e.clientY==='number'&&e.clientY>0?e.clientY:null;
         if(selectedBar===bIdx&&selectedSlot===sIdx)return jumpToInspectorMobile();
-        captureScrollAnchor(el,py,'slot',{bIdx,sIdx});
+        captureScrollAnchor(el,pointerY(e),'slot',{bIdx,sIdx});
         selectedBar=bIdx;selectedSlot=sIdx;refreshSelectionUi();
       });
       if(edit){
@@ -888,13 +902,8 @@ function renderBars(){
       row.append(el);
     });
     if(edit&&(slots.length>0||isSelBar)){
-      const addSlotBtn=Object.assign(document.createElement('button'),{type:'button',title:'Crear slot al final',ariaLabel:'Crear slot al final',className:'add-slot-btn'});
-      addSlotBtn.innerHTML='<i class="fa-solid fa-plus"></i>';
-      addSlotBtn.addEventListener('click',e=>{
-        e.stopPropagation();
-        const py=typeof e.clientY==='number'&&e.clientY>0?e.clientY:null;
-        createSlotInBar(bIdx,addSlotBtn,py);
-      });
+      const addSlotBtn=Object.assign(document.createElement('button'),{type:'button',title:'Crear slot al final',ariaLabel:'Crear slot al final',className:'add-slot-btn',innerHTML:'<i class="fa-solid fa-plus"></i>'});
+      addSlotBtn.addEventListener('click',e=>{e.stopPropagation();createSlotInBar(bIdx,addSlotBtn,pointerY(e))});
       row.append(addSlotBtn);
     }
     wrapper.append(row);group.append(wrapper);frag.append(group);
@@ -906,41 +915,38 @@ function renderBars(){
 }
 function setKeyEditMode(active){
   editingKey=isEditMode()&&active&&Boolean(currentSlot());
-  $('inspKeyBadge').classList.toggle('hidden',editingKey);$('inspKeyInput').classList.toggle('hidden',!editingKey);
+  setHidden('inspKeyBadge',editingKey);setHidden('inspKeyInput',!editingKey);
   if(editingKey){$('inspKeyInput').value=currentSlot().key||'';$('inspKeyInput').focus();$('inspKeyInput').select()}
 }
 function setIconPopoverState(open){
   iconPopoverOpen=isEditMode()&&open&&Boolean(currentSlot());
-  $('iconPopover').classList.toggle('hidden',!iconPopoverOpen);
+  setHidden('iconPopover',!iconPopoverOpen);
   if(iconPopoverOpen){$('inspIconInput').value=currentSlot().icon||'';$('inspIconInput').focus()}
+}
+function emptyInspectorMessage(edit,bar,barEmpty){
+  if(bar)return edit?(barEmpty?'Barra sin slots. Pulsa "+" para agregar uno.':'Barra seleccionada sin slot concreto. Pulsa "+" o elige un slot.'):'Barra seleccionada sin slot concreto. Elige un slot o activa el Modo Edición para agregar uno.';
+  if(hasActiveTab())return edit?'Selecciona una barra o usa "Agregar Barra de Accion".':'Selecciona una barra. Activa el Modo Edición para agregar barras de acción.';
+  return 'No hay ningún slot seleccionado. Activa el Modo Edición para crear pestañas y barras.';
 }
 function updateInspector(){
   const edit=isEditMode(),bar=barsData[selectedBar],slot=currentSlot(),hasSlot=Boolean(bar&&slot),barEmpty=Boolean(bar&&!bar.slots?.length);
   if(!hasSlot||!edit){editingKey=false;iconPopoverOpen=false}
-  $('inspectorFields').classList.toggle('hidden',!hasSlot);$('inspectorEmpty').classList.toggle('hidden',hasSlot);
-  $('deleteSlotBtn').disabled=!edit||!hasSlot;$('createSlotBtn').disabled=!edit||!bar;$('duplicateSlotBtn').disabled=!edit||!hasSlot;
+  setHidden('inspectorFields',!hasSlot);setHidden('inspectorEmpty',hasSlot);
+  $('deleteSlotBtn').disabled=$('duplicateSlotBtn').disabled=$('inspIconBtn').disabled=$('inspKeyBadge').disabled=!edit||!hasSlot;
+  $('createSlotBtn').disabled=!edit||!bar;
   $('moveSlotLeftBtn').disabled=!canMoveAbility(-1);$('moveSlotRightBtn').disabled=!canMoveAbility(1);
-  $('slotIoBtn').disabled=!bar;$('inspIconBtn').disabled=!edit||!hasSlot;$('inspIconBtn').classList.toggle('opacity-45',!hasSlot);
-  $('inspKeyBadge').disabled=!edit||!hasSlot;$('inspKeyBadge').classList.toggle('hidden',!edit&&!hasSlot);
-  $('inspKeyBadge').classList.toggle('wf-key-readonly',!edit&&hasSlot);
-  $('inspTitle').classList.toggle('hidden',!edit||!hasSlot);
-  $('inspTitleReadonly').classList.toggle('hidden',edit||!hasSlot);
-  $('inspTag').classList.toggle('hidden',!edit||!hasSlot);
-  $('inspTagReadonly').classList.toggle('hidden',edit||!hasSlot);
-  $('inspKeyBadge').classList.toggle('hidden',editingKey||(!edit&&!hasSlot));$('inspKeyInput').classList.toggle('hidden',!editingKey);
-  $('iconPopover').classList.toggle('hidden',!iconPopoverOpen);
+  $('slotIoBtn').disabled=!bar;
+  applyInspectorSlotVisibility(edit,hasSlot);
   if(!hasSlot){
     $('inspIcon').src=placeholderIcon('');$('inspKeyBadge').textContent='—';
-    $('inspBarName').textContent=bar?barHeading(bar,selectedBar):(activeTab>=0?'Ninguna barra seleccionada':'Primero, creá al menos una pestaña');
-    $('inspectorEmptyMsg').textContent=bar?(edit?(barEmpty?'Barra sin slots. Pulsa "+" para agregar uno.':'Barra seleccionada sin slot concreto. Pulsa "+" o elige un slot.'):'Barra seleccionada sin slot concreto. Elige un slot o activa el Modo Edición para agregar uno.'):(activeTab>=0?(edit?'Selecciona una barra o usa "Agregar Barra de Accion".':'Selecciona una barra. Activa el Modo Edición para agregar barras de acción.'):'No hay ningún slot seleccionado. Activa el Modo Edición para crear pestañas y barras.');
+    $('inspBarName').textContent=bar?barHeading(bar,selectedBar):(hasActiveTab()?'Ninguna barra seleccionada':'Primero, creá al menos una pestaña');
+    $('inspectorEmptyMsg').textContent=emptyInspectorMessage(edit,bar,barEmpty);
     return;
   }
   $('inspIcon').src=iconUrl(slot.icon,slot.key);$('inspKeyBadge').textContent=slot.key||'—';
   if(editingKey)$('inspKeyInput').value=slot.key||'';
-  $('inspTitle').value=slot.name??'';
-  $('inspTitleReadonly').textContent=slot.name||'(Sin nombre)';
-  $('inspTag').value=slot.tag??'';
-  $('inspTagReadonly').textContent=slot.tag||'';
+  $('inspTitle').value=slot.name??'';$('inspTitleReadonly').textContent=slot.name||'(Sin nombre)';
+  $('inspTag').value=slot.tag??'';$('inspTagReadonly').textContent=slot.tag||'';
   $('inspBarName').textContent=barHeading(bar,selectedBar);
   $('inspIconInput').value=slot.icon||'';$('editMacro').value=slot.macro||'';
 }
@@ -965,8 +971,8 @@ function syncInspectorScroll(){
 }
 const scheduleInspectorScroll=()=>{if(!scrollRaf)scrollRaf=requestAnimationFrame(()=>{scrollRaf=0;syncInspectorScroll()})};
 function downloadJsonFile(){
-  const content=$('exportTextarea').value.trim()||getScopedJson(ioScope);
-  const url=URL.createObjectURL(new Blob([content],{type:'application/json'})),fileName=getScopedFilename(ioScope);
+  const content=$('exportTextarea').value.trim()||scopeSpec(ioScope).get();
+  const url=URL.createObjectURL(new Blob([content],{type:'application/json'})),fileName=scopeSpec(ioScope).file();
   Object.assign(document.createElement('a'),{href:url,download:fileName}).click();
   URL.revokeObjectURL(url);showToast(`Archivo ${fileName} descargado`);
 }
@@ -1003,11 +1009,7 @@ $('tabNameInput').addEventListener('keydown',e=>{if(e.key==='Enter')saveTabFromM
 $('saveBarModalBtn').addEventListener('click',saveBarFromModal);
 $('deleteSlotBtn').addEventListener('click',deleteCurrentSlot);
 $('createSlotBtn').addEventListener('click',e=>{
-  if(selectedBar>=0){
-    const py=typeof e.clientY==='number'&&e.clientY>0?e.clientY:null;
-    const atIdx=selectedSlot>=0?selectedSlot+1:null;
-    createSlotInBar(selectedBar,$('createSlotBtn'),py,atIdx);
-  }
+  if(selectedBar>=0)createSlotInBar(selectedBar,$('createSlotBtn'),pointerY(e),selectedSlot>=0?selectedSlot+1:null);
 });
 $('duplicateSlotBtn').addEventListener('click',duplicateCurrentSlot);
 $('moveSlotLeftBtn').addEventListener('click',()=>moveAbilityAcrossBars(-1,$('moveSlotLeftBtn')));
@@ -1041,11 +1043,7 @@ document.addEventListener('click',e=>{
   if(editingKey&&!$('inspKeyInput').contains(e.target)&&!$('inspKeyBadge').contains(e.target)){updateSelectedSlot(true);setKeyEditMode(false)}
   const inModal=MODALS.some(m=>!$(m).classList.contains('hidden')&&$(m).contains(e.target));
   const inBarOrInsp=e.target.closest('.wow-bar-frame,.bar-edit-toolbar,#inspectorPanel,#bottomAddBarWrap,#visFilters');
-  if(!inModal&&!inBarOrInsp){
-    const py=typeof e.clientY==='number'&&e.clientY>0?e.clientY:null;
-    captureScrollAnchor(null,py,'pointer');
-    clearBarSelection();
-  }
+  if(!inModal&&!inBarOrInsp){captureScrollAnchor(null,pointerY(e),'pointer');clearBarSelection()}
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){
