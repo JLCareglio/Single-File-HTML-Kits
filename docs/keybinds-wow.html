@@ -824,7 +824,7 @@ function renderBars(){
     const {badge='',title='',subtitle='',slots=[]}=bar,isSelBar=bIdx===selectedBar;
     const showBadge=Boolean(badge&&visFilters.badges),showTitle=Boolean(title&&visFilters.titles),showSub=Boolean(subtitle&&visFilters.subtitles);
     const group=document.createElement('div');
-    group.className='flex flex-col gap-2 min-w-0';
+    group.className='flex flex-col gap-1 min-w-0';
     group.dataset.barIdx=String(bIdx);
     if(edit&&isSelBar)group.append(buildBarEditToolbar(bIdx));
     const wrapper=document.createElement('div');
