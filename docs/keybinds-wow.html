@@ -6,7 +6,6 @@
 <title>Barras de Acción para World of Warcraft — Keybinds y Macros</title>
 <meta name="description" content="Crea, Organiza y Personaliza Barras de Acción para World of Warcraft centradas en Keybinds y Macros. Plantillas de barras, keybinds universales, macros y ejemplos por clase y rol listos para usar.">
 <meta name="robots" content="index, follow">
-<link rel="icon" type="image/png" sizes="48x48" href="https://blz-contentstack-images.akamaized.net/v3/assets/blt9c12f249ac15c7ec/blt942a6ffaf9fb2807/6aa03a613f72c328e127f534/favicon_48x48.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:title" content="Barras de Acción para World of Warcraft — Keybinds y Macros">
@@ -129,7 +128,7 @@ textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
 <div id="bottomAddBarWrap" class="hidden pt-1"></div>
 </section>
 
-<aside aria-label="Inspector de keybind y macro" class="w-full lg:w-96 flex-shrink-0 flex flex-col gap-4 min-w-0">
+<aside id="inspectorHome" aria-label="Inspector de keybind y macro" class="w-full lg:w-96 flex-shrink-0 flex flex-col gap-4 min-w-0">
 <div id="inspectorPanel" class="wow-surface p-5 flex flex-col gap-4 lg:sticky lg:top-6 will-change-transform">
 <div id="inspectorCrudBar" class="bg-[#0b1214]/90 -mx-5 -mt-5 px-4 py-3 border-b border-[#293a3c] flex flex-wrap items-center justify-between gap-1.5">
 <div id="inspectorSlotCrudGroup" class="flex items-center gap-1.5">
@@ -148,7 +147,6 @@ textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
 </div>
 <div class="flex items-center gap-1.5 ml-auto">
 <button id="slotIoBtn" type="button" title="Importar / Exportar slot" aria-label="Importar / Exportar slot" class="wf-btn wf-btn-icon wf-io"><i class="fa-solid fa-file-code"></i></button>
-<button id="scrollToBarsBtn" type="button" title="Volver a barra seleccionada" aria-label="Volver a barra seleccionada" class="lg:hidden wf-btn wf-btn-icon wf-neutral text-[#f2d492]"><i class="fa-solid fa-arrow-up"></i></button>
 </div>
 </div>
 
@@ -274,10 +272,16 @@ const moveItem=(arr,from,delta)=>{const to=from+delta;if(from<0||to<0||to>=arr.l
 const cloneAt=(arr,idx)=>idx>=0&&idx<arr.length?(arr.splice(idx+1,0,structuredClone(arr[idx])),idx+1):-1;
 const clearBarSelection=()=>{if(selectedBar!==-1||selectedSlot!==-1){selectedBar=-1;selectedSlot=-1;refreshSelectionUi()}};
 const pointerY=e=>typeof e?.clientY==='number'&&e.clientY>0?e.clientY:null;
-const jumpToInspectorMobile=()=>{if(window.innerWidth<1024)$('inspectorPanel')?.scrollIntoView({behavior:'auto',block:'nearest'})};
-const jumpToBarsMobile=()=>{if(window.innerWidth<1024){const target=selectedBar>=0?$('barsContainer')?.querySelector(`[data-bar-idx="${selectedBar}"]`)||$('barsSection'):$('barsSection');target?.scrollIntoView({behavior:'auto',block:'nearest'})}};
 const swapSlotPayload=(a,b)=>{for(const k of SLOT_DATA_KEYS)[a[k],b[k]]=[b[k]||'',a[k]||'']};
 const makeAccessibleSelectable=(el,label)=>{el.setAttribute('role','button');el.setAttribute('tabindex','0');el.setAttribute('aria-label',label);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}})};
+const parkInspector=()=>{$('inspectorHome')?.append($('inspectorPanel'))};
+function placeInspectorMobile(){
+  const panel=$('inspectorPanel'),home=$('inspectorHome');
+  if(!panel||!home)return;
+  const barGroup=window.innerWidth<1024&&selectedBar>=0&&selectedSlot>=0?$('barsContainer')?.querySelector(`[data-bar-idx="${selectedBar}"]`):null;
+  if(barGroup){if(panel.parentElement!==barGroup)barGroup.append(panel)}
+  else if(panel.parentElement!==home)home.append(panel);
+}
 function findElementForAnchor(anchor){
   const root=$('barsContainer');
   if(!root||!anchor)return null;
@@ -374,7 +378,7 @@ function applyEditModeChrome(){
   setHidden('tabIoBtn',!edit||!tabOk);
   setHidden('inspectorSlotCrudGroup',!edit);
   setHidden('slotIoBtn',!edit||!barOk);
-  setHidden('inspectorCrudBar',!edit&&window.innerWidth>=1024);
+  setHidden('inspectorCrudBar',!edit);
   setHidden('jsonImportActions',!edit);
   $('exportTextarea')?.toggleAttribute('readonly',!edit);
   $('editMacro')?.toggleAttribute('readonly',!edit);
@@ -390,7 +394,7 @@ function renderVisFilters(){
       visFilters[key]=inp.checked;
       try{localStorage.setItem(FILTER_KEY,JSON.stringify(visFilters))}catch{}
       if(key==='editMode')refreshSelectionUi();
-      else{renderBars();applyScrollCompensation();syncInspectorScroll()}
+      else{renderBars();placeInspectorMobile();applyScrollCompensation();syncInspectorScroll()}
     });
     const boxEl=document.createElement('span');boxEl.className='wf-check-box';boxEl.setAttribute('aria-hidden','true');
     const txt=document.createElement('span');txt.textContent=label;
@@ -477,6 +481,7 @@ function refreshSelectionUi(){
   applyEditModeChrome();
   syncTabHeader();
   renderBars();
+  placeInspectorMobile();
   applyScrollCompensation();
   updateInspector();
   syncBottomAddBar();
@@ -488,6 +493,7 @@ function renderAll(){
   syncTabHeader();
   renderTabs();
   renderBars();
+  placeInspectorMobile();
   applyScrollCompensation();
   updateInspector();
   syncBottomAddBar();
@@ -564,7 +570,7 @@ function swapSlots(from,to){
   if(!a||!b)return;
   swapSlotPayload(a,b);
   selectedBar=to.bIdx;selectedSlot=to.sIdx;dragSrc=null;
-  persist();renderBars();updateInspector();showToast(`Intercambiado a [${b.key||b.name}]`);
+  persist();renderBars();placeInspectorMobile();updateInspector();showToast(`Intercambiado a [${b.key||b.name}]`);
 }
 function moveSlotToBar(from,toBIdx,rawIdx){
   if(!isEditMode())return;
@@ -807,6 +813,7 @@ function renderEmptyBars(msg){
   $('barsContainer').innerHTML=`<div class="wow-bar-frame p-6 text-center text-xs text-[#c5d5d1] cursor-default">${msg}</div>`;
 }
 function renderBars(){
+  parkInspector();
   const container=$('barsContainer'),query=$('searchInput').value.trim().toLowerCase(),edit=isEditMode();
   const prevScrolls=!visFilters.lineWrap?[...container.querySelectorAll('.wow-slots-row')].map(r=>r.scrollLeft):[];
   if(!tabsData.length)return renderEmptyBars(edit?'No hay pestañas creadas. Usa "Nueva pestaña" para comenzar.':'No hay pestañas creadas. Activa el Modo Edición para crear una.');
@@ -816,7 +823,7 @@ function renderBars(){
     const {badge='',title='',subtitle='',slots=[]}=bar,isSelBar=bIdx===selectedBar;
     const showBadge=Boolean(badge&&visFilters.badges),showTitle=Boolean(title&&visFilters.titles),showSub=Boolean(subtitle&&visFilters.subtitles);
     const group=document.createElement('div');
-    group.className='flex flex-col gap-0.5 min-w-0';
+    group.className='flex flex-col gap-2 min-w-0';
     group.dataset.barIdx=String(bIdx);
     if(edit&&isSelBar)group.append(buildBarEditToolbar(bIdx));
     const wrapper=document.createElement('div');
@@ -874,9 +881,10 @@ function renderBars(){
       }
       el.addEventListener('click',e=>{
         e.stopPropagation();
-        if(selectedBar===bIdx&&selectedSlot===sIdx)return jumpToInspectorMobile();
+        const sameSlot=selectedBar===bIdx&&selectedSlot===sIdx;
         captureScrollAnchor(el,pointerY(e),'slot',{bIdx,sIdx});
-        selectedBar=bIdx;selectedSlot=sIdx;refreshSelectionUi();
+        selectedBar=bIdx;selectedSlot=sameSlot?-1:sIdx;
+        refreshSelectionUi();
       });
       if(edit){
         el.addEventListener('dragstart',e=>{e.stopPropagation();dragSrc={bIdx,sIdx};e.dataTransfer.effectAllowed='move';el.classList.add('opacity-50')});
@@ -960,7 +968,7 @@ function updateSelectedSlot(notify=false){
     icon:iconPopoverOpen?$('inspIconInput').value:(slot.icon||''),macro:$('editMacro').value
   });
   $('inspIcon').src=iconUrl(slot.icon,slot.key);$('inspKeyBadge').textContent=slot.key||'—';
-  persist(notify);renderBars();
+  persist(notify);renderBars();placeInspectorMobile();
 }
 function syncInspectorScroll(){
   const panel=$('inspectorPanel'),main=$('mainWorkspace');if(!panel||!main)return;
@@ -1002,7 +1010,6 @@ $('editTabBtn').addEventListener('click',()=>openTabModal(activeTab));
 $('deleteTabBtn').addEventListener('click',deleteCurrentTab);
 $('tabIoBtn').addEventListener('click',()=>openIoModal('tab'));
 $('slotIoBtn').addEventListener('click',()=>openIoModal('slot'));
-$('scrollToBarsBtn').addEventListener('click',e=>{e.stopPropagation();jumpToBarsMobile()});
 [['closeTabModalBtn','tabModal'],['cancelTabModalBtn','tabModal'],['closeBarModalBtn','barModal'],['cancelBarModalBtn','barModal'],['closeExportBtn','exportModal']].forEach(([b,m])=>$(b).addEventListener('click',()=>toggleModal(m,false)));
 MODALS.forEach(m=>{$(m).addEventListener('click',e=>{if(e.target===$(m))toggleModal(m,false)})});
 $('saveTabModalBtn').addEventListener('click',saveTabFromModal);
@@ -1016,8 +1023,8 @@ $('duplicateSlotBtn').addEventListener('click',duplicateCurrentSlot);
 $('moveSlotLeftBtn').addEventListener('click',()=>moveAbilityAcrossBars(-1,$('moveSlotLeftBtn')));
 $('moveSlotRightBtn').addEventListener('click',()=>moveAbilityAcrossBars(1,$('moveSlotRightBtn')));
 $('moveSlotWithKeyCheck').addEventListener('change',e=>{moveWithKey=e.target.checked});
-$('searchInput').addEventListener('input',renderBars);
-$('clearSearchBtn').addEventListener('click',()=>{$('searchInput').value='';renderBars();$('searchInput').focus()});
+$('searchInput').addEventListener('input',()=>{renderBars();placeInspectorMobile()});
+$('clearSearchBtn').addEventListener('click',()=>{$('searchInput').value='';renderBars();placeInspectorMobile();$('searchInput').focus()});
 $('openExportBtn').addEventListener('click',()=>openIoModal('global'));
 $('uploadJsonBtn').addEventListener('click',()=>$('jsonFileInput').click());
 $('jsonFileInput').addEventListener('change',handleJsonFileUpload);
@@ -1054,7 +1061,7 @@ document.addEventListener('keydown',e=>{
   if(isEditMode()&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)&&e.key==='Delete'&&currentSlot()){e.preventDefault();deleteCurrentSlot()}
 });
 window.addEventListener('scroll',scheduleInspectorScroll,{passive:true});
-window.addEventListener('resize',()=>{scheduleInspectorScroll();applyEditModeChrome()},{passive:true});
+window.addEventListener('resize',()=>{placeInspectorMobile();scheduleInspectorScroll();applyEditModeChrome()},{passive:true});
 window.addEventListener('DOMContentLoaded',()=>{renderVisFilters();initData()});
 </script>
 </body>
