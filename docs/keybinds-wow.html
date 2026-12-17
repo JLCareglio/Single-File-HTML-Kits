@@ -18,9 +18,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','system-ui','-apple-system','sans-serif'],mono:['JetBrains Mono','ui-monospace','monospace']}}}}</script>
 <style>
-:root{--wow-bg:#0d1416;--slot-size:48px;--slot-gap:7px;--r-sm:2px;--r-md:3px;--b-w:1.5px;--ctrl-h:38px}
-@media (min-width:640px){:root{--slot-size:58px;--slot-gap:8px}}
-@media (min-width:1024px){:root{--slot-size:62px;--slot-gap:8px}}
+:root{--wow-bg:#0d1416;--slot-size:48px;--slot-gap:8px;--r-sm:2px;--r-md:3px;--b-w:1.5px;--ctrl-h:38px}
 body{background-color:var(--wow-bg);background-image:radial-gradient(ellipse 90% 48% at 50% 0%,rgba(27,125,184,.24) 0%,rgba(28,40,41,.16) 45%,transparent 75%),radial-gradient(ellipse 85% 45% at 50% 100%,rgba(79,107,50,.22) 0%,rgba(156,111,59,.1) 50%,transparent 78%);color:#e6ede8;min-height:100vh}
 .wow-surface{background:rgba(12,19,21,.97);border:var(--b-w) solid #85653d;border-radius:var(--r-md);box-shadow:0 10px 28px rgba(0,0,0,.86),inset 0 0 0 1px rgba(27,125,184,.16);backdrop-filter:blur(8px)}
 .wow-bar-frame{background:linear-gradient(180deg,#162124 0%,#0e1517 100%);border:var(--b-w) solid #6e5332;border-radius:var(--r-md);box-shadow:0 8px 22px rgba(0,0,0,.72),inset 0 1px 0 rgba(217,182,120,.2);cursor:pointer;min-width:0;max-width:100%}
@@ -37,19 +35,20 @@ body{background-color:var(--wow-bg);background-image:radial-gradient(ellipse 90%
 .wow-slot.drag-over{border-color:#38b6ff;box-shadow:0 0 14px rgba(56,182,255,.78)}
 .wow-slot.drop-before{margin-left:14px;border-left:3px solid #38b6ff}
 .wow-slot.drop-after{margin-right:14px;border-right:3px solid #38b6ff}
-.add-slot-btn{border-style:dashed;border-color:rgba(134,179,82,.75);background:rgba(79,107,50,.28);color:#d7ee9f;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.add-slot-btn{border-style:dashed;border-color:rgba(134,179,82,.75);background:rgba(79,107,50,.28);color:#d7ee9f;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
 .add-slot-btn:hover{background:rgba(79,107,50,.48);border-color:#a7d36c;color:#f2fbe0}
-.wow-key-text,.wow-tag-text{text-shadow:-1.25px -1.25px 0 #070b0c,1.25px -1.25px 0 #070b0c,-1.25px 1.25px 0 #070b0c,1.25px 1.25px 0 #070b0c,0 2px 3px rgba(0,0,0,.95)}
-.wow-key-text{text-shadow:-1.5px -1.5px 0 #070b0c,1.5px -1.5px 0 #070b0c,-1.5px 1.5px 0 #070b0c,1.5px 1.5px 0 #070b0c,0 2px 3px rgba(0,0,0,.95)}
+.wow-key-text,.wow-tag-text{text-shadow:-1.5px -1.5px 0 #070b0c,1.5px -1.5px 0 #070b0c,-1.5px 1.5px 0 #070b0c,1.5px 1.5px 0 #070b0c,0 2px 3px rgba(0,0,0,.95)}
 textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
-.tab-btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:6px 13px 6px 6px;min-height:42px;border-radius:var(--r-md);border:var(--b-w) solid #3c5355;background:#10191c;color:#d6e2dc;font-size:12px;font-weight:700;letter-spacing:.02em;cursor:pointer;touch-action:manipulation}
+.resp-scroll-x{display:flex;flex-wrap:nowrap;align-items:center;overflow-x:auto;overflow-y:hidden;max-width:100%;scrollbar-gutter:stable;padding-bottom:2px}
+.resp-scroll-x>*{flex-shrink:0}
+.tab-btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:6px 13px 6px 6px;min-height:42px;border-radius:var(--r-md);border:var(--b-w) solid #3c5355;background:#10191c;color:#d6e2dc;font-size:12px;font-weight:700;letter-spacing:.02em;cursor:pointer;touch-action:manipulation;flex-shrink:0}
 .tab-btn:hover{color:#fff;border-color:#9c6f3b;background:#152226}
 .tab-btn .tab-icon{position:relative;width:40px;height:40px;margin:-8px 0 -8px -6px;border-radius:var(--r-sm);border:var(--b-w) solid #6e5332;background:#080e10;overflow:hidden;flex-shrink:0;box-shadow:0 3px 8px rgba(0,0,0,.85)}
 .tab-btn .tab-icon img{width:100%;height:100%;object-fit:cover;display:block}
 .tab-btn:hover .tab-icon{border-color:#d9b678}
 .tab-btn.active{background:linear-gradient(180deg,#153242 0%,#0f1c20 100%);border-color:#d9b678;color:#f2d492;box-shadow:0 0 12px rgba(27,125,184,.3)}
 .tab-btn.active .tab-icon{border-color:#e3be76;box-shadow:0 0 10px rgba(27,125,184,.45),0 3px 6px rgba(0,0,0,.8)}
-.wf-btn{height:var(--ctrl-h);min-height:var(--ctrl-h);min-width:var(--ctrl-h);padding:0 11px;border-radius:var(--r-md);border:var(--b-w) solid transparent;font-size:12px;font-weight:700;letter-spacing:.015em;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;user-select:none;touch-action:manipulation;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.5)}
+.wf-btn{height:var(--ctrl-h);min-height:var(--ctrl-h);min-width:var(--ctrl-h);padding:0 11px;border-radius:var(--r-md);border:var(--b-w) solid transparent;font-size:12px;font-weight:700;letter-spacing:.015em;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;user-select:none;touch-action:manipulation;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.5);flex-shrink:0}
 .wf-btn i{font-size:13px;line-height:1}
 .wf-btn-icon{width:var(--ctrl-h);padding:0}
 .wf-btn:disabled{opacity:.55;pointer-events:none}
@@ -64,7 +63,7 @@ textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
 .wf-io:hover{background:rgba(27,125,184,.4);border-color:#72ccff;color:#e8f7ff}
 .wf-danger{background:rgba(138,32,32,.36);border-color:rgba(248,113,113,.65);color:#fecaca}
 .wf-danger:hover{background:rgba(165,32,32,.56);border-color:#fca5a5;color:#fff}
-.move-group{display:inline-flex;align-items:stretch;gap:0}
+.move-group{display:inline-flex;align-items:stretch;gap:0;flex-shrink:0}
 .move-group>.wf-btn,.move-group>.wf-check{border-radius:0}
 .move-group>:first-child{border-top-left-radius:var(--r-md);border-bottom-left-radius:var(--r-md)}
 .move-group>:last-child{border-top-right-radius:var(--r-md);border-bottom-right-radius:var(--r-md)}
@@ -76,7 +75,7 @@ textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
 .wf-input:focus{border-color:#d9b678;background:#0c1518}
 .wf-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#9bb0ac;display:block;margin-bottom:4px}
 .wf-badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:var(--r-sm);font-size:11px;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:700;background:rgba(27,125,184,.2);color:#9ee0ff;border:1px solid rgba(56,182,255,.55)}
-.wf-check{display:inline-flex;align-items:center;gap:8px;height:var(--ctrl-h);padding:0 10px;border-radius:var(--r-md);border:var(--b-w) solid #394e50;background:#0b1214;color:#b7c7c3;font-size:12px;font-weight:600;cursor:pointer;user-select:none;touch-action:manipulation}
+.wf-check{display:inline-flex;align-items:center;gap:8px;height:var(--ctrl-h);padding:0 10px;border-radius:var(--r-md);border:var(--b-w) solid #394e50;background:#0b1214;color:#b7c7c3;font-size:12px;font-weight:600;cursor:pointer;user-select:none;touch-action:manipulation;flex-shrink:0}
 .wf-check:hover{border-color:#9c6f3b;color:#eef3f0}
 .wf-check input{position:absolute;opacity:0;width:1px;height:1px}
 .wf-check-box{width:18px;height:18px;flex-shrink:0;border-radius:var(--r-sm);border:var(--b-w) solid #6e5332;background:#070c0e;box-shadow:inset 0 1px 3px rgba(0,0,0,.85);display:inline-flex;align-items:center;justify-content:center}
@@ -84,6 +83,9 @@ textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
 .wf-check:has(input:checked){background:rgba(27,125,184,.16);border-color:#d9b678;color:#f2d492}
 .wf-check:has(input:checked) .wf-check-box{border-color:#38b6ff;background:#0b1922;box-shadow:0 0 8px rgba(56,182,255,.35)}
 .wf-check:has(input:checked) .wf-check-box::after{transform:rotate(42deg) scale(1)}
+.wow-modal-card{width:min(94vw,1120px);max-width:min(94vw,1120px);max-height:90dvh;overflow-y:auto}
+.wow-modal-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:4px}
+.wow-modal-actions>.wf-btn{flex:1 1 auto}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:#0b1012}::-webkit-scrollbar-thumb{background:#5e472b;border-radius:1px}::-webkit-scrollbar-thumb:hover{background:#85653d}
 </style>
 </head>
@@ -97,8 +99,8 @@ textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
 </div>
 </div>
 <div class="flex flex-col gap-3 pt-4">
-<div id="tabCrudRow" class="flex flex-wrap items-center justify-between gap-2">
-<div id="tabCrudActions" class="flex flex-wrap items-center justify-start gap-1.5">
+<div id="tabCrudRow" class="flex items-center justify-between gap-2 min-w-0">
+<div id="tabCrudActions" class="resp-scroll-x items-center gap-1.5 min-w-0">
 <button id="addTabBtn" type="button" class="wf-btn wf-add"><i class="fa-solid fa-plus"></i>Nueva pestaña</button>
 <div class="move-group" role="group" aria-label="Mover pestaña">
 <button id="moveTabLeftBtn" type="button" title="Mover pestaña a la izquierda" aria-label="Mover pestaña a la izquierda" class="wf-btn wf-btn-icon wf-neutral"><i class="fa-solid fa-chevron-left"></i></button>
@@ -110,15 +112,15 @@ textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
 </div>
 <button id="tabIoBtn" type="button" title="Importar / Exportar pestaña" aria-label="Importar / Exportar pestaña" class="wf-btn wf-btn-icon wf-io ml-auto"><i class="fa-solid fa-file-code"></i></button>
 </div>
-<nav id="tabsContainer" aria-label="Perfiles de barras de acción, clases, roles y macros" class="flex flex-wrap items-center gap-3.5"></nav>
-<div class="pt-3 mt-1 border-t border-[#293a3c] flex flex-col items-start gap-2">
+<nav id="tabsContainer" aria-label="Perfiles de barras de acción, clases, roles y macros" class="resp-scroll-x gap-3.5"></nav>
+<div class="pt-3 mt-1 border-t border-[#293a3c] flex flex-col items-start gap-2 min-w-0 w-full">
 <div class="relative w-full max-w-[600px] flex items-center">
 <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-[#7f9694] text-xs pointer-events-none"></i>
 <input type="text" id="searchInput" placeholder="Buscar habilidad, macro, etiqueta o keybind..." class="wf-input w-full pl-8 pr-16">
 <span id="searchCount" class="wf-badge hidden absolute right-10 top-1/2 -translate-y-1/2 pointer-events-none">0</span>
 <button id="clearSearchBtn" type="button" title="Limpiar búsqueda" aria-label="Limpiar búsqueda" class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-[2px] text-[#9bb0ac] hover:text-white hover:bg-[#1a282c] flex items-center justify-center text-xs cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
 </div>
-<div id="visFilters" class="flex flex-wrap items-center gap-1.5"></div>
+<div id="visFilters" class="resp-scroll-x gap-1.5 w-full"></div>
 </div>
 </div>
 </header>
@@ -153,7 +155,7 @@ textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
 
 <div id="inspectorHeader" class="border-b border-[#293a3c] pb-3.5 flex flex-col gap-2">
 <div class="flex items-start gap-3">
-<button id="inspIconBtn" type="button" title="Clic para editar nombre del icono" class="relative w-[80px] h-[80px] rounded-[2px] border-[1.5px] border-[#d9b678]/85 hover:border-[#f2d492] disabled:pointer-events-none overflow-hidden flex-shrink-0 shadow-lg bg-[#0d1619] cursor-pointer group focus:outline-none">
+<button id="inspIconBtn" type="button" title="Clic para editar nombre del icono" class="relative w-[72px] h-[72px] rounded-[2px] border-[1.5px] border-[#d9b678]/85 hover:border-[#f2d492] disabled:pointer-events-none overflow-hidden flex-shrink-0 shadow-lg bg-[#0d1619] cursor-pointer group focus:outline-none">
 <img id="inspIcon" alt="" class="w-full h-full object-cover">
 <span id="inspIconOverlay" class="opacity-0 group-hover:opacity-100 absolute inset-x-0 bottom-0 bg-[#070c0e]/90 text-[10px] font-mono text-[#e3be76] py-0.5 text-center">Icono</span>
 </button>
@@ -197,47 +199,43 @@ textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
 </main>
 </div>
 
-<div id="tabModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-<div class="wow-surface max-w-lg w-full p-6 flex flex-col gap-4">
-<div class="flex items-center justify-between border-b border-[#293a3c] pb-3"><h3 class="text-lg font-bold text-[#f2d492] flex items-center gap-2"><i class="fa-solid fa-layer-group text-[#38b6ff]"></i><span id="tabModalTitleText">Configurar Pestaña</span></h3><button id="closeTabModalBtn" type="button" class="wf-btn wf-btn-icon wf-neutral text-[#9bb0ac]"><i class="fa-solid fa-xmark"></i></button></div>
-<div class="flex flex-col gap-3">
+<div id="tabModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-6">
+<div class="wow-surface wow-modal-card p-5 sm:p-7 flex flex-col gap-4">
+<div class="flex items-center justify-between border-b border-[#293a3c] pb-3"><h3 class="text-lg sm:text-xl font-bold text-[#f2d492] flex items-center gap-2"><i class="fa-solid fa-layer-group text-[#38b6ff]"></i><span id="tabModalTitleText">Configurar Pestaña</span></h3><button id="closeTabModalBtn" type="button" class="wf-btn wf-btn-icon wf-neutral text-[#9bb0ac]"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="flex flex-col gap-3.5">
 <div><label for="tabNameInput" class="wf-label">Nombre corto</label><input type="text" id="tabNameInput" placeholder="ej: Mago Fuego" class="wf-input w-full text-white"></div>
 <div><label for="tabLongNameInput" class="wf-label">Nombre Largo / Descripción</label><textarea id="tabLongNameInput" rows="3" placeholder="ej: MAGO FUEGO — BARRAS Y MACROS" class="wf-input auto-grow w-full text-[#e3be76]"></textarea></div>
 <div><label for="tabIconInput" class="wf-label">Icono (nombre o URL)</label><input type="text" id="tabIconInput" placeholder="ej: classicon_mage" class="wf-input w-full font-mono text-[#cad6d2]"></div>
 </div>
-<div class="flex items-center justify-end gap-2 pt-2 border-t border-[#293a3c]"><button id="cancelTabModalBtn" type="button" class="wf-btn wf-neutral">Cancelar</button><button id="saveTabModalBtn" type="button" class="wf-btn wf-edit">Guardar pestaña</button></div>
+<div class="wow-modal-actions border-t border-[#293a3c] pt-3"><button id="cancelTabModalBtn" type="button" class="wf-btn wf-neutral">Cancelar</button><button id="saveTabModalBtn" type="button" class="wf-btn wf-edit">Guardar pestaña</button></div>
 </div>
 </div>
 
-<div id="barModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-<div class="wow-surface max-w-lg w-full p-6 flex flex-col gap-4">
-<div class="flex items-center justify-between border-b border-[#293a3c] pb-3"><h3 class="text-lg font-bold text-[#f2d492] flex items-center gap-2"><i class="fa-solid fa-bars-staggered text-[#38b6ff]"></i><span id="barModalTitleText">Configurar Barra</span></h3><button id="closeBarModalBtn" type="button" class="wf-btn wf-btn-icon wf-neutral text-[#9bb0ac]"><i class="fa-solid fa-xmark"></i></button></div>
-<div class="flex flex-col gap-3">
+<div id="barModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-6">
+<div class="wow-surface wow-modal-card p-5 sm:p-7 flex flex-col gap-4">
+<div class="flex items-center justify-between border-b border-[#293a3c] pb-3"><h3 class="text-lg sm:text-xl font-bold text-[#f2d492] flex items-center gap-2"><i class="fa-solid fa-bars-staggered text-[#38b6ff]"></i><span id="barModalTitleText">Configurar Barra</span></h3><button id="closeBarModalBtn" type="button" class="wf-btn wf-btn-icon wf-neutral text-[#9bb0ac]"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="flex flex-col gap-3.5">
 <div><label for="barTitleInput" class="wf-label">Título / Nota</label><textarea id="barTitleInput" rows="3" placeholder="Vacío para ahorrar espacio" class="wf-input auto-grow w-full text-white"></textarea></div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
 <div><label for="barBadgeInput" class="wf-label">Insignia / Badge</label><input type="text" id="barBadgeInput" placeholder="ej: KEYBINDS" class="wf-input w-full font-mono text-[#8ed0f5]"></div>
 <div><label for="barSubtitleInput" class="wf-label">Subtítulo / Nota</label><input type="text" id="barSubtitleInput" placeholder="ej: Barra principal" class="wf-input w-full"></div>
 </div>
 </div>
-<div class="flex items-center justify-end gap-2 pt-2 border-t border-[#293a3c]"><button id="cancelBarModalBtn" type="button" class="wf-btn wf-neutral">Cancelar</button><button id="saveBarModalBtn" type="button" class="wf-btn wf-edit">Guardar barra</button></div>
+<div class="wow-modal-actions border-t border-[#293a3c] pt-3"><button id="cancelBarModalBtn" type="button" class="wf-btn wf-neutral">Cancelar</button><button id="saveBarModalBtn" type="button" class="wf-btn wf-edit">Guardar barra</button></div>
 </div>
 </div>
 
-<div id="exportModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-<div class="wow-surface max-w-2xl w-full p-6 flex flex-col gap-4">
-<div class="flex items-center justify-between border-b border-[#293a3c] pb-3"><h3 class="text-lg font-bold text-[#f2d492] flex items-center gap-2"><i class="fa-solid fa-scroll text-[#38b6ff]"></i><span id="exportModalTitle">Importar / Exportar Configuración (.JSON)</span></h3><button id="closeExportBtn" type="button" class="wf-btn wf-btn-icon wf-neutral text-[#9bb0ac]"><i class="fa-solid fa-xmark"></i></button></div>
-<p id="exportModalDesc" class="text-xs text-[#cad6d2] leading-relaxed">Descarga keybinds-wow.json para guardar tu configuración o pega/sube un JSON para aplicarlo al instante.</p>
+<div id="exportModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-6">
+<div class="wow-surface wow-modal-card p-5 sm:p-7 flex flex-col gap-4">
+<div class="flex items-center justify-between border-b border-[#293a3c] pb-3"><h3 class="text-lg sm:text-xl font-bold text-[#f2d492] flex items-center gap-2"><i class="fa-solid fa-scroll text-[#38b6ff]"></i><span id="exportModalTitle">Importar / Exportar Configuración (.JSON)</span></h3><button id="closeExportBtn" type="button" class="wf-btn wf-btn-icon wf-neutral text-[#9bb0ac]"><i class="fa-solid fa-xmark"></i></button></div>
+<p id="exportModalDesc" class="text-xs sm:text-sm text-[#cad6d2] leading-relaxed">Descarga keybinds-wow.json para guardar tu configuración o pega/sube un JSON para aplicarlo al instante.</p>
 <input type="file" id="jsonFileInput" accept=".json,application/json" class="hidden">
-<textarea id="exportTextarea" rows="11" class="wf-input w-full bg-[#070c0e] font-mono text-[#c2e096]"></textarea>
-<div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-<div id="jsonImportActions" class="flex flex-wrap items-center gap-2">
+<textarea id="exportTextarea" rows="13" class="wf-input w-full bg-[#070c0e] font-mono text-[#c2e096]"></textarea>
+<div class="wow-modal-actions">
 <button id="uploadJsonBtn" type="button" class="wf-btn wf-io"><i class="fa-solid fa-upload"></i>Subir .JSON</button>
 <button id="applyJsonBtn" type="button" class="wf-btn wf-add"><i class="fa-solid fa-file-import"></i>Aplicar texto</button>
-</div>
-<div class="flex flex-wrap items-center gap-2 ml-auto">
 <button id="copyExportBtn" type="button" class="wf-btn wf-neutral"><i class="fa-regular fa-copy"></i>Copiar texto</button>
 <button id="downloadJsonBtn" type="button" class="wf-btn wf-edit"><i class="fa-solid fa-download"></i><span id="downloadJsonLabel">Descargar keybinds-wow.json</span></button>
-</div>
 </div>
 </div>
 </div>
@@ -247,7 +245,7 @@ textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
 <script>
 const BASE_TITLE='Barras de Acción para World of Warcraft',JSON_FILE='./keybinds-wow.json',REMOTE_JSON_URL='https://gist.githubusercontent.com/JLCareglio/409587728958c8ebd32e34710091568d/raw/keybinds-wow.json',STORAGE_KEY='wow_keybinds_v2',FILTER_KEY='wow_keybinds_filters_v1';
 const KEY_SEQ=['1','2','3','4','5','6','7','8','9','0','-','='];
-const MODALS=['tabModal','barModal','exportModal'],SLOT_DATA_KEYS=['name','tag','icon','macro'];
+const MODALS=['tabModal','barModal','exportModal'],SLOT_KEYS=['name','tag','icon','macro'];
 const VIS_DEFS=[['tags','Etiquetas'],['keys','Atajos'],['titles','Titulos'],['subtitles','Subtitulos'],['badges','Insignias'],['lineWrap','Soft Wrap'],['editMode','Modo Edición']];
 let visFilters={...Object.fromEntries(VIS_DEFS.map(([k])=>[k,true])),lineWrap:false,editMode:true};
 try{Object.assign(visFilters,JSON.parse(localStorage.getItem(FILTER_KEY)||'{}'))}catch{}
@@ -255,7 +253,7 @@ const isEditMode=()=>Boolean(visFilters.editMode);
 let tabsData=[],activeTab=-1,barsData=[],selectedBar=-1,selectedSlot=-1,editTabIdx=null,editBarIdx=null,dragSrc=null,toastTimer,scrollRaf=0;
 let editingKey=false,iconPopoverOpen=false,skipKeyBlurSave=false,ioScope='global',pendingScrollSlot=null,pendingScrollBar=null,moveWithKey=false,scrollAnchor=null;
 const $=id=>document.getElementById(id);
-const setHidden=(id,hide)=>{const el=$(id);if(el)el.classList.toggle('hidden',Boolean(hide))};
+const setHidden=(id,hide)=>$(id)?.classList.toggle('hidden',Boolean(hide));
 const BLANK_IMG='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 const placeholderIcon=label=>{const t=(label||'').trim().slice(0,4);return t?`https://placehold.co/64x64/0d1619/e3be76?text=${encodeURIComponent(t)}`:BLANK_IMG};
 const iconUrl=(name,fb='')=>{const c=(name||'').trim();return!c?placeholderIcon(fb):c.startsWith('http')?c:`https://wow.zamimg.com/images/wow/icons/large/${c.toLowerCase()}.jpg`};
@@ -271,10 +269,9 @@ const slug=s=>String(s||'').trim().toLowerCase().replace(/[^a-z0-9-_]+/g,'-').re
 const removeAt=(arr,idx)=>{if(idx>=0&&idx<arr.length)arr.splice(idx,1)};
 const moveItem=(arr,from,delta)=>{const to=from+delta;if(from<0||to<0||to>=arr.length)return false;const[m]=arr.splice(from,1);arr.splice(to,0,m);return true};
 const cloneAt=(arr,idx)=>idx>=0&&idx<arr.length?(arr.splice(idx+1,0,structuredClone(arr[idx])),idx+1):-1;
-const clearBarSelection=()=>{if(selectedBar!==-1||selectedSlot!==-1){selectedBar=-1;selectedSlot=-1;refreshSelectionUi()}};
-const pointerY=e=>typeof e?.clientY==='number'&&e.clientY>0?e.clientY:null;
-const swapSlotPayload=(a,b)=>{for(const k of SLOT_DATA_KEYS)[a[k],b[k]]=[b[k]||'',a[k]||'']};
-const makeAccessibleSelectable=(el,label)=>{el.setAttribute('role','button');el.setAttribute('tabindex','0');el.setAttribute('aria-label',label);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}})};
+const clearBarSelection=()=>{if(selectedBar!==-1||selectedSlot!==-1){selectedBar=selectedSlot=-1;refreshSelectionUi()}};
+const pointerY=e=>e?.clientY>0?e.clientY:null;
+const swapSlotPayload=(a,b)=>{for(const k of SLOT_KEYS)[a[k],b[k]]=[b[k]||'',a[k]||'']};
 const parkInspector=()=>{$('inspectorHome')?.append($('inspectorPanel'))};
 function placeInspectorMobile(){
   const panel=$('inspectorPanel'),home=$('inspectorHome');
@@ -283,13 +280,17 @@ function placeInspectorMobile(){
   if(barGroup){if(panel.parentElement!==barGroup)barGroup.append(panel)}
   else if(panel.parentElement!==home)home.append(panel);
 }
+function makeAccessibleSelectable(el,label){
+  el.setAttribute('role','button');el.setAttribute('tabindex','0');el.setAttribute('aria-label',label);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}});
+}
 function findElementForAnchor(anchor){
   const root=$('barsContainer');
   if(!root||!anchor)return null;
   if(anchor.kind==='slot')return root.querySelector(`[data-bar-idx="${anchor.bIdx}"] .wow-slots-row`)?.children?.[anchor.sIdx]||null;
   if(anchor.kind==='bar')return root.querySelector(`[data-bar-idx="${anchor.bIdx}"] .wow-bar-frame`)||root.querySelector(`[data-bar-idx="${anchor.bIdx}"]`)||null;
-  if(anchor.kind==='btn'&&anchor.btnId)return document.getElementById(anchor.btnId)||null;
-  return null;
+  if(anchor.kind==='btn'&&anchor.btnId)$(anchor.btnId)||null;
+  return anchor.kind==='btn'&&anchor.btnId?$(anchor.btnId):null;
 }
 function captureScrollAnchor(targetEl=null,pointerClientY=null,kind='auto',meta={}){
   const el=targetEl||findElementForAnchor(scrollAnchor);
@@ -298,19 +299,15 @@ function captureScrollAnchor(targetEl=null,pointerClientY=null,kind='auto',meta=
     return;
   }
   const rect=el.getBoundingClientRect();
-  scrollAnchor={kind:kind==='auto'?(el.classList?.contains('wow-slot')?'slot':el.closest?.('.wow-bar-frame')?'bar':'el'):kind,el,top:rect.top,bottom:rect.bottom,pointerClientY:typeof pointerClientY==='number'?pointerClientY:null,docY:typeof pointerClientY==='number'?window.scrollY+pointerClientY:null,...meta};
+  scrollAnchor={kind:kind==='auto'?(el.classList?.contains('wow-slot')?'slot':el.closest?.('.wow-bar-frame')?'bar':'el'):kind,el,top:rect.top,pointerClientY:typeof pointerClientY==='number'?pointerClientY:null,docY:typeof pointerClientY==='number'?window.scrollY+pointerClientY:null,...meta};
 }
 function applyScrollCompensation(){
   if(!scrollAnchor)return;
   const anchor=scrollAnchor;scrollAnchor=null;
-  const el=anchor.el&&anchor.el.isConnected?anchor.el:findElementForAnchor(anchor);
+  const el=anchor.el?.isConnected?anchor.el:findElementForAnchor(anchor);
   let deltaY=0;
-  if(el){
-    const nextRect=el.getBoundingClientRect();
-    deltaY=nextRect.top-anchor.top;
-  }else if(typeof anchor.pointerClientY==='number'&&typeof anchor.docY==='number'){
-    deltaY=(window.scrollY+anchor.pointerClientY)-anchor.docY;
-  }
+  if(el)deltaY=el.getBoundingClientRect().top-anchor.top;
+  else if(typeof anchor.pointerClientY==='number'&&typeof anchor.docY==='number')deltaY=(window.scrollY+anchor.pointerClientY)-anchor.docY;
   if(Math.abs(deltaY)>=0.5)window.scrollBy({top:Math.round(deltaY),behavior:'instant'});
   syncInspectorScroll();
 }
@@ -335,8 +332,7 @@ function moveAbilityAcrossBars(delta,btnEl=null){
   if(!canMoveAbility(delta))return;
   if(btnEl)captureScrollAnchor(btnEl,null,'btn',{btnId:btnEl.id||null});
   const curSlots=barsData[selectedBar].slots,prev=delta<0;
-  const inBar=prev?selectedSlot>0:selectedSlot<curSlots.length-1;
-  if(inBar){
+  if(prev?selectedSlot>0:selectedSlot<curSlots.length-1){
     const targetIdx=selectedSlot+delta;
     if(moveWithKey)[curSlots[selectedSlot],curSlots[targetIdx]]=[curSlots[targetIdx],curSlots[selectedSlot]];
     else swapSlotPayload(curSlots[selectedSlot],curSlots[targetIdx]);
@@ -373,14 +369,11 @@ function applyInspectorSlotVisibility(edit,hasSlot){
 }
 function applyEditModeChrome(){
   const edit=isEditMode(),tabOk=hasActiveTab(),barOk=hasSelectedBar(),slotOk=Boolean(barOk&&currentSlot());
-  if(!edit){editingKey=false;iconPopoverOpen=false;dragSrc=null;clearDragIndicators();closeAllModals()}
-  setHidden('globalCrudWrap',!edit);
-  setHidden('tabCrudActions',!edit);
+  if(!edit){editingKey=iconPopoverOpen=false;dragSrc=null;clearDragIndicators();closeAllModals()}
+  ['globalCrudWrap','tabCrudActions','inspectorSlotCrudGroup','inspectorCrudBar'].forEach(id=>setHidden(id,!edit));
   setHidden('tabIoBtn',!edit||!tabOk);
-  setHidden('inspectorSlotCrudGroup',!edit);
   setHidden('slotIoBtn',!edit||!barOk);
-  setHidden('inspectorCrudBar',!edit);
-  setHidden('jsonImportActions',!edit);
+  ['uploadJsonBtn','applyJsonBtn'].forEach(id=>setHidden(id,!edit));
   $('exportTextarea')?.toggleAttribute('readonly',!edit);
   $('editMacro')?.toggleAttribute('readonly',!edit);
   applyInspectorSlotVisibility(edit,slotOk);
@@ -395,7 +388,7 @@ function renderVisFilters(){
       visFilters[key]=inp.checked;
       try{localStorage.setItem(FILTER_KEY,JSON.stringify(visFilters))}catch{}
       if(key==='editMode')refreshSelectionUi();
-      else{renderBars();placeInspectorMobile();applyScrollCompensation();syncInspectorScroll()}
+      else{renderBars();placeInspectorMobile();applyScrollCompensation()}
     });
     const boxEl=document.createElement('span');boxEl.className='wf-check-box';boxEl.setAttribute('aria-hidden','true');
     const txt=document.createElement('span');txt.textContent=label;
@@ -406,11 +399,9 @@ function renderVisFilters(){
 function sanitizeNode(item,requiredKeys,defaults,errLabel){
   if(!item||typeof item!=='object')throw new Error(`${errLabel} inválido.`);
   for(const k of requiredKeys)if(typeof item[k]!=='string')throw new Error(`${errLabel} requiere "${k}".`);
-  const out={};
-  for(const[k,def]of Object.entries(defaults))out[k]=item[k]!==undefined?String(item[k]||''):def;
-  return out;
+  return Object.fromEntries(Object.entries(defaults).map(([k,def])=>[k,item[k]!==undefined?String(item[k]||''):def]));
 }
-function sanitizeSlot(s,i=0){return sanitizeNode(s,['key','name'],{key:'',name:'',tag:'',icon:'',macro:''},`Slot #${i+1}`)}
+const sanitizeSlot=(s,i=0)=>sanitizeNode(s,['key','name'],{key:'',name:'',tag:'',icon:'',macro:''},`Slot #${i+1}`);
 function sanitizeBar(bar,b=0){
   if(!Array.isArray(bar?.slots))throw new Error(`Barra #${b+1} sin "slots".`);
   return{...sanitizeNode(bar,[],{title:'',badge:'',subtitle:''},`Barra #${b+1}`),slots:bar.slots.map(sanitizeSlot)};
@@ -488,18 +479,7 @@ function refreshSelectionUi(){
   syncBottomAddBar();
   syncInspectorScroll();
 }
-function renderAll(){
-  normalizeSelection();
-  applyEditModeChrome();
-  syncTabHeader();
-  renderTabs();
-  renderBars();
-  placeInspectorMobile();
-  applyScrollCompensation();
-  updateInspector();
-  syncBottomAddBar();
-  syncInspectorScroll();
-}
+function renderAll(){renderTabs();refreshSelectionUi()}
 function renderTabs(){
   const nav=$('tabsContainer');
   if(!tabsData.length)return nav.replaceChildren();
@@ -518,14 +498,14 @@ function renderTabs(){
 function applyProfileData(raw){
   tabsData=sanitizeData(raw);
   activeTab=tabsData.length?0:-1;barsData=activeTab>=0?tabsData[0].bars:[];
-  selectedBar=-1;selectedSlot=-1;
+  selectedBar=selectedSlot=-1;
   if(isEditMode())persist();
   renderAll();
 }
 async function fetchJson(url){
   const res=await fetch(url,{cache:'no-store'});
   if(!res.ok)throw new Error(`HTTP ${res.status}`);
-  return JSON.parse(await res.text());
+  return res.json();
 }
 async function initData(){
   try{const saved=localStorage.getItem(STORAGE_KEY);if(saved){applyProfileData(JSON.parse(saved));showToast('Configuración restaurada');return}}catch{}
@@ -618,14 +598,14 @@ function moveCurrentTab(delta){
 function duplicateCurrentTab(){
   if(!isEditMode())return;
   const next=cloneAt(tabsData,activeTab);if(next<0)return;
-  activeTab=next;barsData=tabsData[activeTab].bars;selectedBar=-1;selectedSlot=-1;
+  activeTab=next;barsData=tabsData[activeTab].bars;selectedBar=selectedSlot=-1;
   persist();renderAll();showToast('Pestaña duplicada');
 }
 function deleteCurrentTab(){
   if(!isEditMode()||!hasActiveTab())return;
   removeAt(tabsData,activeTab);
   if(!tabsData.length){activeTab=selectedBar=selectedSlot=-1;barsData=[]}
-  else{activeTab=Math.min(activeTab,tabsData.length-1);barsData=tabsData[activeTab].bars??=[];selectedBar=-1;selectedSlot=-1}
+  else{activeTab=Math.min(activeTab,tabsData.length-1);barsData=tabsData[activeTab].bars??=[];selectedBar=selectedSlot=-1}
   persist();renderAll();showToast('Pestaña eliminada');
 }
 function createBarDirect(atIdx=null){
@@ -755,7 +735,7 @@ const IO_SCOPES={
       const cleanTab=sanitizeTab(Array.isArray(parsed?.tabs)?parsed.tabs[0]:parsed,hasActiveTab()?activeTab:0);
       if(hasActiveTab())tabsData[activeTab]=cleanTab;
       else{tabsData.push(cleanTab);activeTab=tabsData.length-1}
-      barsData=cleanTab.bars;selectedBar=-1;selectedSlot=-1;
+      barsData=cleanTab.bars;selectedBar=selectedSlot=-1;
       persist();renderAll();return`Pestaña importada: ${tabHeading(cleanTab)}`;
     }
   },
@@ -809,7 +789,7 @@ function syncSearchUi(query,matches){
   if(hasQuery)$('searchCount').textContent=String(matches);
 }
 function renderEmptyBars(msg){
-  pendingScrollSlot=null;pendingScrollBar=null;
+  pendingScrollSlot=pendingScrollBar=null;
   syncSearchUi($('searchInput').value.trim().toLowerCase(),0);
   $('barsContainer').innerHTML=`<div class="wow-bar-frame p-6 text-center text-xs text-[#c5d5d1] cursor-default">${msg}</div>`;
 }
@@ -873,11 +853,11 @@ function renderBars(){
       img.addEventListener('error',()=>img.src=placeholderIcon(slot.key),{once:true});
       el.append(img);
       if(slot.key&&(slot.icon||'').trim()&&visFilters.keys){
-        const keySpan=Object.assign(document.createElement('span'),{className:'absolute top-0.5 right-1 font-mono font-bold text-[12px] sm:text-[14px] text-white wow-key-text tracking-tighter pointer-events-none',textContent:slot.key});
+        const keySpan=Object.assign(document.createElement('span'),{className:'absolute top-0.5 right-1 font-mono font-bold text-[12px] text-white wow-key-text tracking-tighter pointer-events-none',textContent:slot.key});
         el.append(keySpan);
       }
       if(tagText&&visFilters.tags){
-        const tagSpan=Object.assign(document.createElement('span'),{className:'absolute inset-x-0.5 bottom-0.5 text-[10px] leading-tight text-[#f2d492] font-semibold truncate text-center wow-tag-text pointer-events-none',textContent:tagText});
+        const tagSpan=Object.assign(document.createElement('span'),{className:'absolute inset-x-0.5 bottom-0.5 text-[9px] leading-tight text-[#f2d492] font-semibold truncate text-center wow-tag-text pointer-events-none',textContent:tagText});
         el.append(tagSpan);
       }
       el.addEventListener('click',e=>{
@@ -1001,7 +981,7 @@ function handleJsonFileUpload(e){
 $('tabsContainer').addEventListener('click',e=>{
   const btn=e.target.closest('.tab-btn');if(!btn)return;
   const idx=[...$('tabsContainer').children].indexOf(btn);
-  if(idx!==-1&&tabsData[idx]){activeTab=idx;barsData=tabsData[idx].bars||[];selectedBar=-1;selectedSlot=-1;if(isEditMode())persist();renderAll()}
+  if(idx!==-1&&tabsData[idx]){activeTab=idx;barsData=tabsData[idx].bars||[];selectedBar=selectedSlot=-1;if(isEditMode())persist();renderAll()}
 });
 $('addTabBtn').addEventListener('click',createTabDirect);
 $('moveTabLeftBtn').addEventListener('click',()=>moveCurrentTab(-1));
