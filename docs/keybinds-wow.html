@@ -19,15 +19,16 @@
 <script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','system-ui','-apple-system','sans-serif'],mono:['JetBrains Mono','ui-monospace','monospace']}}}}</script>
 <style>
 :root{--wow-bg:#0d1416;--slot-size:48px;--slot-gap:8px;--r-sm:2px;--r-md:3px;--b-w:1.5px;--ctrl-h:38px}
-html,body{overflow-x:clip;max-width:100%}
+html,body{overflow-x:clip;max-width:100%;width:100%}
 body{background-color:var(--wow-bg);background-image:radial-gradient(ellipse 90% 48% at 50% 0%,rgba(27,125,184,.24) 0%,rgba(28,40,41,.16) 45%,transparent 75%),radial-gradient(ellipse 85% 45% at 50% 100%,rgba(79,107,50,.22) 0%,rgba(156,111,59,.1) 50%,transparent 78%);color:#e6ede8;min-height:100vh}
+#mainWorkspace,#barsSection,#inspectorHome,#inspectorPanel,header{max-width:100%;overflow-x:clip}
 .wow-surface{background:rgba(12,19,21,.97);border:var(--b-w) solid #85653d;border-radius:var(--r-md);box-shadow:0 10px 28px rgba(0,0,0,.86),inset 0 0 0 1px rgba(27,125,184,.16);backdrop-filter:blur(8px);max-width:100%}
-.wow-bar-frame{background:linear-gradient(180deg,#162124 0%,#0e1517 100%);border:var(--b-w) solid #6e5332;border-radius:var(--r-md);box-shadow:0 8px 22px rgba(0,0,0,.72),inset 0 1px 0 rgba(217,182,120,.2);cursor:pointer;min-width:0;max-width:100%}
+.wow-bar-frame{background:linear-gradient(180deg,#162124 0%,#0e1517 100%);border:var(--b-w) solid #6e5332;border-radius:var(--r-md);box-shadow:0 8px 22px rgba(0,0,0,.72),inset 0 1px 0 rgba(217,182,120,.2);cursor:pointer;min-width:0;max-width:100%;overflow:clip;contain:layout paint}
 .wow-bar-frame:focus-visible,.wow-bar-frame.bar-selected{border-color:#e3be76;outline:none}
 .wow-bar-frame.bar-selected{box-shadow:0 0 14px rgba(27,125,184,.34),0 8px 22px rgba(0,0,0,.72),inset 0 1px 0 rgba(217,182,120,.32)}
 .wow-bar-frame.drag-over-bar{border-color:#38b6ff;box-shadow:0 0 14px rgba(56,182,255,.36),0 8px 22px rgba(0,0,0,.72)}
 .wow-bar-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;margin-bottom:6px;padding:0 2px;min-width:0}
-.wow-slots-row{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--slot-gap);overflow-x:auto;overflow-y:hidden;max-width:100%;scrollbar-gutter:stable;padding-bottom:2px}
+.wow-slots-row{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--slot-gap);overflow-x:auto;overflow-y:clip;max-width:100%;scrollbar-gutter:stable;padding-bottom:2px}
 .wow-slots-row.is-wrapped{flex-wrap:wrap;overflow-x:visible;overflow-y:visible;scrollbar-gutter:auto;padding-bottom:0}
 .wow-slot,.add-slot-btn{position:relative;flex:0 0 var(--slot-size);width:var(--slot-size);height:var(--slot-size);min-width:var(--slot-size);min-height:var(--slot-size);max-width:var(--slot-size);max-height:var(--slot-size);border-radius:var(--r-sm);border-width:var(--b-w);border-style:solid;cursor:pointer;touch-action:manipulation}
 .wow-slot{background:#090f11;border-color:#6e5332;box-shadow:0 2px 4px rgba(0,0,0,.65);overflow:hidden;contain:strict}
@@ -40,8 +41,9 @@ body{background-color:var(--wow-bg);background-image:radial-gradient(ellipse 90%
 .add-slot-btn:hover{background:rgba(79,107,50,.48);border-color:#a7d36c;color:#f2fbe0}
 .wow-key-text,.wow-tag-text{text-shadow:-1.5px -1.5px 0 #070b0c,1.5px -1.5px 0 #070b0c,-1.5px 1.5px 0 #070b0c,1.5px 1.5px 0 #070b0c,0 2px 3px rgba(0,0,0,.95)}
 textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
-.resp-scroll-x{display:flex;flex-wrap:nowrap;align-items:center;overflow-x:auto;overflow-y:hidden;max-width:100%;scrollbar-gutter:stable;padding-bottom:2px}
+.resp-scroll-x{display:flex;flex-wrap:nowrap;align-items:center;overflow-x:auto;overflow-y:clip;max-width:100%;scrollbar-gutter:stable;padding-bottom:2px}
 .resp-scroll-x>*{flex-shrink:0}
+#visFilters{flex-wrap:wrap;overflow-x:visible;scrollbar-gutter:auto;padding-bottom:0}
 .tab-btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:6px 13px 6px 6px;min-height:42px;border-radius:var(--r-md);border:var(--b-w) solid #3c5355;background:#10191c;color:#d6e2dc;font-size:12px;font-weight:700;letter-spacing:.02em;cursor:pointer;touch-action:manipulation;flex-shrink:0}
 .tab-btn:hover{color:#fff;border-color:#9c6f3b;background:#152226}
 .tab-btn .tab-icon{position:relative;width:40px;height:40px;margin:-8px 0 -8px -6px;border-radius:var(--r-sm);border:var(--b-w) solid #6e5332;background:#080e10;overflow:hidden;flex-shrink:0;box-shadow:0 3px 8px rgba(0,0,0,.85)}
@@ -102,7 +104,7 @@ textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
 </div>
 <div class="flex flex-col gap-3 pt-4 min-w-0">
 <div id="tabCrudRow" class="flex items-center justify-between gap-2 min-w-0">
-<div id="tabCrudActions" class="resp-scroll-x items-center gap-1.5 min-w-0">
+<div id="tabCrudActions" class="flex flex-wrap items-center gap-1.5 min-w-0">
 <button id="addTabBtn" type="button" class="wf-btn wf-add"><i class="fa-solid fa-plus"></i>Nueva pestaña</button>
 <div class="move-group" role="group" aria-label="Mover pestaña">
 <button id="moveTabLeftBtn" type="button" title="Mover pestaña a la izquierda" aria-label="Mover pestaña a la izquierda" class="wf-btn wf-btn-icon wf-neutral"><i class="fa-solid fa-chevron-left"></i></button>
@@ -114,7 +116,7 @@ textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
 </div>
 <button id="tabIoBtn" type="button" title="Importar / Exportar pestaña" aria-label="Importar / Exportar pestaña" class="wf-btn wf-btn-icon wf-io ml-auto"><i class="fa-solid fa-file-code"></i></button>
 </div>
-<nav id="tabsContainer" aria-label="Perfiles de barras de acción, clases, roles y macros" class="resp-scroll-x gap-3.5"></nav>
+<nav id="tabsContainer" aria-label="Perfiles de barras de acción, clases, roles y macros" class="flex flex-wrap items-center gap-3.5"></nav>
 <div class="pt-3 mt-1 border-t border-[#293a3c] flex flex-col items-start gap-2 min-w-0 w-full">
 <div class="relative w-full max-w-[600px] flex items-center">
 <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-[#7f9694] text-xs pointer-events-none"></i>
