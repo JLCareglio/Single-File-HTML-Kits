@@ -1,657 +1,624 @@
-<!DOCTYPE html>
-<html lang="es" class="dark">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Barras de Acción para World of Warcraft</title>
-<meta name="description" content="Crea, Organiza y Personaliza Barras de Acción para World of Warcraft, usa plantillas de barras con keybinds universales, macros y ejemplos por clase y rol listos para usar.">
-<meta name="robots" content="index, follow">
-<link rel="icon" type="image/png" sizes="48x48" href="https://blz-contentstack-images.akamaized.net/v3/assets/blt9c12f249ac15c7ec/blt942a6ffaf9fb2807/6aa03a613f72c328e127f534/favicon_48x48.png">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="es_ES">
-<meta property="og:title" content="Barras de Acción para World of Warcraft">
-<meta property="og:description" content="Crea, Organiza y Personaliza Barras de Acción para World of Warcraft con keybinds, macros y habilidades por clase y rol.">
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','system-ui','-apple-system','sans-serif'],mono:['JetBrains Mono','ui-monospace','monospace']}}}}</script>
-<style>
-:root{--wow-bg:#0d1416;--slot-size:48px;--slot-gap:8px;--r-sm:2px;--r-md:3px;--b-w:1.5px;--ctrl-h:38px}
-html,body{overflow-x:clip;max-width:100%;width:100%}
-body{background-color:var(--wow-bg);background-image:radial-gradient(ellipse 90% 48% at 50% 0%,rgba(27,125,184,.24) 0%,rgba(28,40,41,.16) 45%,transparent 75%),radial-gradient(ellipse 85% 45% at 50% 100%,rgba(79,107,50,.22) 0%,rgba(156,111,59,.1) 50%,transparent 78%);color:#e6ede8;min-height:100vh}
-#mainWorkspace,#barsSection,#inspectorHome,#inspectorPanel,header{max-width:100%;overflow-x:clip}
-.wow-surface{background:rgba(12,19,21,.97);border:var(--b-w) solid #85653d;border-radius:var(--r-md);box-shadow:0 10px 28px rgba(0,0,0,.86);backdrop-filter:blur(8px);max-width:100%}
-.wow-bar-group{position:relative;display:flex;flex-direction:column;gap:calc(var(--b-w) * -1);min-width:0}
-.wow-bar-frame{position:relative;background:linear-gradient(180deg,#162124 0%,#0e1517 100%);border:var(--b-w) solid #6e5332;border-radius:var(--r-md);box-shadow:0 8px 22px rgba(0,0,0,.72),inset 0 1px 0 rgba(217,182,120,.2);cursor:pointer;min-width:0;max-width:100%;overflow:clip;contain:layout paint}
-.wow-bar-frame:focus-visible,.wow-bar-frame.bar-selected{border-color:#e3be76;outline:none}
-.wow-bar-frame.bar-selected{box-shadow:0 0 14px rgba(27,125,184,.34),0 8px 22px rgba(0,0,0,.72),inset 0 1px 0 rgba(217,182,120,.32)}
-@media (max-width:1023px){.wow-bar-group.has-mobile-inspector>.wow-bar-frame{border-color:#e3be76;border-bottom-left-radius:0;border-bottom-right-radius:0;box-shadow:0 0 14px rgba(27,125,184,.34),inset 0 1px 0 rgba(217,182,120,.32)}.wow-bar-group.has-mobile-inspector>#inspectorPanel{border-color:#e3be76;border-top:0;border-top-left-radius:0;border-top-right-radius:0;box-shadow:0 0 14px rgba(27,125,184,.34),0 10px 28px rgba(0,0,0,.86)}}
-.wow-bar-frame.drag-over-bar{border-color:#38b6ff;box-shadow:0 0 14px rgba(56,182,255,.36),0 8px 22px rgba(0,0,0,.72)}
-.bar-edit-toolbar{position:relative;z-index:2;align-self:flex-end;display:inline-flex;align-items:center;gap:6px;padding:6px 8px;background:linear-gradient(180deg,#182428 0%,#10181b 100%);border:var(--b-w) solid #e3be76;border-bottom:0;border-radius:var(--r-md) var(--r-md) 0 0}
-.wow-bar-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;margin-bottom:6px;padding:0 2px;min-width:0}
-.wow-slots-row{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--slot-gap);overflow-x:auto;overflow-y:clip;max-width:100%;scrollbar-gutter:stable;padding-bottom:2px}
-.wow-slots-row.is-wrapped{flex-wrap:wrap;overflow-x:visible;overflow-y:visible;scrollbar-gutter:auto;padding-bottom:0}
-.wow-slot,.add-slot-btn{position:relative;flex:0 0 var(--slot-size);width:var(--slot-size);height:var(--slot-size);min-width:var(--slot-size);min-height:var(--slot-size);max-width:var(--slot-size);max-height:var(--slot-size);border-radius:var(--r-sm);border-width:var(--b-w);border-style:solid;cursor:pointer;touch-action:manipulation}
-.wow-slot{background:#090f11;border-color:#6e5332;box-shadow:0 2px 4px rgba(0,0,0,.65);overflow:hidden;contain:strict}
-.wow-slot:hover,.wow-slot:focus-visible{border-color:#e3be76;box-shadow:0 0 11px rgba(27,125,184,.5);z-index:20;outline:none}
-.wow-slot.selected{border-color:#f2d492;box-shadow:0 0 14px rgba(227,190,118,.7)}
-.wow-slot.drag-over{border-color:#38b6ff;box-shadow:0 0 14px rgba(56,182,255,.78)}
-.wow-slot.drop-before{margin-left:14px;border-left:3px solid #38b6ff}
-.wow-slot.drop-after{margin-right:14px;border-right:3px solid #38b6ff}
-.add-slot-btn{border-style:dashed;border-color:rgba(134,179,82,.75);background:rgba(79,107,50,.28);color:#d7ee9f;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
-.add-slot-btn:hover{background:rgba(79,107,50,.48);border-color:#a7d36c;color:#f2fbe0}
-.wow-key-text,.wow-tag-text{text-shadow:-1.5px -1.5px 0 #070b0c,1.5px -1.5px 0 #070b0c,-1.5px 1.5px 0 #070b0c,1.5px 1.5px 0 #070b0c,0 2px 3px rgba(0,0,0,.95)}
-textarea.auto-grow{field-sizing:content;resize:vertical;max-height:360px}
-.resp-scroll-x{display:flex;flex-wrap:nowrap;align-items:center;overflow-x:auto;overflow-y:clip;max-width:100%;scrollbar-gutter:stable;padding-bottom:2px}
-.resp-scroll-x>*{flex-shrink:0}
-#visFilters{flex-wrap:wrap;overflow-x:visible;scrollbar-gutter:auto;padding-bottom:0}
-.tab-btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:6px 13px 6px 6px;min-height:42px;border-radius:var(--r-md);border:var(--b-w) solid #3c5355;background:#10191c;color:#d6e2dc;font-size:12px;font-weight:700;letter-spacing:.02em;cursor:pointer;touch-action:manipulation;flex-shrink:0}
+<!DOCTYPE html><html lang="es" class="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Barras de Acción para World of Warcraft</title><meta name="description" content="Crea, organiza y personaliza barras de acción para World of Warcraft con keybinds, macros y perfiles por clase y rol."><meta name="robots" content="index,follow"><link rel="icon" type="image/png" sizes="48x48" href="https://blz-contentstack-images.akamaized.net/v3/assets/blt9c12f249ac15c7ec/blt942a6ffaf9fb2807/6aa03a613f72c328e127f534/favicon_48x48.png"><meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:title" content="Barras de Acción para World of Warcraft"><meta property="og:description" content="Crea, organiza y personaliza barras de acción para World of Warcraft con keybinds, macros y perfiles."><script src="https://cdn.tailwindcss.com"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"><script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','system-ui','sans-serif'],mono:['JetBrains Mono','ui-monospace','monospace']}}}}</script><style>:root{--bg:#0d1416;--slot:48px;--gap:8px;--r-sm:2px;--r-md:3px;--bw:1.5px;--ch:36px;--drop-shift:10px;--drop-zone:11px}
+html,body{overflow-x:clip;max-width:100%}
+body{background:radial-gradient(ellipse 90% 45% at 50% 0%,rgba(27,125,184,.22),transparent 75%),radial-gradient(ellipse 85% 42% at 50% 100%,rgba(79,107,50,.18),transparent 78%),var(--bg);color:#e6ede8;min-height:100dvh}
+.wf-surface{background:#0c1315;border:var(--bw) solid #85653d;border-radius:var(--r-md);box-shadow:0 10px 26px rgba(0,0,0,.82)}
+.wf-bar-group{position:relative;display:flex;flex-direction:column;gap:calc(var(--bw)*-1);min-width:0}
+.wf-bar-frame{position:relative;background:linear-gradient(180deg,#162124,#0e1517);border:var(--bw) solid #6e5332;border-radius:var(--r-md);box-shadow:0 6px 18px rgba(0,0,0,.68),inset 0 1px 0 rgba(217,182,120,.18);cursor:pointer;min-width:0;overflow:clip}
+.wf-bar-frame:focus-visible,.wf-bar-frame.is-selected{border-color:#e3be76;outline:none}
+.wf-bar-group.has-dock>.wf-bar-frame{border-color:#e3be76;border-radius:var(--r-md) var(--r-md) 0 0;box-shadow:0 0 12px rgba(27,125,184,.28),inset 0 1px 0 rgba(217,182,120,.28)}
+.wf-bar-group.has-dock>#inspectorPanel{border-color:#e3be76;border-top:0;border-radius:0 0 var(--r-md) var(--r-md);box-shadow:0 0 12px rgba(27,125,184,.28),0 10px 26px rgba(0,0,0,.82)}
+.wf-bar-frame.drag-over-bar{border-color:#38b6ff;box-shadow:0 0 14px rgba(56,182,255,.35)}
+.bar-edit-toolbar{position:relative;z-index:2;align-self:flex-end;display:inline-flex;align-items:center;gap:6px;padding:5px 7px;background:linear-gradient(180deg,#182428,#10181b);border:var(--bw) solid #e3be76;border-bottom:0;border-radius:var(--r-md) var(--r-md) 0 0}
+.wf-slots-row{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--gap);overflow-x:auto;overflow-y:clip;padding:4px 2px 2px;scrollbar-width:thin}
+.wf-slots-row.is-wrapped{flex-wrap:wrap;overflow-x:visible;scrollbar-gutter:auto;padding:4px 0}
+.wf-slot,.add-slot-btn{position:relative;flex:0 0 var(--slot);width:var(--slot);height:var(--slot);border-radius:var(--r-sm);border:var(--bw) solid #6e5332;cursor:pointer;touch-action:manipulation;transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease,opacity .12s ease}
+.wf-slot{background:#090f11;overflow:hidden}
+.wf-slot:hover,.wf-slot:focus-visible{border-color:#e3be76;box-shadow:0 0 10px rgba(27,125,184,.45);outline:none;z-index:10}
+.wf-slot.is-selected{border-color:#f2d492;box-shadow:0 0 12px rgba(227,190,118,.65)}
+.wf-slot.is-dragging{opacity:.42;transform:scale(.95)}
+.wf-slot.swap-target{border-color:#f2d492;box-shadow:0 0 0 2px rgba(242,212,146,.65),0 0 16px rgba(56,182,255,.85);z-index:12}
+.wf-slot.shift-left{transform:translateX(calc(var(--drop-shift)*-1))}
+.wf-slot.shift-right{transform:translateX(var(--drop-shift))}
+.wf-slot.gap-before::before,.wf-slot.gap-after::after{content:"";position:absolute;top:0;bottom:0;width:3px;border-radius:2px;background:#38b6ff;box-shadow:0 0 10px #38b6ff;pointer-events:none;z-index:20}
+.wf-slot.gap-before::before{left:-1px}.wf-slot.gap-after::after{right:-1px}
+.add-slot-btn{border-style:dashed;border-color:rgba(134,179,82,.75);background:rgba(79,107,50,.26);color:#d7ee9f;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.add-slot-btn:hover{background:rgba(79,107,50,.45);border-color:#a7d36c}
+.add-slot-btn.gap-before{transform:translateX(calc(var(--drop-shift)*.65));border-color:#38b6ff;box-shadow:-3px 0 0 #38b6ff}
+.wf-overlay-txt{text-shadow:-1.5px -1.5px 0 #070b0c,1.5px -1.5px 0 #070b0c,-1.5px 1.5px 0 #070b0c,1.5px 1.5px 0 #070b0c,0 2px 3px rgba(0,0,0,.95)}
+textarea.auto-grow{field-sizing:content;resize:vertical;max-height:320px}
+.tab-btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:5px 12px 5px 5px;min-height:40px;border-radius:var(--r-md);border:var(--bw) solid #3c5355;background:#10191c;color:#d6e2dc;font-size:12px;font-weight:700;cursor:pointer;touch-action:manipulation;flex-shrink:0}
 .tab-btn:hover{color:#fff;border-color:#9c6f3b;background:#152226}
-.tab-btn .tab-icon{position:relative;width:40px;height:40px;margin:-8px 0 -8px -6px;border-radius:var(--r-sm);border:var(--b-w) solid #6e5332;background:#080e10;overflow:hidden;flex-shrink:0;box-shadow:0 3px 8px rgba(0,0,0,.85)}
-.tab-btn .tab-icon img{width:100%;height:100%;object-fit:cover;display:block}
-.tab-btn:hover .tab-icon{border-color:#d9b678}
-.tab-btn.active{background:linear-gradient(180deg,#153242 0%,#0f1c20 100%);border-color:#d9b678;color:#f2d492;box-shadow:0 0 12px rgba(27,125,184,.3)}
+.tab-btn.active{background:linear-gradient(180deg,#153242,#0f1c20);border-color:#d9b678;color:#f2d492;box-shadow:0 0 12px rgba(27,125,184,.28)}
+.tab-icon{position:relative;width:40px;height:40px;margin:-7px 0 -7px -5px;border-radius:var(--r-sm);border:var(--bw) solid #6e5332;background:#080e10;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 8px rgba(0,0,0,.85)}
+.tab-icon img{width:100%;height:100%;object-fit:cover;display:block}
 .tab-btn.active .tab-icon{border-color:#e3be76;box-shadow:0 0 10px rgba(27,125,184,.45),0 3px 6px rgba(0,0,0,.8)}
-.wf-btn{height:var(--ctrl-h);min-height:var(--ctrl-h);min-width:var(--ctrl-h);padding:0 11px;border-radius:var(--r-md);border:var(--b-w) solid transparent;font-size:12px;font-weight:700;letter-spacing:.015em;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;user-select:none;touch-action:manipulation;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.5);flex-shrink:0}
-.wf-btn i{font-size:13px;line-height:1}
-.wf-btn-icon{width:var(--ctrl-h);padding:0}
-.wf-btn:disabled{opacity:.55;pointer-events:none}
-.wf-btn.wf-key-readonly{opacity:1;pointer-events:none;background:#122026;border-color:#4b6e82;color:#bce5fc;box-shadow:none}
-.wf-add{background:rgba(79,107,50,.3);border-color:rgba(134,179,82,.75);color:#d7ee9f}
-.wf-add:hover{background:rgba(79,107,50,.48);border-color:#a7d36c;color:#f2fbe0}
-.wf-edit{background:rgba(156,111,59,.28);border-color:rgba(217,182,120,.75);color:#f2d699}
-.wf-edit:hover{background:rgba(156,111,59,.45);border-color:#e8c47c;color:#fff4d6}
-.wf-neutral{background:#142125;border-color:#445e61;color:#dce7e3}
-.wf-neutral:hover{background:#1d2f35;border-color:#8faeb0;color:#fff}
-.wf-io{background:rgba(27,125,184,.24);border-color:rgba(56,182,255,.65);color:#9ee0ff}
-.wf-io:hover{background:rgba(27,125,184,.4);border-color:#72ccff;color:#e8f7ff}
-.wf-danger{background:rgba(138,32,32,.36);border-color:rgba(248,113,113,.65);color:#fecaca}
-.wf-danger:hover{background:rgba(165,32,32,.56);border-color:#fca5a5;color:#fff}
-.move-group{display:inline-flex;align-items:stretch;gap:0;flex-shrink:0}
+.wf-btn{height:var(--ch);min-height:var(--ch);min-width:var(--ch);padding:0 10px;border-radius:var(--r-md);border:var(--bw) solid transparent;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;user-select:none;touch-action:manipulation;flex-shrink:0}
+.wf-btn-icon{width:var(--ch);padding:0}.wf-btn:disabled{opacity:.5;pointer-events:none}
+.wf-key-ro,#inspKeyBadge.wf-btn{opacity:1;background:rgba(27,125,184,.2);border:1px solid rgba(56,182,255,.55);color:#9ee0ff}
+.wf-key-ro{pointer-events:none}
+#inspKeyBadge.wf-btn:hover{background:rgba(27,125,184,.32);border-color:rgba(56,182,255,.8)}
+.wf-add{background:rgba(79,107,50,.3);border-color:rgba(134,179,82,.75);color:#d7ee9f}.wf-add:hover{background:rgba(79,107,50,.48);border-color:#a7d36c}
+.wf-edit{background:rgba(156,111,59,.28);border-color:rgba(217,182,120,.75);color:#f2d699}.wf-edit:hover{background:rgba(156,111,59,.45);border-color:#e8c47c}
+.wf-neutral{background:#142125;border-color:#445e61;color:#dce7e3}.wf-neutral:hover{background:#1d2f35;border-color:#8faeb0}
+.wf-io{background:rgba(27,125,184,.24);border-color:rgba(56,182,255,.65);color:#9ee0ff}.wf-io:hover{background:rgba(27,125,184,.4);border-color:#72ccff}
+.wf-danger{background:rgba(138,32,32,.36);border-color:rgba(248,113,113,.65);color:#fecaca}.wf-danger:hover{background:rgba(165,32,32,.56);border-color:#fca5a5}
+.move-group{display:inline-flex;align-items:stretch;flex-shrink:0}
 .move-group>.wf-btn,.move-group>.wf-check{border-radius:0}
-.move-group>:first-child{border-top-left-radius:var(--r-md);border-bottom-left-radius:var(--r-md)}
-.move-group>:last-child{border-top-right-radius:var(--r-md);border-bottom-right-radius:var(--r-md)}
-.move-group>*+*{margin-left:calc(var(--b-w) * -1)}
+.move-group>:first-child{border-radius:var(--r-md) 0 0 var(--r-md)}.move-group>:last-child{border-radius:0 var(--r-md) var(--r-md) 0}
+.move-group>*+*{margin-left:calc(var(--bw)*-1)}
 .move-group>.wf-btn:hover,.move-group>.wf-btn:focus-visible,.move-group>.wf-check:hover,.move-group>.wf-check:has(input:checked){position:relative;z-index:2}
-.wf-input{min-height:var(--ctrl-h);background:#091012;border:var(--b-w) solid #394e50;border-radius:var(--r-md);padding:7px 10px;font-size:12px;color:#e6ede8;outline:none}
-.wf-input::placeholder{color:#7f9694}
-.wf-input:hover{border-color:#537174}
+.wf-input{min-height:var(--ch);background:#091012;border:var(--bw) solid #394e50;border-radius:var(--r-md);padding:6px 10px;font-size:12px;color:#e6ede8;outline:none}
 .wf-input:focus{border-color:#d9b678;background:#0c1518}
 .wf-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#9bb0ac;display:block;margin-bottom:4px}
-.wf-badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:var(--r-sm);font-size:11px;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:700;background:rgba(27,125,184,.2);color:#9ee0ff;border:1px solid rgba(56,182,255,.55)}
-.wf-check{display:inline-flex;align-items:center;gap:8px;height:var(--ctrl-h);padding:0 10px;border-radius:var(--r-md);border:var(--b-w) solid #394e50;background:#0b1214;color:#b7c7c3;font-size:12px;font-weight:600;cursor:pointer;user-select:none;touch-action:manipulation;flex-shrink:0}
-.wf-check:hover{border-color:#9c6f3b;color:#eef3f0}
+.wf-badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:var(--r-sm);font-size:11px;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:700;background:rgba(27,125,184,.2);color:#9ee0ff;border:1px solid rgba(56,182,255,.55)}
+.wf-check{display:inline-flex;align-items:center;gap:7px;height:var(--ch);padding:0 9px;border-radius:var(--r-md);border:var(--bw) solid #394e50;background:#0b1214;color:#b7c7c3;font-size:12px;font-weight:600;cursor:pointer;user-select:none;touch-action:manipulation;flex-shrink:0}
 .wf-check input{position:absolute;opacity:0;width:1px;height:1px}
-.wf-check-box{width:18px;height:18px;flex-shrink:0;border-radius:var(--r-sm);border:var(--b-w) solid #6e5332;background:#070c0e;box-shadow:inset 0 1px 3px rgba(0,0,0,.85);display:inline-flex;align-items:center;justify-content:center}
-.wf-check-box::after{content:"";width:5px;height:9px;border-right:2px solid #38b6ff;border-bottom:2px solid #38b6ff;transform:rotate(42deg) scale(0);transform-origin:center;margin-bottom:1px}
+.wf-check-box{width:16px;height:16px;border-radius:var(--r-sm);border:var(--bw) solid #6e5332;background:#070c0e;display:inline-flex;align-items:center;justify-content:center}
+.wf-check-box::after{content:"";width:4px;height:8px;border-right:2px solid #38b6ff;border-bottom:2px solid #38b6ff;transform:rotate(42deg) scale(0);margin-bottom:1px}
 .wf-check:has(input:checked){background:rgba(27,125,184,.16);border-color:#d9b678;color:#f2d492}
-.wf-check:has(input:checked) .wf-check-box{border-color:#38b6ff;background:#0b1922;box-shadow:0 0 8px rgba(56,182,255,.35)}
+.wf-check:has(input:checked) .wf-check-box{border-color:#38b6ff;background:#0b1922}
 .wf-check:has(input:checked) .wf-check-box::after{transform:rotate(42deg) scale(1)}
-.wow-modal-card{width:min(94vw,1120px);max-width:min(94vw,1120px);max-height:90dvh;overflow-y:auto}
-.wow-modal-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:4px}
-.wow-modal-actions>.wf-btn{flex:1 1 auto}
-@media (max-width:1023px){#inspectorPanel{will-change:auto;transform:none!important}}
-::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:#0b1012}::-webkit-scrollbar-thumb{background:#5e472b;border-radius:1px}::-webkit-scrollbar-thumb:hover{background:#85653d}
-</style>
-</head>
-<body class="min-h-screen flex flex-col justify-between antialiased p-3 md:p-6">
-<div class="max-w-7xl w-full mx-auto flex-1 flex flex-col min-w-0">
-<header class="bg-[#121c1f]/95 border-[1.5px] border-[#6e5332] rounded-[3px] p-4 md:p-6 mb-5 shadow-xl min-w-0">
-<div class="border-b border-[#293a3c] pb-5 flex flex-wrap items-start justify-between gap-3">
-<h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-[#e3be76] tracking-tight leading-tight min-w-0 break-words">Barras de Acción para World of Warcraft <span id="tabLongName" class="block whitespace-pre-line text-base sm:text-lg md:text-xl font-semibold text-[#8ed0f5] tracking-normal mt-1">Sin pestañas</span></h1>
-<div id="globalCrudWrap" class="flex items-center gap-1.5 ml-auto">
-<button id="openExportBtn" type="button" title="Importar / Exportar configuración global" aria-label="Importar / Exportar configuración global" class="wf-btn wf-btn-icon wf-io"><i class="fa-solid fa-file-code"></i></button>
+.wf-modal-card{width:min(94vw,800px);max-height:90dvh;overflow-y:auto}
+.wf-modal-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.wf-modal-actions>.wf-btn{flex:1 1 auto;min-width:0;max-width:100%;white-space:normal;text-align:center;line-height:1.2}
+</style></head>
+<body class="min-h-dvh flex flex-col antialiased p-3 sm:p-4">
+<div class="w-full max-w-[800px] mx-auto flex-1 flex flex-col gap-3 min-w-0">
+<header class="bg-[#121c1f]/95 border-[1.5px] border-[#6e5332] rounded-[3px] p-3.5 sm:p-4 shadow-lg min-w-0">
+<div class="border-b border-[#293a3c] pb-3 flex flex-wrap items-start justify-between gap-2">
+<div class="min-w-0">
+<h1 class="text-lg sm:text-xl font-extrabold text-[#e3be76] tracking-tight leading-tight">Barras de Acción <span id="tabLongName" class="block whitespace-pre-line text-sm sm:text-base font-semibold text-[#8ed0f5] mt-0.5">Sin pestañas</span></h1>
+<p id="workspaceStats" class="text-[11px] font-mono text-[#9bb0ac] mt-1">0 barras · 0 slots · 0 macros/notas</p>
+</div>
+<div id="globalCrudWrap" class="flex items-center gap-1.5">
+<button id="openExportBtn" type="button" title="Importar / Exportar global" aria-label="Importar / Exportar global" class="wf-btn wf-btn-icon wf-io"><i class="fa-solid fa-file-code"></i></button>
 </div>
 </div>
-<div class="flex flex-col gap-3 pt-4 min-w-0">
-<div id="tabCrudRow" class="flex items-center justify-between gap-2 min-w-0">
-<div id="tabCrudActions" class="flex flex-wrap items-center gap-1.5 min-w-0">
-<button id="addTabBtn" type="button" class="wf-btn wf-add"><i class="fa-solid fa-plus"></i>Nueva pestaña</button>
+<div class="flex flex-col gap-2.5 pt-3 min-w-0">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div id="tabCrudActions" class="flex flex-wrap items-center gap-1.5">
+<button id="addTabBtn" type="button" class="wf-btn wf-add"><i class="fa-solid fa-plus"></i>Nueva</button>
 <div class="move-group" role="group" aria-label="Mover pestaña">
-<button id="moveTabLeftBtn" type="button" title="Mover pestaña a la izquierda" aria-label="Mover pestaña a la izquierda" class="wf-btn wf-btn-icon wf-neutral"><i class="fa-solid fa-chevron-left"></i></button>
-<button id="moveTabRightBtn" type="button" title="Mover pestaña a la derecha" aria-label="Mover pestaña a la derecha" class="wf-btn wf-btn-icon wf-neutral"><i class="fa-solid fa-chevron-right"></i></button>
+<button id="moveTabLeftBtn" type="button" title="Mover izquierda" aria-label="Mover izquierda" class="wf-btn wf-btn-icon wf-neutral"><i class="fa-solid fa-chevron-left"></i></button>
+<button id="moveTabRightBtn" type="button" title="Mover derecha" aria-label="Mover derecha" class="wf-btn wf-btn-icon wf-neutral"><i class="fa-solid fa-chevron-right"></i></button>
 </div>
-<button id="duplicateTabBtn" type="button" title="Duplicar pestaña" class="wf-btn wf-neutral"><i class="fa-regular fa-clone"></i>Duplicar pestaña</button>
-<button id="editTabBtn" type="button" title="Editar pestaña" class="wf-btn wf-edit"><i class="fa-solid fa-pen"></i>Editar pestaña</button>
-<button id="deleteTabBtn" type="button" title="Borrar pestaña" class="wf-btn wf-danger"><i class="fa-solid fa-trash"></i>Borrar pestaña</button>
+<button id="duplicateTabBtn" type="button" class="wf-btn wf-neutral"><i class="fa-regular fa-clone"></i>Duplicar</button>
+<button id="editTabBtn" type="button" class="wf-btn wf-edit"><i class="fa-solid fa-pen"></i>Editar</button>
+<button id="deleteTabBtn" type="button" class="wf-btn wf-danger"><i class="fa-solid fa-trash"></i>Borrar</button>
 </div>
 <button id="tabIoBtn" type="button" title="Importar / Exportar pestaña" aria-label="Importar / Exportar pestaña" class="wf-btn wf-btn-icon wf-io ml-auto"><i class="fa-solid fa-file-code"></i></button>
 </div>
-<nav id="tabsContainer" aria-label="Perfiles de barras de acción, clases, roles y macros" class="flex flex-wrap items-center gap-3.5"></nav>
-<div class="pt-3 mt-1 border-t border-[#293a3c] flex flex-col items-start gap-2 min-w-0 w-full">
-<div class="relative w-full max-w-[600px] flex items-center">
-<i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-[#7f9694] text-xs pointer-events-none"></i>
+<nav id="tabsContainer" aria-label="Perfiles de barras" class="flex flex-wrap items-center gap-3"></nav>
+<div class="pt-2.5 border-t border-[#293a3c] flex flex-col gap-2">
+<div class="relative w-full max-w-[540px] flex items-center">
+<i class="fa-solid fa-magnifying-glass absolute left-3 text-[#7f9694] text-xs pointer-events-none"></i>
 <input type="text" id="searchInput" placeholder="Buscar habilidad, macro, etiqueta o keybind..." class="wf-input w-full pl-8 pr-16">
-<span id="searchCount" class="wf-badge hidden absolute right-10 top-1/2 -translate-y-1/2 pointer-events-none">0</span>
-<button id="clearSearchBtn" type="button" title="Limpiar búsqueda" aria-label="Limpiar búsqueda" class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-[2px] text-[#9bb0ac] hover:text-white hover:bg-[#1a282c] flex items-center justify-center text-xs cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+<span id="searchCount" class="wf-badge hidden absolute right-9 pointer-events-none">0</span>
+<button id="clearSearchBtn" type="button" title="Limpiar búsqueda" aria-label="Limpiar búsqueda" class="hidden absolute right-1.5 w-7 h-7 rounded-[2px] text-[#9bb0ac] hover:text-white hover:bg-[#1a282c] flex items-center justify-center text-xs cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
 </div>
-<div id="visFilters" class="resp-scroll-x gap-1.5 w-full"></div>
+<div id="visFilters" class="flex flex-wrap items-center gap-1.5"></div>
 </div>
 </div>
 </header>
 
-<main id="mainWorkspace" class="w-full flex-1 flex flex-col lg:flex-row lg:items-start gap-6 min-w-0">
-<section id="barsSection" aria-label="Editor de barras de acción" class="flex-1 flex flex-col gap-3.5 min-w-0">
+<main id="mainWorkspace" class="w-full flex-1 flex flex-col gap-3 min-w-0">
+<section id="barsSection" aria-label="Editor de barras de acción" class="flex-1 flex flex-col gap-2.5 min-w-0">
 <div id="barsContainer" class="flex flex-col gap-2 min-w-0"></div>
-<div id="bottomAddBarWrap" class="hidden pt-1"></div>
+<div id="bottomAddBarWrap" class="hidden"></div>
 </section>
+</main>
+</div>
 
-<aside id="inspectorHome" aria-label="Inspector de keybind y macro" class="w-full lg:w-96 flex-shrink-0 flex flex-col gap-4 min-w-0">
-<div id="inspectorPanel" class="wow-surface p-5 flex flex-col gap-4 lg:sticky lg:top-6 lg:will-change-transform">
-<div id="inspectorCrudBar" class="bg-[#0b1214]/90 -mx-5 -mt-5 px-4 py-3 border-b border-[#85653d] flex flex-wrap items-center justify-between gap-1.5">
+<div id="inspectorTemplateHolder" class="hidden">
+<section id="inspectorPanel" aria-label="Inspector de slot" class="wf-surface p-4 flex flex-col gap-3">
+<div id="inspectorCrudBar" class="bg-[#0b1214] -mx-4 -mt-4 px-3 py-2.5 border-b border-[#85653d] flex flex-wrap items-center justify-between gap-1.5">
 <div id="inspectorSlotCrudGroup" class="flex items-center gap-1.5">
 <button id="createSlotBtn" type="button" title="Crear slot" aria-label="Crear slot" class="wf-btn wf-btn-icon wf-add"><i class="fa-solid fa-plus"></i></button>
 <div class="move-group" role="group" aria-label="Mover slot">
-<button id="moveSlotLeftBtn" type="button" title="Mover habilidad a la izquierda" aria-label="Mover habilidad a la izquierda" class="wf-btn wf-btn-icon wf-neutral"><i class="fa-solid fa-chevron-left"></i></button>
-<label class="wf-check gap-1.5 px-2" title="Incluir keybind al mover el slot">
-<input id="moveSlotWithKeyCheck" type="checkbox">
-<span class="wf-check-box" aria-hidden="true"></span>
-<i class="fa-solid fa-keyboard text-xs"></i>
+<button id="moveSlotLeftBtn" type="button" title="Mover izquierda" aria-label="Mover izquierda" class="wf-btn wf-btn-icon wf-neutral"><i class="fa-solid fa-chevron-left"></i></button>
+<label class="wf-check gap-1.5 px-2" title="Incluir keybind al mover">
+<input id="moveSlotWithKeyCheck" type="checkbox"><span class="wf-check-box" aria-hidden="true"></span><i class="fa-solid fa-keyboard text-xs"></i>
 </label>
-<button id="moveSlotRightBtn" type="button" title="Mover habilidad a la derecha" aria-label="Mover habilidad a la derecha" class="wf-btn wf-btn-icon wf-neutral"><i class="fa-solid fa-chevron-right"></i></button>
+<button id="moveSlotRightBtn" type="button" title="Mover derecha" aria-label="Mover derecha" class="wf-btn wf-btn-icon wf-neutral"><i class="fa-solid fa-chevron-right"></i></button>
 </div>
 <button id="duplicateSlotBtn" type="button" title="Duplicar slot" aria-label="Duplicar slot" class="wf-btn wf-btn-icon wf-neutral"><i class="fa-regular fa-clone"></i></button>
 <button id="deleteSlotBtn" type="button" title="Eliminar slot" aria-label="Eliminar slot" class="wf-btn wf-btn-icon wf-danger"><i class="fa-solid fa-trash"></i></button>
 </div>
-<div class="flex items-center gap-1.5 ml-auto">
-<button id="slotIoBtn" type="button" title="Importar / Exportar slot" aria-label="Importar / Exportar slot" class="wf-btn wf-btn-icon wf-io"><i class="fa-solid fa-file-code"></i></button>
+<button id="slotIoBtn" type="button" title="Importar / Exportar slot" aria-label="Importar / Exportar slot" class="wf-btn wf-btn-icon wf-io ml-auto"><i class="fa-solid fa-file-code"></i></button>
 </div>
-</div>
-
-<div id="inspectorHeader" class="border-b border-[#293a3c] pb-3.5 flex flex-col gap-2">
+<div id="inspectorHeader" class="border-b border-[#293a3c] pb-3 flex flex-col gap-2">
 <div class="flex items-start gap-3">
-<button id="inspIconBtn" type="button" title="Clic para editar nombre del icono" class="relative w-[72px] h-[72px] rounded-[2px] border-[1.5px] border-[#d9b678]/85 hover:border-[#f2d492] disabled:pointer-events-none overflow-hidden flex-shrink-0 shadow-lg bg-[#0d1619] cursor-pointer group focus:outline-none">
+<button id="inspIconBtn" type="button" title="Editar icono" class="relative w-[64px] h-[64px] rounded-[2px] border-[1.5px] border-[#d9b678]/85 hover:border-[#f2d492] overflow-hidden flex-shrink-0 bg-[#0d1619] cursor-pointer group">
 <img id="inspIcon" alt="" class="w-full h-full object-cover">
 <span id="inspIconOverlay" class="opacity-0 group-hover:opacity-100 absolute inset-x-0 bottom-0 bg-[#070c0e]/90 text-[10px] font-mono text-[#e3be76] py-0.5 text-center">Icono</span>
 </button>
 <div class="flex-1 min-w-0 flex flex-col gap-1.5">
 <div class="flex items-center gap-1.5 min-w-0">
-<button id="inspKeyBadge" type="button" title="Clic para editar keybind" class="wf-btn wf-io font-mono px-2.5 flex-shrink-0">—</button>
-<input type="text" id="inspKeyInput" aria-label="Keybind (Tecla)" placeholder="Q, sMwU" maxlength="10" class="wf-input hidden w-20 font-mono font-bold text-[#f2d492] flex-shrink-0">
-<input type="text" id="inspTitle" aria-label="Habilidad / Acción" placeholder="Nombre de habilidad o acción" class="wf-input hidden min-w-0 flex-1 font-bold text-white">
+<button id="inspKeyBadge" type="button" title="Editar keybind" class="wf-btn wf-badge px-2.5 flex-shrink-0">—</button>
+<input type="text" id="inspKeyInput" aria-label="Keybind" placeholder="Q, sMwU" maxlength="10" class="wf-input hidden w-24 font-mono font-bold text-[#f2d492]">
+<input type="text" id="inspTitle" aria-label="Habilidad" placeholder="Nombre de habilidad o acción" class="wf-input hidden min-w-0 flex-1 font-bold text-white">
 <span id="inspTitleReadonly" class="hidden min-w-0 flex-1 font-bold text-sm text-[#f2f6f4] truncate"></span>
 </div>
-<input type="text" id="inspTag" aria-label="Etiqueta / Leyenda" placeholder="Sin Etiqueta" class="wf-input hidden w-full text-[#e3be76]">
+<input type="text" id="inspTag" aria-label="Etiqueta" placeholder="Sin etiqueta" class="wf-input hidden w-full text-[#e3be76]">
 <span id="inspTagReadonly" class="hidden w-full text-xs font-semibold text-[#e3be76] truncate"></span>
-<p id="inspBarName" class="text-xs text-[#b5c7c3] leading-tight break-words">Sin pestaña</p>
+<p id="inspBarName" class="text-xs text-[#b5c7c3] truncate"></p>
 </div>
 </div>
-
-<div id="iconPopover" class="hidden bg-[#091012]/95 border-[1.5px] border-[#85653d] rounded-[3px] p-2.5 flex flex-col gap-1.5 shadow-xl">
+<div id="iconPopover" class="hidden bg-[#091012] border-[1.5px] border-[#85653d] rounded-[3px] p-2.5 flex flex-col gap-1.5">
 <div class="flex items-center justify-between gap-2">
 <label for="inspIconInput" class="wf-label mb-0 text-[#e3be76]">Icono (nombre)</label>
-<a href="https://www.wowhead.com/icons" target="_blank" rel="noopener noreferrer" class="text-xs text-[#8ed0f5] hover:text-[#c4e8fc] underline underline-offset-2">Buscar Iconos</a>
+<a href="https://www.wowhead.com/icons" target="_blank" rel="noopener noreferrer" class="text-xs text-[#8ed0f5] hover:underline">Wowhead Icons</a>
 </div>
 <input type="text" id="inspIconInput" placeholder="ej: spell_shadow_lifedrain" class="wf-input w-full font-mono">
 </div>
 </div>
-
-<div id="inspectorFields" class="flex flex-col gap-4 hidden">
-<div>
-<div class="flex items-center justify-between mb-1.5">
+<div id="inspectorFields" class="hidden flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
 <label for="editMacro" class="wf-label mb-0 text-[#e3be76]">Macro / Nota</label>
 <button id="copyMacroBtn" type="button" class="text-xs text-[#8ed0f5] hover:text-[#c4e8fc]"><i class="fa-regular fa-copy"></i> Copiar</button>
 </div>
-<textarea id="editMacro" rows="6" placeholder="#showtooltip&#10;/cast ..." class="wf-input auto-grow w-full bg-[#070c0e] border-[#6e5332]/75 font-mono text-[#d4eda8]"></textarea>
+<textarea id="editMacro" rows="5" placeholder="#showtooltip&#10;/cast ..." class="wf-input auto-grow w-full bg-[#070c0e] border-[#6e5332]/75 font-mono text-[#d4eda8]"></textarea>
+</div>
+</section>
+</div>
+
+<div id="tabModal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-3">
+<div class="wf-surface wf-modal-card p-5 flex flex-col gap-3.5">
+<div class="flex items-center justify-between border-b border-[#293a3c] pb-2.5"><h3 id="tabModalTitleText" class="text-lg font-bold text-[#f2d492]">Configurar Pestaña</h3><button data-close="tabModal" type="button" class="wf-btn wf-btn-icon wf-neutral"><i class="fa-solid fa-xmark"></i></button></div>
+<div><label for="tabNameInput" class="wf-label">Nombre corto</label><input type="text" id="tabNameInput" class="wf-input w-full text-white"></div>
+<div><label for="tabLongNameInput" class="wf-label">Nombre largo / Descripción</label><textarea id="tabLongNameInput" rows="2" class="wf-input auto-grow w-full text-[#e3be76]"></textarea></div>
+<div><label for="tabIconInput" class="wf-label">Icono (nombre o URL)</label><input type="text" id="tabIconInput" class="wf-input w-full font-mono text-[#cad6d2]"></div>
+<div class="wf-modal-actions border-t border-[#293a3c] pt-3"><button data-close="tabModal" type="button" class="wf-btn wf-neutral">Cancelar</button><button id="saveTabModalBtn" type="button" class="wf-btn wf-edit">Guardar</button></div>
 </div>
 </div>
 
-<div id="inspectorEmpty" class="text-center py-4 text-xs text-[#b5c7c3] flex flex-col items-center gap-2">
-<p id="inspectorEmptyMsg">No hay ningún slot seleccionado.</p>
+<div id="barModal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-3">
+<div class="wf-surface wf-modal-card p-5 flex flex-col gap-3.5">
+<div class="flex items-center justify-between border-b border-[#293a3c] pb-2.5"><h3 id="barModalTitleText" class="text-lg font-bold text-[#f2d492]">Configurar Barra</h3><button data-close="barModal" type="button" class="wf-btn wf-btn-icon wf-neutral"><i class="fa-solid fa-xmark"></i></button></div>
+<div><label for="barTitleInput" class="wf-label">Título / Nota</label><textarea id="barTitleInput" rows="2" class="wf-input auto-grow w-full text-white"></textarea></div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div><label for="barBadgeInput" class="wf-label">Insignia</label><input type="text" id="barBadgeInput" class="wf-input w-full font-mono text-[#8ed0f5]"></div>
+<div><label for="barSubtitleInput" class="wf-label">Subtítulo</label><input type="text" id="barSubtitleInput" class="wf-input w-full"></div>
 </div>
-</div>
-</aside>
-</main>
-</div>
-
-<div id="tabModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-6">
-<div class="wow-surface wow-modal-card p-5 sm:p-7 flex flex-col gap-4">
-<div class="flex items-center justify-between border-b border-[#293a3c] pb-3"><h3 class="text-lg sm:text-xl font-bold text-[#f2d492] flex items-center gap-2"><i class="fa-solid fa-layer-group text-[#38b6ff]"></i><span id="tabModalTitleText">Configurar Pestaña</span></h3><button id="closeTabModalBtn" type="button" class="wf-btn wf-btn-icon wf-neutral text-[#9bb0ac]"><i class="fa-solid fa-xmark"></i></button></div>
-<div class="flex flex-col gap-3.5">
-<div><label for="tabNameInput" class="wf-label">Nombre corto</label><input type="text" id="tabNameInput" placeholder="ej: Mago Fuego" class="wf-input w-full text-white"></div>
-<div><label for="tabLongNameInput" class="wf-label">Nombre Largo / Descripción</label><textarea id="tabLongNameInput" rows="3" placeholder="ej: MAGO FUEGO — BARRAS Y MACROS" class="wf-input auto-grow w-full text-[#e3be76]"></textarea></div>
-<div><label for="tabIconInput" class="wf-label">Icono (nombre o URL)</label><input type="text" id="tabIconInput" placeholder="ej: classicon_mage" class="wf-input w-full font-mono text-[#cad6d2]"></div>
-</div>
-<div class="wow-modal-actions border-t border-[#293a3c] pt-3"><button id="cancelTabModalBtn" type="button" class="wf-btn wf-neutral">Cancelar</button><button id="saveTabModalBtn" type="button" class="wf-btn wf-edit">Guardar pestaña</button></div>
+<div class="wf-modal-actions border-t border-[#293a3c] pt-3"><button data-close="barModal" type="button" class="wf-btn wf-neutral">Cancelar</button><button id="saveBarModalBtn" type="button" class="wf-btn wf-edit">Guardar</button></div>
 </div>
 </div>
 
-<div id="barModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-6">
-<div class="wow-surface wow-modal-card p-5 sm:p-7 flex flex-col gap-4">
-<div class="flex items-center justify-between border-b border-[#293a3c] pb-3"><h3 class="text-lg sm:text-xl font-bold text-[#f2d492] flex items-center gap-2"><i class="fa-solid fa-bars-staggered text-[#38b6ff]"></i><span id="barModalTitleText">Configurar Barra</span></h3><button id="closeBarModalBtn" type="button" class="wf-btn wf-btn-icon wf-neutral text-[#9bb0ac]"><i class="fa-solid fa-xmark"></i></button></div>
-<div class="flex flex-col gap-3.5">
-<div><label for="barTitleInput" class="wf-label">Título / Nota</label><textarea id="barTitleInput" rows="3" placeholder="Vacío para ahorrar espacio" class="wf-input auto-grow w-full text-white"></textarea></div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-<div><label for="barBadgeInput" class="wf-label">Insignia / Badge</label><input type="text" id="barBadgeInput" placeholder="ej: Forma de Oso" class="wf-input w-full font-mono text-[#8ed0f5]"></div>
-<div><label for="barSubtitleInput" class="wf-label">Subtítulo / Nota</label><input type="text" id="barSubtitleInput" placeholder="ej: Barra principal" class="wf-input w-full"></div>
-</div>
-</div>
-<div class="wow-modal-actions border-t border-[#293a3c] pt-3"><button id="cancelBarModalBtn" type="button" class="wf-btn wf-neutral">Cancelar</button><button id="saveBarModalBtn" type="button" class="wf-btn wf-edit">Guardar barra</button></div>
-</div>
-</div>
-
-<div id="exportModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-6">
-<div class="wow-surface wow-modal-card p-5 sm:p-7 flex flex-col gap-4">
-<div class="flex items-center justify-between border-b border-[#293a3c] pb-3"><h3 class="text-lg sm:text-xl font-bold text-[#f2d492] flex items-center gap-2"><i class="fa-solid fa-scroll text-[#38b6ff]"></i><span id="exportModalTitle">Importar / Exportar Configuración (.JSON)</span></h3><button id="closeExportBtn" type="button" class="wf-btn wf-btn-icon wf-neutral text-[#9bb0ac]"><i class="fa-solid fa-xmark"></i></button></div>
-<p id="exportModalDesc" class="text-xs sm:text-sm text-[#cad6d2] leading-relaxed">Descarga wow-action-bars.json para guardar tu configuración o pega/sube un JSON para aplicarlo al instante.</p>
+<div id="exportModal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-3">
+<div class="wf-surface wf-modal-card p-5 flex flex-col gap-3.5">
+<div class="flex items-center justify-between border-b border-[#293a3c] pb-2.5"><h3 id="exportModalTitle" class="text-lg font-bold text-[#f2d492]">Importar / Exportar (.JSON)</h3><button data-close="exportModal" type="button" class="wf-btn wf-btn-icon wf-neutral"><i class="fa-solid fa-xmark"></i></button></div>
+<p id="exportModalDesc" class="text-xs sm:text-sm text-[#cad6d2]"></p>
 <input type="file" id="jsonFileInput" accept=".json,application/json" class="hidden">
-<textarea id="exportTextarea" rows="13" class="wf-input w-full bg-[#070c0e] font-mono text-[#c2e096]"></textarea>
-<div class="wow-modal-actions">
+<textarea id="exportTextarea" rows="12" class="wf-input w-full bg-[#070c0e] font-mono text-[#c2e096]"></textarea>
+<div class="wf-modal-actions border-t border-[#293a3c] pt-3">
 <button id="uploadJsonBtn" type="button" class="wf-btn wf-io"><i class="fa-solid fa-upload"></i>Subir .JSON</button>
-<button id="applyJsonBtn" type="button" class="wf-btn wf-add"><i class="fa-solid fa-file-import"></i>Aplicar texto</button>
-<button id="copyExportBtn" type="button" class="wf-btn wf-neutral"><i class="fa-regular fa-copy"></i>Copiar texto</button>
-<button id="downloadJsonBtn" type="button" class="wf-btn wf-edit"><i class="fa-solid fa-download"></i><span id="downloadJsonLabel">Descargar wow-action-bars.json</span></button>
+<button id="applyJsonBtn" type="button" class="wf-btn wf-add"><i class="fa-solid fa-file-import"></i>Aplicar</button>
+<button id="copyExportBtn" type="button" class="wf-btn wf-neutral"><i class="fa-regular fa-copy"></i>Copiar</button>
+<button id="downloadJsonBtn" type="button" class="wf-btn wf-edit"><i class="fa-solid fa-download"></i><span id="downloadJsonLabel" class="min-w-0 truncate">Descargar</span></button>
 </div>
 </div>
 </div>
 
-<div id="toast" class="fixed bottom-5 right-5 z-50 hidden pointer-events-none"><div class="wow-surface border-[#d9b678]/70 text-[#f2d492] px-4 py-2.5 text-xs font-medium flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#9ec46d]"></i><span id="toastMsg">Acción completada</span></div></div>
+<div id="toast" class="fixed bottom-4 right-4 z-50 hidden pointer-events-none"><div class="wf-surface border-[#d9b678]/70 text-[#f2d492] px-3.5 py-2 text-xs font-medium flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#9ec46d]"></i><span id="toastMsg"></span></div></div>
 
 <script>
 const BASE_TITLE='Barras de Acción para World of Warcraft',JSON_FILE='./wow-action-bars.json',REMOTE_JSON_URL='https://gist.githubusercontent.com/JLCareglio/409587728958c8ebd32e34710091568d/raw/wow-action-bars.json',STORAGE_KEY='wow_action_bars',FILTER_KEY='wow_filters';
-const KEY_SEQ=['1','2','3','4','5','6','7','8','9','0','-','='];
-const MODALS=['tabModal','barModal','exportModal'],SLOT_KEYS=['name','tag','icon','macro'],INSP_INPUT_IDS=['inspTitle','inspTag','editMacro','inspKeyInput','inspIconInput'];
-const VIS_DEFS=[['tags','Etiquetas'],['keys','Atajos'],['titles','Titulos'],['subtitles','Subtitulos'],['badges','Insignias'],['lineWrap','Soft Wrap'],['editMode','Modo Edición']];
+const KEY_SEQ=['1','2','3','4','5','6','7','8','9','0','-','='],MODALS=['tabModal','barModal','exportModal'],SLOT_KEYS=['name','tag','icon','macro'];
+const VIS_DEFS=[['tags','Etiquetas'],['keys','Atajos'],['titles','Títulos'],['subtitles','Subtítulos'],['badges','Insignias'],['lineWrap','Soft Wrap'],['editMode','Edición']];
 let visFilters={...Object.fromEntries(VIS_DEFS.map(([k])=>[k,true])),lineWrap:false,editMode:true};
 try{Object.assign(visFilters,JSON.parse(localStorage.getItem(FILTER_KEY)||'{}'))}catch{}
-const isEditMode=()=>Boolean(visFilters.editMode);
-let tabsData=[],activeTab=-1,barsData=[],selectedBar=-1,selectedSlot=-1,editTabIdx=null,editBarIdx=null,dragSrc=null,toastTimer,scrollRaf=0;
-let editingKey=false,iconPopoverOpen=false,skipKeyBlurSave=false,ioScope='global',pendingScrollSlot=null,pendingScrollBar=null,moveWithKey=false,scrollAnchor=null;
-const $=id=>document.getElementById(id),setHidden=(id,hide)=>$(id)?.classList.toggle('hidden',Boolean(hide));
-const iconUrl=name=>{const c=(name||'').trim();return!c?'':c.startsWith('http')?c:`https://wow.zamimg.com/images/wow/icons/large/${c.toLowerCase()}.jpg`};
+const isEdit=()=>Boolean(visFilters.editMode);
+let tabsData=[],activeTab=-1,barsData=[],selectedBar=-1,selectedSlot=-1,editTabIdx=null,editBarIdx=null,dragSrc=null,dropPlan=null,toastTimer;
+let editingKey=false,iconPopoverOpen=false,skipKeyBlur=false,ioScope='global',moveWithKey=false,scrollAnchor=null,pendingScrollBar=null,pendingScrollSlot=null;
+const $=id=>document.getElementById(id),hide=(id,v)=>$(id)?.classList.toggle('hidden',Boolean(v));
+const safeUrl=u=>{const c=(u||'').trim();if(!c)return'';if(/^https?:\/\//i.test(c))return c;return/^[a-z0-9_-]+$/i.test(c)?`https://wow.zamimg.com/images/wow/icons/large/${c.toLowerCase()}.jpg`:''};
 const tabHeading=t=>t?.longName||t?.name||'Sin pestañas',barHeading=(b,i)=>b?.title||b?.badge||`Barra ${i+1}`;
-const hasActiveTab=()=>activeTab>=0&&Boolean(tabsData[activeTab]),hasSelectedBar=()=>selectedBar>=0&&Boolean(barsData[selectedBar]);
-const currentSlot=()=>selectedSlot>=0?barsData[selectedBar]?.slots?.[selectedSlot]:undefined;
+const hasTab=()=>activeTab>=0&&Boolean(tabsData[activeTab]),hasBar=()=>selectedBar>=0&&Boolean(barsData[selectedBar]);
+const curSlot=()=>selectedSlot>=0?barsData[selectedBar]?.slots?.[selectedSlot]:undefined;
 const toggleModal=(id,show)=>{const m=$(id);if(!m)return;m.classList.toggle('hidden',!show);m.classList.toggle('flex',show)};
-const closeAllModals=()=>MODALS.forEach(m=>toggleModal(m,false));
-const newSlot=(key,name='')=>({key,name,tag:'',icon:'',macro:''});
+const closeModals=()=>MODALS.forEach(m=>toggleModal(m,false));
 const slug=s=>String(s||'').trim().toLowerCase().replace(/[^a-z0-9-_]+/g,'-').replace(/^-+|-+$/g,'')||'item';
-const removeAt=(arr,idx)=>{if(idx>=0&&idx<arr.length)arr.splice(idx,1)};
-const moveItem=(arr,from,delta)=>{const to=from+delta;if(from<0||to<0||to>=arr.length)return false;const[m]=arr.splice(from,1);arr.splice(to,0,m);return true};
-const cloneAt=(arr,idx)=>idx>=0&&idx<arr.length?(arr.splice(idx+1,0,structuredClone(arr[idx])),idx+1):-1;
-const clearBarSelection=()=>{if(selectedBar!==-1||selectedSlot!==-1){selectedBar=selectedSlot=-1;refreshSelectionUi()}};
+const swapPayload=(a,b)=>{for(const k of SLOT_KEYS)[a[k],b[k]]=[b[k]||'',a[k]||'']};
+const moveArr=(arr,i,d)=>{const t=i+d;if(i<0||t<0||t>=arr.length)return false;const[m]=arr.splice(i,1);arr.splice(t,0,m);return true};
+const cloneArr=(arr,i)=>i>=0&&i<arr.length?(arr.splice(i+1,0,structuredClone(arr[i])),i+1):-1;
 const pointerY=e=>e?.clientY>0?e.clientY:null;
-const swapSlotPayload=(a,b)=>{for(const k of SLOT_KEYS)[a[k],b[k]]=[b[k]||'',a[k]||'']};
-const parkInspector=()=>{$('inspectorHome')?.append($('inspectorPanel'))};
-function placeInspectorMobile(){
-  const panel=$('inspectorPanel'),home=$('inspectorHome');if(!panel||!home)return;
-  document.querySelectorAll('#barsContainer .wow-bar-group.has-mobile-inspector').forEach(g=>g.classList.remove('has-mobile-inspector'));
-  const barGroup=window.innerWidth<1024&&selectedBar>=0&&selectedSlot>=0?$('barsContainer')?.querySelector(`[data-bar-idx="${selectedBar}"]`):null;
-  if(barGroup){barGroup.classList.add('has-mobile-inspector');if(panel.parentElement!==barGroup)barGroup.append(panel)}
-  else if(panel.parentElement!==home)home.append(panel);
-  if(window.innerWidth<1024)panel.style.transform='';
+const toast=msg=>{const t=$('toast');$('toastMsg').textContent=msg;t.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add('hidden'),2000)};
+
+function findAnchorEl(a){
+  const root=$('barsContainer');if(!root||!a)return null;
+  if(a.kind==='slot')return root.querySelector(`[data-bar-idx="${a.bIdx}"] .wf-slots-row`)?.children?.[a.sIdx]||null;
+  if(a.kind==='bar')return root.querySelector(`[data-bar-idx="${a.bIdx}"] .wf-bar-frame`)||root.querySelector(`[data-bar-idx="${a.bIdx}"]`)||null;
+  return a.kind==='btn'&&a.btnId?$(a.btnId):null;
 }
-function makeAccessibleSelectable(el,label){
-  el.setAttribute('role','button');el.setAttribute('tabindex','0');el.setAttribute('aria-label',label);
-  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}});
+function captureScroll(el=null,clientY=null,kind='auto',meta={}){
+  const target=el||findAnchorEl(scrollAnchor);
+  if(!target){if(typeof clientY==='number')scrollAnchor={kind:'pointer',clientY,docY:window.scrollY+clientY,...meta};return}
+  scrollAnchor={kind:kind==='auto'?(target.classList?.contains('wf-slot')?'slot':'bar'):kind,el:target,top:target.getBoundingClientRect().top,clientY:typeof clientY==='number'?clientY:null,docY:typeof clientY==='number'?window.scrollY+clientY:null,...meta};
 }
-function findElementForAnchor(anchor){
-  const root=$('barsContainer');if(!root||!anchor)return null;
-  if(anchor.kind==='slot')return root.querySelector(`[data-bar-idx="${anchor.bIdx}"] .wow-slots-row`)?.children?.[anchor.sIdx]||null;
-  if(anchor.kind==='bar')return root.querySelector(`[data-bar-idx="${anchor.bIdx}"] .wow-bar-frame`)||root.querySelector(`[data-bar-idx="${anchor.bIdx}"]`)||null;
-  return anchor.kind==='btn'&&anchor.btnId?$(anchor.btnId):null;
-}
-function captureScrollAnchor(targetEl=null,pointerClientY=null,kind='auto',meta={}){
-  const el=targetEl||findElementForAnchor(scrollAnchor);
-  if(!el){if(typeof pointerClientY==='number')scrollAnchor={kind:'pointer',pointerClientY,docY:window.scrollY+pointerClientY,...meta};return}
-  const rect=el.getBoundingClientRect();
-  scrollAnchor={kind:kind==='auto'?(el.classList?.contains('wow-slot')?'slot':el.closest?.('.wow-bar-frame')?'bar':'el'):kind,el,top:rect.top,pointerClientY:typeof pointerClientY==='number'?pointerClientY:null,docY:typeof pointerClientY==='number'?window.scrollY+pointerClientY:null,...meta};
-}
-function applyScrollCompensation(){
+function applyScroll(){
   if(!scrollAnchor)return;
-  const anchor=scrollAnchor;scrollAnchor=null;
-  const el=anchor.el?.isConnected?anchor.el:findElementForAnchor(anchor);
-  let deltaY=0;
-  if(el)deltaY=el.getBoundingClientRect().top-anchor.top;
-  else if(typeof anchor.pointerClientY==='number'&&typeof anchor.docY==='number')deltaY=(window.scrollY+anchor.pointerClientY)-anchor.docY;
-  if(Math.abs(deltaY)>=0.5)window.scrollBy({top:Math.round(deltaY),behavior:'instant'});
-  syncInspectorScroll();
+  const a=scrollAnchor;scrollAnchor=null;
+  const el=a.el?.isConnected?a.el:findAnchorEl(a);
+  const dy=el?el.getBoundingClientRect().top-a.top:(typeof a.clientY==='number'&&typeof a.docY==='number'?(window.scrollY+a.clientY)-a.docY:0);
+  if(Math.abs(dy)>=0.5)window.scrollBy({top:Math.round(dy),behavior:'instant'});
 }
-function canMoveAbility(delta){
-  if(!isEditMode()||!hasSelectedBar()||selectedSlot<0)return false;
-  const curSlots=barsData[selectedBar]?.slots||[];if(!curSlots[selectedSlot])return false;
-  if(delta<0){if(selectedSlot>0)return true;for(let i=selectedBar-1;i>=0;i--)if(barsData[i]?.slots?.length)return true;return false}
-  if(selectedSlot<curSlots.length-1)return true;for(let i=selectedBar+1;i<barsData.length;i++)if(barsData[i]?.slots?.length)return true;return false;
+function parkInspector(){const p=$('inspectorPanel'),h=$('inspectorTemplateHolder');document.querySelectorAll('#barsContainer .wf-bar-group.has-dock').forEach(g=>g.classList.remove('has-dock'));if(p&&h&&p.parentElement!==h)h.append(p)}
+function dockInspector(bIdx){const p=$('inspectorPanel'),h=$('inspectorTemplateHolder');if(!p||!h||bIdx<0||selectedSlot<0||!barsData[bIdx]?.slots?.[selectedSlot])return parkInspector();const g=$('barsContainer')?.querySelector(`[data-bar-idx="${bIdx}"]`);if(!g)return parkInspector();document.querySelectorAll('#barsContainer .wf-bar-group.has-dock').forEach(x=>x.classList.toggle('has-dock',x===g));if(p.parentElement!==g)g.append(p)}
+function clearSelection(){if(selectedBar===-1&&selectedSlot===-1)return;selectedBar=selectedSlot=-1;editingKey=iconPopoverOpen=false;renderAll()}
+
+function canMoveAbility(d){
+  if(!isEdit()||!hasBar()||selectedSlot<0||!barsData[selectedBar]?.slots?.[selectedSlot])return false;
+  if(d<0){if(selectedSlot>0)return true;for(let i=selectedBar-1;i>=0;i--)if(barsData[i]?.slots?.length)return true;return false}
+  if(selectedSlot<barsData[selectedBar].slots.length-1)return true;
+  for(let i=selectedBar+1;i<barsData.length;i++)if(barsData[i]?.slots?.length)return true;
+  return false;
 }
-function findNeighborBar(startIdx,step){for(let i=startIdx+step;i>=0&&i<barsData.length;i+=step){barsData[i].slots??=[];if(barsData[i].slots.length)return i}return -1}
-function moveAbilityAcrossBars(delta,btnEl=null){
-  if(!canMoveAbility(delta))return;
-  if(btnEl)captureScrollAnchor(btnEl,null,'btn',{btnId:btnEl.id||null});
-  const curSlots=barsData[selectedBar].slots,prev=delta<0;
-  if(prev?selectedSlot>0:selectedSlot<curSlots.length-1){
-    const targetIdx=selectedSlot+delta;
-    if(moveWithKey)[curSlots[selectedSlot],curSlots[targetIdx]]=[curSlots[targetIdx],curSlots[selectedSlot]];
-    else swapSlotPayload(curSlots[selectedSlot],curSlots[targetIdx]);
-    selectedSlot=targetIdx;
+function moveAbility(d,btn=null){
+  if(!canMoveAbility(d))return;
+  if(btn)captureScroll(btn,null,'btn',{btnId:btn.id||null});
+  const slots=barsData[selectedBar].slots,prev=d<0;
+  if(prev?selectedSlot>0:selectedSlot<slots.length-1){
+    const t=selectedSlot+d;
+    if(moveWithKey)[slots[selectedSlot],slots[t]]=[slots[t],slots[selectedSlot]];else swapPayload(slots[selectedSlot],slots[t]);
+    selectedSlot=t;
   }else{
-    const nbIdx=findNeighborBar(selectedBar,delta);if(nbIdx<0)return;
-    const nbSlots=barsData[nbIdx].slots;
-    if(moveWithKey){const[moved]=curSlots.splice(selectedSlot,1);if(prev){nbSlots.push(moved);selectedSlot=nbSlots.length-1}else{nbSlots.unshift(moved);selectedSlot=0}}
-    else{const edgeIdx=prev?nbSlots.length-1:0;swapSlotPayload(curSlots[selectedSlot],nbSlots[edgeIdx]);selectedSlot=edgeIdx}
-    selectedBar=nbIdx;
+    let nb=-1;for(let i=selectedBar+d;i>=0&&i<barsData.length;i+=d)if(barsData[i]?.slots?.length){nb=i;break}
+    if(nb<0)return;
+    const ns=barsData[nb].slots;
+    if(moveWithKey){const[m]=slots.splice(selectedSlot,1);if(prev){ns.push(m);selectedSlot=ns.length-1}else{ns.unshift(m);selectedSlot=0}}
+    else{const ei=prev?ns.length-1:0;swapPayload(slots[selectedSlot],ns[ei]);selectedSlot=ei}
+    selectedBar=nb;
   }
-  pendingScrollSlot={bIdx:selectedBar,sIdx:selectedSlot};persist();refreshSelectionUi();
+  pendingScrollSlot={bIdx:selectedBar,sIdx:selectedSlot};persist();renderAll();
 }
-function applyInspectorSlotVisibility(edit,hasSlot){
-  setHidden('inspIconOverlay',!edit);$('inspIconBtn')?.classList.toggle('opacity-45',!hasSlot);
-  setHidden('inspKeyBadge',editingKey||(!edit&&!hasSlot));$('inspKeyBadge')?.classList.toggle('wf-key-readonly',!edit&&hasSlot);
-  setHidden('inspKeyInput',!editingKey);setHidden('inspTitle',!edit||!hasSlot);setHidden('inspTitleReadonly',edit||!hasSlot);
-  setHidden('inspTag',!edit||!hasSlot);setHidden('inspTagReadonly',edit||!hasSlot);setHidden('iconPopover',!iconPopoverOpen);
-}
-function applyEditModeChrome(){
-  const edit=isEditMode(),tabOk=hasActiveTab(),barOk=hasSelectedBar(),slotOk=Boolean(barOk&&currentSlot());
-  if(!edit){editingKey=iconPopoverOpen=false;dragSrc=null;clearDragIndicators();closeAllModals()}
-  ['globalCrudWrap','tabCrudActions','inspectorSlotCrudGroup','inspectorCrudBar'].forEach(id=>setHidden(id,!edit));
-  setHidden('tabIoBtn',!edit||!tabOk);setHidden('slotIoBtn',!edit||!barOk);
-  ['uploadJsonBtn','applyJsonBtn'].forEach(id=>setHidden(id,!edit));
-  $('exportTextarea')?.toggleAttribute('readonly',!edit);$('editMacro')?.toggleAttribute('readonly',!edit);
-  applyInspectorSlotVisibility(edit,slotOk);
-}
-function renderVisFilters(){
-  const box=$('visFilters'),frag=document.createDocumentFragment();
-  VIS_DEFS.forEach(([key,label])=>{
-    const lbl=document.createElement('label');lbl.className='wf-check';
-    const inp=Object.assign(document.createElement('input'),{type:'checkbox',checked:Boolean(visFilters[key])});
-    inp.addEventListener('change',()=>{
-      captureScrollAnchor(null,window.innerHeight*0.35,'pointer');
-      visFilters[key]=inp.checked;
-      try{localStorage.setItem(FILTER_KEY,JSON.stringify(visFilters))}catch{}
-      if(key==='editMode')refreshSelectionUi();
-      else{renderBars();placeInspectorMobile();applyScrollCompensation()}
-    });
-    const boxEl=document.createElement('span');boxEl.className='wf-check-box';boxEl.setAttribute('aria-hidden','true');
-    const txt=document.createElement('span');txt.textContent=label;
-    lbl.append(inp,boxEl,txt);frag.append(lbl);
-  });
-  box.replaceChildren(frag);
-}
-function sanitizeNode(item,requiredKeys,defaults,errLabel){
-  if(!item||typeof item!=='object')throw new Error(`${errLabel} inválido.`);
-  for(const k of requiredKeys)if(typeof item[k]!=='string')throw new Error(`${errLabel} requiere "${k}".`);
-  return Object.fromEntries(Object.entries(defaults).map(([k,def])=>[k,item[k]!==undefined?String(item[k]||''):def]));
+
+function sanitizeNode(item,req,def,lbl){
+  if(!item||typeof item!=='object')throw new Error(`${lbl} inválido.`);
+  for(const k of req)if(typeof item[k]!=='string')throw new Error(`${lbl} requiere "${k}".`);
+  return Object.fromEntries(Object.entries(def).map(([k,v])=>[k,item[k]!==undefined?String(item[k]||''):v]));
 }
 const sanitizeSlot=(s,i=0)=>sanitizeNode(s,['key','name'],{key:'',name:'',tag:'',icon:'',macro:''},`Slot #${i+1}`);
-function sanitizeBar(bar,b=0){if(!Array.isArray(bar?.slots))throw new Error(`Barra #${b+1} sin "slots".`);return{...sanitizeNode(bar,[],{title:'',badge:'',subtitle:''},`Barra #${b+1}`),slots:bar.slots.map(sanitizeSlot)}}
-function sanitizeTab(tab,t=0){if(!Array.isArray(tab?.bars))throw new Error(`Pestaña #${t+1} sin "bars".`);const fallbackName=String(tab.name||tab.longName||`Pestaña ${t+1}`);return{...sanitizeNode(tab,[],{name:fallbackName,longName:'',icon:''},`Pestaña #${t+1}`),name:fallbackName,bars:tab.bars.map(sanitizeBar)}}
-const sanitizeData=data=>{if(!data||typeof data!=='object'||!Array.isArray(data.tabs))throw new Error('JSON inválido: falta "tabs".');return data.tabs.map(sanitizeTab)};
-const slotJsonLine=s=>JSON.stringify({key:s.key,name:s.name,tag:s.tag,icon:s.icon,macro:s.macro});
-const formatCollectionJson=(headObj,key,items,indent,fmtItem)=>{const head=JSON.stringify(headObj).slice(0,-1);if(!items?.length)return`${indent}${head},"${key}":[]}`;return`${indent}${head},"${key}":[\n${items.map(it=>fmtItem(it,`${indent}  `)).join(',\n')}\n${indent}]}`};
-const formatBarJson=(bar,indent='')=>formatCollectionJson({title:bar.title,badge:bar.badge,subtitle:bar.subtitle},'slots',bar.slots,indent,(s,pad)=>`${pad}${slotJsonLine(s)}`);
-const formatTabJson=tab=>formatCollectionJson({name:tab.name,longName:tab.longName,icon:tab.icon},'bars',tab.bars,'',formatBarJson);
-const formatCompactJson=tabs=>`{"tabs":[${tabs.map(formatTabJson).join(',')}]}`;
+const sanitizeBar=(b,i=0)=>{if(!Array.isArray(b?.slots))throw new Error(`Barra #${i+1} sin "slots".`);return{...sanitizeNode(b,[],{title:'',badge:'',subtitle:''},`Barra #${i+1}`),slots:b.slots.map(sanitizeSlot)}};
+const sanitizeTab=(t,i=0)=>{if(!Array.isArray(t?.bars))throw new Error(`Pestaña #${i+1} sin "bars".`);const name=String(t.name||t.longName||`Pestaña ${i+1}`);return{...sanitizeNode(t,[],{name,longName:'',icon:''},`Pestaña #${i+1}`),name,bars:t.bars.map(sanitizeBar)}};
+const sanitizeData=d=>{if(!d||typeof d!=='object'||!Array.isArray(d.tabs))throw new Error('JSON inválido: falta "tabs".');return d.tabs.map(sanitizeTab)};
+const slotLine=s=>JSON.stringify({key:s.key,name:s.name,tag:s.tag,icon:s.icon,macro:s.macro});
+const barJson=b=>`{"title":${JSON.stringify(b.title)},"badge":${JSON.stringify(b.badge)},"subtitle":${JSON.stringify(b.subtitle)},"slots":[${(b.slots||[]).map(slotLine).join(',\n  ')}]}`;
+const tabJson=t=>`{"name":${JSON.stringify(t.name)},"longName":${JSON.stringify(t.longName)},"icon":${JSON.stringify(t.icon)},"bars":[${(t.bars||[]).map(barJson).join(',\n ')}]}`;
+const compactJson=tabs=>`{"tabs":[${tabs.map(tabJson).join(',')}]}`;
+
 function persist(notify=false){
-  if(!isEditMode())return;
-  if(hasActiveTab())tabsData[activeTab].bars=barsData;
-  const json=formatCompactJson(tabsData);
+  if(!isEdit())return;
+  if(hasTab())tabsData[activeTab].bars=barsData;
+  const json=compactJson(tabsData);
   try{localStorage.setItem(STORAGE_KEY,json)}catch{}
-  if(notify)showToast('Cambios guardados');
+  if(notify)toast('Cambios guardados');
   return json;
 }
-function showToast(msg){const t=$('toast');$('toastMsg').textContent=msg;t.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add('hidden'),2200)}
-async function copyText(text,okMsg){
-  if(!text.trim())return showToast('No hay contenido para copiar');
-  try{await navigator.clipboard.writeText(text)}catch{const ta=Object.assign(document.createElement('textarea'),{value:text,style:'position:fixed;opacity:0'});document.body.append(ta);ta.select();document.execCommand?.('copy');ta.remove()}
-  showToast(okMsg);
-}
-function normalizeSelection(){
+function normalize(){
   if(!tabsData.length){activeTab=selectedBar=selectedSlot=-1;barsData=[];return}
-  activeTab=Math.max(0,Math.min(activeTab,tabsData.length-1));barsData=tabsData[activeTab].bars??=[];
+  activeTab=Math.max(0,Math.min(activeTab,tabsData.length-1));
+  barsData=tabsData[activeTab].bars??=[];
   if(!barsData.length){selectedBar=selectedSlot=-1;return}
   if(selectedBar>=barsData.length)selectedBar=barsData.length-1;
   if(selectedBar<0){selectedSlot=-1;return}
-  const slots=barsData[selectedBar].slots??[];if(!slots.length||selectedSlot>=slots.length)selectedSlot=-1;
+  const slots=barsData[selectedBar].slots??[];
+  if(!slots.length||selectedSlot>=slots.length)selectedSlot=-1;
 }
-function syncBottomAddBar(){
-  const wrap=$('bottomAddBarWrap'),show=isEditMode()&&hasActiveTab();
-  wrap.classList.toggle('hidden',!show);if(!show)return wrap.replaceChildren();
-  const btn=Object.assign(document.createElement('button'),{type:'button',className:'w-full wf-btn wf-add border-dashed',innerHTML:'<i class="fa-solid fa-plus"></i><span>Agregar Barra de Accion</span>'});
-  btn.addEventListener('click',e=>{e.stopPropagation();createBarDirect(barsData.length)});
-  wrap.replaceChildren(btn);
+
+function syncChrome(){
+  const edit=isEdit(),tabOk=hasTab(),barOk=hasBar(),slot=curSlot(),hasSlot=Boolean(barOk&&slot);
+  if(!edit){editingKey=iconPopoverOpen=false;dragSrc=dropPlan=null;closeModals()}
+  ['globalCrudWrap','tabCrudActions','inspectorCrudBar'].forEach(id=>hide(id,!edit));
+  hide('tabIoBtn',!edit||!tabOk);hide('slotIoBtn',!edit||!barOk);
+  ['uploadJsonBtn','applyJsonBtn'].forEach(id=>hide(id,!edit));
+  $('exportTextarea')?.toggleAttribute('readonly',!edit);
+  $('editMacro')?.toggleAttribute('readonly',!edit);
+  const heading=tabOk?tabHeading(tabsData[activeTab]):'Sin pestañas';
+  $('tabLongName').textContent=heading;
+  document.title=tabOk?`${BASE_TITLE}: ${heading}`:BASE_TITLE;
+  $('moveTabLeftBtn').disabled=!tabOk||activeTab<=0;
+  $('moveTabRightBtn').disabled=!tabOk||activeTab>=tabsData.length-1;
+  $('duplicateTabBtn').disabled=$('editTabBtn').disabled=$('deleteTabBtn').disabled=!tabOk;
+  const slotsTotal=barsData.reduce((n,b)=>n+(b.slots?.length||0),0),macrosTotal=barsData.reduce((n,b)=>n+(b.slots||[]).filter(s=>s.macro?.trim()).length,0);
+  $('workspaceStats').textContent=`${barsData.length} barras · ${slotsTotal} slots · ${macrosTotal} macros/notas`;
+  const wrap=$('bottomAddBarWrap'),showAdd=edit&&tabOk;
+  wrap.classList.toggle('hidden',!showAdd);
+  if(showAdd&&!wrap.children.length){
+    const btn=Object.assign(document.createElement('button'),{type:'button',className:'w-full wf-btn wf-add border-dashed',innerHTML:'<i class="fa-solid fa-plus"></i><span>Agregar barra de acción</span>'});
+    btn.addEventListener('click',e=>{e.stopPropagation();createBar(barsData.length)});
+    wrap.append(btn);
+  }
+  hide('inspectorFields',!hasSlot);hide('inspIconOverlay',!edit||!hasSlot);hide('inspKeyBadge',!hasSlot||editingKey);
+  $('inspKeyBadge')?.classList.toggle('wf-key-ro',!edit);$('inspKeyBadge')?.toggleAttribute('disabled',!edit);
+  hide('inspKeyInput',!editingKey||!hasSlot);hide('inspTitle',!edit||!hasSlot);hide('inspTitleReadonly',edit||!hasSlot);
+  hide('inspTag',!edit||!hasSlot);hide('inspTagReadonly',edit||!hasSlot);hide('iconPopover',!iconPopoverOpen||!hasSlot);
 }
-function syncTabHeader(){
-  const ok=hasActiveTab(),heading=ok?tabHeading(tabsData[activeTab]):'Sin pestañas';
-  $('tabLongName').textContent=heading;document.title=ok?`${BASE_TITLE}: ${heading}`:BASE_TITLE;
-  $('moveTabLeftBtn').disabled=!ok||activeTab<=0;$('moveTabRightBtn').disabled=!ok||activeTab>=tabsData.length-1;
-  $('duplicateTabBtn').disabled=$('editTabBtn').disabled=$('deleteTabBtn').disabled=!ok;
-}
-function refreshSelectionUi(){
-  const activeId=document.activeElement?.id;
-  normalizeSelection();applyEditModeChrome();syncTabHeader();renderBars();placeInspectorMobile();applyScrollCompensation();updateInspector();syncBottomAddBar();syncInspectorScroll();
-  if(activeId&&INSP_INPUT_IDS.includes(activeId)){const el=$(activeId);if(el&&!el.classList.contains('hidden')&&document.activeElement!==el)el.focus({preventScroll:true})}
-}
-function renderAll(){renderTabs();refreshSelectionUi()}
+
 function renderTabs(){
-  const nav=$('tabsContainer');if(!tabsData.length)return nav.replaceChildren();
+  const nav=$('tabsContainer');
+  if(!tabsData.length)return nav.replaceChildren();
   const frag=document.createDocumentFragment();
   tabsData.forEach((tab,idx)=>{
-    const label=tab.name||tab.longName||`Pestaña ${idx+1}`,btn=document.createElement('button');
-    btn.type='button';btn.className=`tab-btn${idx===activeTab?' active':''}`;
-    const wrap=document.createElement('span');wrap.className='tab-icon flex items-center justify-center font-mono text-[10px] font-bold text-[#e3be76]';
-    const tabSrc=iconUrl(tab.icon);
-    if(tabSrc){const img=Object.assign(document.createElement('img'),{src:tabSrc,alt:label});img.addEventListener('error',()=>img.replaceWith(label.slice(0,4)),{once:true});wrap.append(img)}
-    else wrap.textContent=label.slice(0,4);
-    const span=document.createElement('span');span.textContent=label;
-    btn.append(wrap,span);frag.append(btn);
+    const label=tab.name||tab.longName||`Pestaña ${idx+1}`;
+    const btn=Object.assign(document.createElement('button'),{type:'button',className:`tab-btn${idx===activeTab?' active':''}`});
+    const icon=Object.assign(document.createElement('span'),{className:'tab-icon font-mono text-[10px] font-bold text-[#e3be76]'});
+    const src=safeUrl(tab.icon);
+    if(src){const img=Object.assign(document.createElement('img'),{src,alt:label});img.addEventListener('error',()=>img.replaceWith(label.slice(0,4)),{once:true});icon.append(img)}
+    else icon.textContent=label.slice(0,4);
+    btn.append(icon,Object.assign(document.createElement('span'),{textContent:label}));
+    frag.append(btn);
   });
   nav.replaceChildren(frag);
 }
-function applyProfileData(raw){tabsData=sanitizeData(raw);activeTab=tabsData.length?0:-1;barsData=activeTab>=0?tabsData[0].bars:[];selectedBar=selectedSlot=-1;if(isEditMode())persist();renderAll()}
-async function fetchJson(url){const res=await fetch(url,{cache:'no-store'});if(!res.ok)throw new Error(`HTTP ${res.status}`);return res.json()}
-async function initData(){
-  try{const saved=localStorage.getItem(STORAGE_KEY);if(saved){applyProfileData(JSON.parse(saved));showToast('Configuración restaurada');return}}catch{}
-  if(location.protocol!=='file:'){try{applyProfileData(await fetchJson(`${JSON_FILE}?t=${Date.now()}`));showToast('wow-action-bars.json cargado');return}catch{}}
-  try{applyProfileData(await fetchJson(`${REMOTE_JSON_URL}?t=${Date.now()}`));showToast('Configuración remota cargada');return}catch{}
-  renderAll();
+
+function makeBarBtn(title,icon,cls,disabled,fn){
+  const btn=Object.assign(document.createElement('button'),{type:'button',title,ariaLabel:title,disabled,className:`wf-btn wf-btn-icon ${cls}`,innerHTML:`<i class="${icon}"></i>`});
+  btn.addEventListener('click',e=>{e.stopPropagation();fn(btn)});
+  return btn;
 }
-function clearDragIndicators(){
-  document.querySelectorAll('.wow-slot.drag-over,.wow-slot.drop-before,.wow-slot.drop-after').forEach(el=>el.classList.remove('drag-over','drop-before','drop-after'));
-  document.querySelectorAll('.wow-bar-frame.drag-over-bar').forEach(el=>el.classList.remove('drag-over-bar'));
-}
-function autoScrollDuringDrag(row,clientX,clientY){
-  if(row&&!visFilters.lineWrap){const r=row.getBoundingClientRect(),edge=44,step=18;if(clientX>r.right-edge&&clientX<=r.right+24)row.scrollLeft+=step;else if(clientX<r.left+edge&&clientX>=r.left-24)row.scrollLeft-=step}
-  if(typeof clientY==='number'){const vh=window.innerHeight,vEdge=64,vStep=20;if(clientY>vh-vEdge)window.scrollBy({top:vStep,behavior:'auto'});else if(clientY<vEdge)window.scrollBy({top:-vStep,behavior:'auto'})}
-}
-function calcDropIndex(row,x,y){
-  const els=[...row.querySelectorAll('.wow-slot')];if(!els.length)return 0;
-  const idx=els.findIndex(el=>{const r=el.getBoundingClientRect();return visFilters.lineWrap?(y<r.top-4||(y<=r.bottom+4&&x<r.left+r.width/2)):(x<r.left+r.width/2)});
-  return idx===-1?els.length:idx;
-}
-function highlightRowDropPosition(row,clientX,clientY){
-  const els=[...row.querySelectorAll('.wow-slot')];els.forEach(el=>el.classList.remove('drop-before','drop-after'));
-  if(!els.length)return;const idx=calcDropIndex(row,clientX,clientY);
-  (idx<els.length?els[idx]:els[els.length-1]).classList.add(idx<els.length?'drop-before':'drop-after');
-}
-function swapSlots(from,to){
-  if(!isEditMode())return;const a=barsData[from.bIdx]?.slots?.[from.sIdx],b=barsData[to.bIdx]?.slots?.[to.sIdx];if(!a||!b)return;
-  swapSlotPayload(a,b);selectedBar=to.bIdx;selectedSlot=to.sIdx;dragSrc=null;
-  persist();renderBars();placeInspectorMobile();updateInspector();showToast(`Intercambiado a [${b.key||b.name}]`);
-}
-function moveSlotToBar(from,toBIdx,rawIdx){
-  if(!isEditMode())return;const src=barsData[from.bIdx],dst=barsData[toBIdx];if(!src?.slots?.[from.sIdx]||!dst)return;
-  dst.slots??=[];const sameBar=from.bIdx===toBIdx,[moved]=src.slots.splice(from.sIdx,1);
-  let idx=Math.max(0,Math.min(rawIdx,dst.slots.length));if(sameBar&&from.sIdx<rawIdx)idx=Math.max(0,Math.min(dst.slots.length,rawIdx-1));
-  dst.slots.splice(idx,0,moved);selectedBar=toBIdx;selectedSlot=idx;dragSrc=null;
-  persist();refreshSelectionUi();showToast(`Movido a ${barHeading(dst,toBIdx)} [${moved.key||moved.name}]`);
-}
-function createTabDirect(){if(!isEditMode())return;const n=tabsData.length+1,name=`Pestaña ${n}`,longName=name.toUpperCase(),insertAt=activeTab>=0?activeTab+1:0;tabsData.splice(insertAt,0,{name,longName,icon:'',bars:[]});activeTab=insertAt;barsData=tabsData[activeTab].bars;selectedBar=selectedSlot=-1;persist();renderAll();showToast(`Pestaña creada: ${longName}`)}
-function openTabModal(idx=null){if(!isEditMode()||idx===null||!tabsData[idx])return;editTabIdx=idx;const tab=tabsData[idx];$('tabModalTitleText').textContent='Editar Pestaña';$('tabNameInput').value=tab.name||'';$('tabLongNameInput').value=tab.longName||'';$('tabIconInput').value=tab.icon||'';toggleModal('tabModal',true);$('tabNameInput').focus()}
-function saveTabFromModal(){if(!isEditMode()||editTabIdx===null||!tabsData[editTabIdx])return;const rawName=$('tabNameInput').value.trim()||tabsData[editTabIdx].name,longName=$('tabLongNameInput').value.trim()||rawName.toUpperCase(),icon=$('tabIconInput').value.trim();Object.assign(tabsData[editTabIdx],{name:rawName,longName,icon});activeTab=editTabIdx;editTabIdx=null;persist();toggleModal('tabModal',false);renderAll();showToast(`Pestaña actualizada: ${longName}`)}
-function moveCurrentTab(delta){if(!isEditMode())return;if(hasActiveTab())tabsData[activeTab].bars=barsData;if(!moveItem(tabsData,activeTab,delta))return;activeTab+=delta;barsData=tabsData[activeTab].bars??=[];persist();renderAll();showToast(delta<0?'Pestaña movida a la izquierda':'Pestaña movida a la derecha')}
-function duplicateCurrentTab(){if(!isEditMode())return;const next=cloneAt(tabsData,activeTab);if(next<0)return;activeTab=next;barsData=tabsData[activeTab].bars;selectedBar=selectedSlot=-1;persist();renderAll();showToast('Pestaña duplicada')}
-function deleteCurrentTab(){if(!isEditMode()||!hasActiveTab())return;removeAt(tabsData,activeTab);if(!tabsData.length){activeTab=selectedBar=selectedSlot=-1;barsData=[]}else{activeTab=Math.min(activeTab,tabsData.length-1);barsData=tabsData[activeTab].bars??=[];selectedBar=selectedSlot=-1}persist();renderAll();showToast('Pestaña eliminada')}
-function createBarDirect(atIdx=null){if(!isEditMode()||!hasActiveTab())return;const insertAt=typeof atIdx==='number'?Math.max(0,Math.min(atIdx,barsData.length)):(selectedBar>=0?Math.min(selectedBar+1,barsData.length):barsData.length);const bar={title:'',badge:'',subtitle:'',slots:[]};barsData.splice(insertAt,0,bar);selectedBar=insertAt;selectedSlot=-1;pendingScrollBar=insertAt;persist();renderAll();showToast(`Barra creada: ${barHeading(bar,insertAt)}`)}
-function openBarModal(idx=null){if(!isEditMode()||!hasActiveTab()||idx===null||!barsData[idx])return;editBarIdx=idx;const bar=barsData[idx];$('barModalTitleText').textContent='Editar Barra';$('barTitleInput').value=bar.title??'';$('barBadgeInput').value=bar.badge||'';$('barSubtitleInput').value=bar.subtitle||'';toggleModal('barModal',true);$('barTitleInput').focus()}
-function saveBarFromModal(){if(!isEditMode()||!hasActiveTab()||editBarIdx===null||!barsData[editBarIdx])return;const title=$('barTitleInput').value.trim(),badge=$('barBadgeInput').value.trim(),subtitle=$('barSubtitleInput').value.trim();Object.assign(barsData[editBarIdx],{title,badge,subtitle});selectedBar=editBarIdx;const label=barHeading(barsData[selectedBar],selectedBar);editBarIdx=null;persist();toggleModal('barModal',false);renderAll();showToast(`Barra actualizada: ${label}`)}
-function duplicateSelectedBar(){if(!isEditMode())return;const next=cloneAt(barsData,selectedBar);if(next<0)return;selectedBar=next;selectedSlot=-1;persist();renderAll();showToast('Barra duplicada')}
-function moveSelectedBar(delta,btnEl=null){if(!isEditMode())return;const targetBarIdx=selectedBar,barEl=$('barsContainer')?.querySelector(`[data-bar-idx="${targetBarIdx}"] .wow-bar-frame`);if(barEl)captureScrollAnchor(barEl,null,'bar',{bIdx:targetBarIdx+delta});else if(btnEl)captureScrollAnchor(btnEl,null,'btn',{btnId:btnEl.id||null});if(!moveItem(barsData,selectedBar,delta))return;selectedBar+=delta;persist();renderAll();showToast(delta<0?'Barra subida':'Barra bajada')}
-function deleteSelectedBar(){if(!isEditMode())return;removeAt(barsData,selectedBar);selectedBar=barsData.length?Math.min(selectedBar,barsData.length-1):-1;selectedSlot=-1;persist();renderAll();showToast('Barra eliminada')}
-function makeIconBtn(title,icon,cls,disabled,fn){const btn=Object.assign(document.createElement('button'),{type:'button',title,ariaLabel:title,disabled,className:`wf-btn wf-btn-icon ${cls}`});btn.innerHTML=`<i class="${icon}"></i>`;btn.addEventListener('click',e=>fn(e,btn));return btn}
-function buildBarEditToolbar(bIdx){
-  const bar=document.createElement('div');bar.className='bar-edit-toolbar inline-flex items-center gap-1.5 w-fit';bar.addEventListener('click',e=>e.stopPropagation());
-  const moveWrap=document.createElement('div');moveWrap.className='move-group';moveWrap.setAttribute('role','group');moveWrap.setAttribute('aria-label','Mover barra');
-  moveWrap.append(makeIconBtn('Subir barra','fa-solid fa-chevron-up','wf-neutral',bIdx<=0,(_,btn)=>moveSelectedBar(-1,btn)),makeIconBtn('Bajar barra','fa-solid fa-chevron-down','wf-neutral',bIdx>=barsData.length-1,(_,btn)=>moveSelectedBar(1,btn)));
-  bar.append(makeIconBtn('Nueva barra debajo','fa-solid fa-plus','wf-add',false,()=>createBarDirect(bIdx+1)),moveWrap,makeIconBtn('Duplicar barra','fa-regular fa-clone','wf-neutral',false,duplicateSelectedBar),makeIconBtn('Editar barra','fa-solid fa-pen','wf-edit',false,()=>openBarModal(bIdx)),makeIconBtn('Borrar barra','fa-solid fa-trash','wf-danger',false,deleteSelectedBar),makeIconBtn('Importar / Exportar barra','fa-solid fa-file-code','wf-io',false,()=>openIoModal('bar')));
+function buildBarToolbar(bIdx){
+  const bar=Object.assign(document.createElement('div'),{className:'bar-edit-toolbar'});
+  bar.addEventListener('click',e=>e.stopPropagation());
+  const move=Object.assign(document.createElement('div'),{className:'move-group'});
+  move.setAttribute('role','group');move.setAttribute('aria-label','Mover barra');
+  move.append(makeBarBtn('Subir barra','fa-solid fa-chevron-up','wf-neutral',bIdx<=0,btn=>moveBar(bIdx,-1,btn)),makeBarBtn('Bajar barra','fa-solid fa-chevron-down','wf-neutral',bIdx>=barsData.length-1,btn=>moveBar(bIdx,1,btn)));
+  bar.append(makeBarBtn('Nueva barra debajo','fa-solid fa-plus','wf-add',false,()=>createBar(bIdx+1)),move,makeBarBtn('Duplicar barra','fa-regular fa-clone','wf-neutral',false,()=>dupBar(bIdx)),makeBarBtn('Editar barra','fa-solid fa-pen','wf-edit',false,()=>openBarModal(bIdx)),makeBarBtn('Borrar barra','fa-solid fa-trash','wf-danger',false,()=>delBar(bIdx)),makeBarBtn('Importar / Exportar barra','fa-solid fa-file-code','wf-io',false,()=>openIo('bar')));
   return bar;
 }
-function scrollBarIntoView(bIdx){const group=$('barsContainer')?.querySelector(`[data-bar-idx="${bIdx}"]`);if(!group)return;group.scrollIntoView({behavior:'auto',block:'nearest'});syncInspectorScroll()}
-function scrollSlotIntoRowView(bIdx,sIdx){const row=$('barsContainer')?.querySelector(`[data-bar-idx="${bIdx}"] .wow-slots-row`),slotEl=row?.children?.[sIdx];if(!row||!slotEl)return;if(visFilters.lineWrap){slotEl.scrollIntoView({behavior:'auto',block:'nearest'});return}if(row.scrollWidth<=row.clientWidth)return;row.scrollLeft=Math.max(0,Math.min(row.scrollWidth-row.clientWidth,slotEl.offsetLeft+slotEl.offsetWidth-row.clientWidth+12))}
-function createSlotInBar(bIdx,triggerEl=null,pointerClientY=null,atIdx=null){if(!isEditMode())return;const bar=barsData[bIdx];if(!bar)return;if(triggerEl)captureScrollAnchor(triggerEl,pointerClientY,'el');else if(typeof pointerClientY==='number')captureScrollAnchor(null,pointerClientY,'pointer');bar.slots??=[];const idx=typeof atIdx==='number'?Math.max(0,Math.min(atIdx,bar.slots.length)):bar.slots.length;bar.slots.splice(idx,0,newSlot(KEY_SEQ[idx]??String(idx+1)));selectedBar=bIdx;selectedSlot=idx;pendingScrollSlot={bIdx,sIdx:idx};persist();refreshSelectionUi();showToast(`Slot creado en ${barHeading(bar,bIdx)}`)}
-function duplicateCurrentSlot(){if(!isEditMode())return;const slots=barsData[selectedBar]?.slots;if(!slots||selectedSlot<0)return;captureScrollAnchor(null,null,'slot',{bIdx:selectedBar,sIdx:selectedSlot});const next=cloneAt(slots,selectedSlot);if(next<0)return;selectedSlot=next;pendingScrollSlot={bIdx:selectedBar,sIdx:next};persist();renderAll();showToast('Slot duplicado')}
-function deleteCurrentSlot(){if(!isEditMode())return;const slots=barsData[selectedBar]?.slots;if(!slots||selectedSlot<0)return;const prevIdx=Math.min(selectedSlot,Math.max(0,slots.length-2));captureScrollAnchor(null,null,'slot',{bIdx:selectedBar,sIdx:prevIdx});removeAt(slots,selectedSlot);selectedSlot=slots.length?Math.min(selectedSlot,slots.length-1):-1;persist();renderAll();showToast('Slot eliminado')}
-const IO_SCOPES={
-  global:{title:'Importar / Exportar Configuración (.JSON)',desc:f=>`Descarga ${f} para guardar toda la configuración o pega/sube un JSON global para aplicarlo.`,file:()=>'wow-action-bars.json',get:()=>formatCompactJson(tabsData),apply:parsed=>{applyProfileData(parsed);return`Importado: ${parsed.tabs?.[0]?tabHeading(parsed.tabs[0]):'Sin pestañas'}`}},
-  tab:{title:'Importar / Exportar Pestaña (.JSON)',desc:f=>`Descarga ${f} con esta pestaña o pega/sube un JSON de pestaña para aplicarlo a la pestaña activa.`,file:()=>`pestana-${slug(tabsData[activeTab]?.name||tabsData[activeTab]?.longName||'tab')}.json`,get:()=>hasActiveTab()?formatTabJson(tabsData[activeTab]):'',apply:parsed=>{const cleanTab=sanitizeTab(Array.isArray(parsed?.tabs)?parsed.tabs[0]:parsed,hasActiveTab()?activeTab:0);if(hasActiveTab())tabsData[activeTab]=cleanTab;else{tabsData.push(cleanTab);activeTab=tabsData.length-1}barsData=cleanTab.bars;selectedBar=selectedSlot=-1;persist();renderAll();return`Pestaña importada: ${tabHeading(cleanTab)}`}},
-  bar:{title:'Importar / Exportar Barra (.JSON)',desc:f=>`Descarga ${f} con esta barra y sus slots o pega/sube un JSON de barra para aplicarlo.`,file:()=>`barra-${slug(barHeading(barsData[selectedBar],selectedBar))}.json`,get:()=>hasSelectedBar()?formatBarJson(barsData[selectedBar]):'',apply:parsed=>{if(!hasActiveTab())throw new Error('Selecciona o crea una pestaña primero.');const cleanBar=sanitizeBar(Array.isArray(parsed?.bars)?parsed.bars[0]:parsed,hasSelectedBar()?selectedBar:0);if(hasSelectedBar())barsData[selectedBar]=cleanBar;else{barsData.push(cleanBar);selectedBar=barsData.length-1}selectedSlot=-1;persist();renderAll();return`Barra importada: ${barHeading(cleanBar,selectedBar)}`}},
-  slot:{title:'Importar / Exportar Slot (.JSON)',desc:f=>`Descarga ${f} con este slot o pega/sube un JSON de slot para aplicarlo al slot seleccionado.`,file:()=>`slot-${slug(currentSlot()?.name||currentSlot()?.key||'slot')}.json`,get:()=>{const s=currentSlot();return s?slotJsonLine(s):''},apply:parsed=>{const bar=barsData[selectedBar];if(!bar)throw new Error('Selecciona o crea una barra primero.');bar.slots??=[];const cleanSlot=sanitizeSlot(Array.isArray(parsed?.slots)?parsed.slots[0]:parsed,selectedSlot>=0?selectedSlot:bar.slots.length);if(selectedSlot>=0&&bar.slots[selectedSlot])bar.slots[selectedSlot]=cleanSlot;else{bar.slots.push(cleanSlot);selectedSlot=bar.slots.length-1}persist();renderAll();return`Slot importado: [${cleanSlot.key}] ${cleanSlot.name}`}}
-};
-const scopeSpec=s=>IO_SCOPES[s]||IO_SCOPES.global;
-function openIoModal(scope){if(!isEditMode())return showToast('Activa el Modo Edición para importar o exportar');ioScope=scope;const spec=scopeSpec(scope),fileName=spec.file();$('exportModalTitle').textContent=spec.title;$('exportModalDesc').textContent=spec.desc(fileName);$('downloadJsonLabel').textContent=`Descargar ${fileName}`;$('exportTextarea').value=spec.get();applyEditModeChrome();toggleModal('exportModal',true)}
-function applyScopedJson(parsed,scope){if(!isEditMode())throw new Error('Activa el Modo Edición para importar.');return scopeSpec(scope).apply(parsed)}
-function syncSearchUi(query,matches){const hasQuery=Boolean(query);setHidden('clearSearchBtn',!hasQuery);setHidden('searchCount',!hasQuery);if(hasQuery)$('searchCount').textContent=String(matches)}
-function renderEmptyBars(msg){pendingScrollSlot=pendingScrollBar=null;syncSearchUi($('searchInput').value.trim().toLowerCase(),0);$('barsContainer').innerHTML=`<div class="wow-bar-frame p-6 text-center text-xs text-[#c5d5d1] cursor-default">${msg}</div>`}
+
+const clearDrag=()=>document.querySelectorAll('.swap-target,.shift-left,.shift-right,.gap-before,.gap-after,.drag-over-bar').forEach(el=>el.classList.remove('swap-target','shift-left','shift-right','gap-before','gap-after','drag-over-bar'));
+function autoScrollDuringDrag(row,clientX,clientY){
+  if(row&&!visFilters.lineWrap){const r=row.getBoundingClientRect();if(clientX>r.right-44&&clientX<=r.right+24)row.scrollLeft+=18;else if(clientX<r.left+44&&clientX>=r.left-24)row.scrollLeft-=18}
+  if(typeof clientY==='number'){const vh=window.innerHeight;if(clientY>vh-64)window.scrollBy({top:20,behavior:'auto'});else if(clientY<64)window.scrollBy({top:-20,behavior:'auto'})}
+}
+function getLogicalZone(el,e){
+  const r=el.getBoundingClientRect(),zone=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--drop-zone'))||11;
+  return e.clientX<=r.left+zone?'gap-before':e.clientX>=r.right-zone?'gap-after':'swap';
+}
+function applyDropVisual(row,bIdx,sIdx,zone){
+  clearDrag();row.closest('.wf-bar-frame')?.classList.add('drag-over-bar');
+  const slots=[...row.querySelectorAll('.wf-slot')],cur=slots[sIdx];
+  if(!cur)return;
+  if(zone==='swap'){cur.classList.add('swap-target');dropPlan={type:'swap',bIdx,sIdx};return}
+  const insertAt=zone==='gap-before'?sIdx:sIdx+1,prevEl=slots[insertAt-1]||null,nextEl=slots[insertAt]||null;
+  if(prevEl)prevEl.classList.add('shift-left','gap-after');
+  if(nextEl)nextEl.classList.add('shift-right','gap-before');
+  if(!nextEl)row.querySelector('.add-slot-btn')?.classList.add('gap-before');
+  dropPlan={type:'move',bIdx,insertAt};
+}
+function calcRowInsertIndex(row,clientX,clientY){
+  const els=[...row.querySelectorAll('.wf-slot')];
+  if(!els.length)return 0;
+  const idx=els.findIndex(el=>{const r=el.getBoundingClientRect();return visFilters.lineWrap?(clientY<r.top-4||(clientY<=r.bottom+4&&clientX<r.left+r.width/2)):(clientX<r.left+r.width/2)});
+  return idx===-1?els.length:idx;
+}
+
+function fillSlotEl(el,slot,sIdx,query,isSel){
+  const macro=slot.macro||'',tag=(slot.tag||'').trim(),ok=!query||[slot.name,tag,slot.key,macro].some(v=>v.toLowerCase().includes(query));
+  el.className=`wf-slot${isSel&&sIdx===selectedSlot?' is-selected':''}${!ok?' opacity-25 grayscale':''}`;
+  el.setAttribute('aria-label',[slot.key&&`Tecla ${slot.key}`,slot.name||`Slot ${sIdx+1}`,tag].filter(Boolean).join(' - '));
+  el.title=[slot.key&&`[${slot.key}]`,slot.name,tag&&`(${tag})`,macro&&`\n\n${macro}`].filter(Boolean).join(' ');
+  const nodes=[],src=safeUrl(slot.icon);
+  if(src){const img=Object.assign(document.createElement('img'),{src,alt:slot.name||'',className:'w-full h-full object-cover pointer-events-none'});img.addEventListener('error',()=>img.remove(),{once:true});nodes.push(img)}
+  if(slot.key&&visFilters.keys)nodes.push(Object.assign(document.createElement('span'),{className:src?'absolute top-0.5 right-1 font-mono font-bold text-[11px] text-white wf-overlay-txt pointer-events-none':'absolute inset-0 flex items-center justify-center px-1 font-mono font-bold text-[13px] text-[#e3be76] wf-overlay-txt text-center break-all pointer-events-none',textContent:slot.key}));
+  if(tag&&visFilters.tags)nodes.push(Object.assign(document.createElement('span'),{className:'absolute inset-x-0.5 bottom-0.5 text-[9px] leading-tight text-[#f2d492] font-semibold truncate text-center wf-overlay-txt pointer-events-none',textContent:tag}));
+  el.replaceChildren(...nodes);return ok;
+}
+function syncSlotEl(bIdx,sIdx){
+  const slot=barsData[bIdx]?.slots?.[sIdx],el=$('barsContainer')?.querySelector(`[data-bar-idx="${bIdx}"] .wf-slots-row`)?.children?.[sIdx];
+  if(slot&&el?.classList.contains('wf-slot'))fillSlotEl(el,slot,sIdx,$('searchInput').value.trim().toLowerCase(),bIdx===selectedBar);
+}
+
 function renderBars(){
   parkInspector();
-  const container=$('barsContainer'),query=$('searchInput').value.trim().toLowerCase(),edit=isEditMode();
-  const prevScrolls=!visFilters.lineWrap?[...container.querySelectorAll('.wow-slots-row')].map(r=>r.scrollLeft):[];
-  if(!tabsData.length)return renderEmptyBars(edit?'No hay pestañas creadas. Usa "Nueva pestaña" para comenzar.':'No hay pestañas creadas. Activa el Modo Edición para crear una.');
-  if(!barsData.length)return renderEmptyBars(edit?'Esta pestaña no tiene barras. Usa "Agregar Barra de Accion" para crear una.':'Esta pestaña no tiene barras. Activa el Modo Edición para agregar barras de acción.');
-  let matchCount=0;const frag=document.createDocumentFragment();
+  const container=$('barsContainer'),query=$('searchInput').value.trim().toLowerCase(),edit=isEdit();
+  const prevScroll=!visFilters.lineWrap?[...container.querySelectorAll('.wf-slots-row')].map(r=>r.scrollLeft):[];
+  if(!tabsData.length||!barsData.length){
+    pendingScrollBar=pendingScrollSlot=null;hide('clearSearchBtn',!query);hide('searchCount',true);
+    const msg=!tabsData.length?(edit?'Sin pestañas. Usa "Nueva" para crear una.':'Sin pestañas.'):(edit?'Barra vacía. Usa "Agregar barra de acción".':'Sin barras.');
+    container.innerHTML=`<div class="wf-bar-frame p-5 text-center text-xs text-[#c5d5d1] cursor-default">${msg}</div>`;
+    return;
+  }
+  let matches=0;const frag=document.createDocumentFragment();
   barsData.forEach((bar,bIdx)=>{
-    const {badge='',title='',subtitle='',slots=[]}=bar,isSelBar=bIdx===selectedBar,showBarToolbar=edit&&isSelBar&&selectedSlot===-1;
-    const showBadge=Boolean(badge&&visFilters.badges),showTitle=Boolean(title&&visFilters.titles),showSub=Boolean(subtitle&&visFilters.subtitles);
-    const group=document.createElement('div');group.className='wow-bar-group flex flex-col gap-0 min-w-0';group.dataset.barIdx=String(bIdx);
-    if(showBarToolbar)group.append(buildBarEditToolbar(bIdx));
-    const wrapper=document.createElement('div');wrapper.className=`wow-bar-frame p-2${isSelBar?' bar-selected':''}`;
-    makeAccessibleSelectable(wrapper,`Seleccionar ${barHeading(bar,bIdx)}`);
-    wrapper.addEventListener('click',e=>{e.stopPropagation();captureScrollAnchor(wrapper,pointerY(e),'bar',{bIdx});if(selectedBar===bIdx&&selectedSlot===-1)selectedBar=-1;else{selectedBar=bIdx;selectedSlot=-1}refreshSelectionUi()});
+    const {badge='',title='',subtitle='',slots=[]}=bar,isSel=bIdx===selectedBar;
+    const group=document.createElement('div');group.className='wf-bar-group';group.dataset.barIdx=String(bIdx);
+    if(edit&&isSel&&selectedSlot===-1)group.append(buildBarToolbar(bIdx));
+    const frame=document.createElement('div');frame.className=`wf-bar-frame p-2${isSel?' is-selected':''}`;
+    frame.setAttribute('role','button');frame.tabIndex=0;frame.setAttribute('aria-label',barHeading(bar,bIdx));
+    frame.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();frame.click()}});
+    frame.addEventListener('click',e=>{e.stopPropagation();captureScroll(frame,pointerY(e),'bar',{bIdx});if(selectedBar===bIdx&&selectedSlot===-1)clearSelection();else{selectedBar=bIdx;selectedSlot=-1;editingKey=iconPopoverOpen=false;renderAll()}});
     if(edit){
-      wrapper.addEventListener('dragover',e=>{if(!dragSrc)return;e.preventDefault();e.dataTransfer.dropEffect='move';clearDragIndicators();wrapper.classList.add('drag-over-bar');const row=wrapper.querySelector('.wow-slots-row');autoScrollDuringDrag(row,e.clientX,e.clientY);if(row)highlightRowDropPosition(row,e.clientX,e.clientY)});
-      wrapper.addEventListener('dragleave',e=>{if(!wrapper.contains(e.relatedTarget))wrapper.classList.remove('drag-over-bar')});
-      wrapper.addEventListener('drop',e=>{if(!dragSrc)return;e.preventDefault();e.stopPropagation();const row=wrapper.querySelector('.wow-slots-row'),idx=row?calcDropIndex(row,e.clientX,e.clientY):0;clearDragIndicators();moveSlotToBar(dragSrc,bIdx,idx)});
+      frame.addEventListener('dragover',e=>{
+        if(!dragSrc)return;e.preventDefault();if(e.dataTransfer)e.dataTransfer.dropEffect='move';
+        const row=frame.querySelector('.wf-slots-row');autoScrollDuringDrag(row,e.clientX,e.clientY);
+        if(e.target.closest('.wf-slot'))return;
+        clearDrag();frame.classList.add('drag-over-bar');
+        const insertAt=row?calcRowInsertIndex(row,e.clientX,e.clientY):slots.length,slotEls=row?[...row.querySelectorAll('.wf-slot')]:[];
+        if(slotEls[insertAt-1])slotEls[insertAt-1].classList.add('shift-left','gap-after');
+        if(slotEls[insertAt])slotEls[insertAt].classList.add('shift-right','gap-before');
+        if(!slotEls[insertAt])row?.querySelector('.add-slot-btn')?.classList.add('gap-before');
+        dropPlan={type:'move',bIdx,insertAt};
+      });
+      frame.addEventListener('dragleave',e=>{if(!frame.contains(e.relatedTarget)){clearDrag();dropPlan=null}});
+      frame.addEventListener('drop',e=>{
+        if(!dragSrc)return;e.preventDefault();e.stopPropagation();
+        const src=dragSrc,plan=dropPlan;clearDrag();dragSrc=dropPlan=null;
+        if(plan?.type==='swap')swapSlots(src,{bIdx:plan.bIdx,sIdx:plan.sIdx});
+        else{const row=frame.querySelector('.wf-slots-row');moveSlotTo(src,bIdx,plan?.bIdx===bIdx?plan.insertAt:(row?calcRowInsertIndex(row,e.clientX,e.clientY):slots.length))}
+      });
     }
-    if(showBadge||showTitle||showSub){
-      const head=document.createElement('div');head.className='wow-bar-header';
-      if(showBadge){const sp=document.createElement('span');sp.className='wf-badge';sp.textContent=badge;head.append(sp)}
-      if(showTitle){const h2=document.createElement('h2');h2.className='text-xs sm:text-sm font-bold text-[#e6ede8] tracking-tight leading-snug whitespace-pre-line';h2.textContent=title;head.append(h2)}
-      if(showSub){const sub=document.createElement('span');sub.className='text-xs text-[#9bb0ac] leading-snug ml-auto';sub.textContent=subtitle;head.append(sub)}
-      wrapper.append(head);
+    const showB=badge&&visFilters.badges,showT=title&&visFilters.titles,showS=subtitle&&visFilters.subtitles;
+    if(showB||showT||showS){
+      const head=document.createElement('div');head.className='flex flex-wrap items-center justify-between gap-1.5 mb-1.5 px-0.5';
+      if(showB)head.append(Object.assign(document.createElement('span'),{className:'wf-badge',textContent:badge}));
+      if(showT)head.append(Object.assign(document.createElement('h2'),{className:'text-xs sm:text-sm font-bold text-[#e6ede8] whitespace-pre-line',textContent:title}));
+      if(showS)head.append(Object.assign(document.createElement('span'),{className:'text-xs text-[#9bb0ac] ml-auto',textContent:subtitle}));
+      frame.append(head);
     }
-    const row=document.createElement('div');row.className=`wow-slots-row${visFilters.lineWrap?' is-wrapped':''}`;
+    const row=document.createElement('div');row.className=`wf-slots-row${visFilters.lineWrap?' is-wrapped':''}`;
     slots.forEach((slot,sIdx)=>{
-      const macro=slot.macro||'',tagText=(slot.tag||'').trim();
-      const match=!query||[slot.name,tagText,slot.key,macro].some(v=>v.toLowerCase().includes(query));
-      if(query&&match)matchCount++;
-      const el=document.createElement('div');el.className=`wow-slot group${isSelBar&&sIdx===selectedSlot?' selected':''}${!match?' opacity-25 grayscale':''}`;el.draggable=edit;
-      makeAccessibleSelectable(el,[slot.key&&`Tecla ${slot.key}`,slot.name||`Slot ${sIdx+1}`,tagText].filter(Boolean).join(' - '));
-      el.title=[slot.key&&`[${slot.key}]`,slot.name,tagText&&`(${tagText})`,macro&&`\n\n${macro}`].filter(Boolean).join(' ');
-      const slotIcon=(slot.icon||'').trim(),slotSrc=iconUrl(slotIcon);
-      if(slotSrc){const img=Object.assign(document.createElement('img'),{src:slotSrc,alt:slot.name,className:'w-full h-full object-cover pointer-events-none'});img.addEventListener('error',()=>img.remove(),{once:true});el.append(img)}
-      if(slot.key&&visFilters.keys)el.append(Object.assign(document.createElement('span'),{className:slotSrc?'wow-key-overlay absolute top-0.5 right-1 font-mono font-bold text-[12px] text-white wow-key-text tracking-tighter pointer-events-none':'wow-key-overlay absolute inset-0 flex items-center justify-center px-1 font-mono font-bold text-[14px] leading-none text-[#e3be76] wow-key-text text-center break-all pointer-events-none',textContent:slot.key}));
-      if(tagText&&visFilters.tags)el.append(Object.assign(document.createElement('span'),{className:'wow-tag-overlay absolute inset-x-0.5 bottom-0.5 text-[9px] leading-tight text-[#f2d492] font-semibold truncate text-center wow-tag-text pointer-events-none',textContent:tagText}));
-      el.addEventListener('click',e=>{e.stopPropagation();const sameSlot=selectedBar===bIdx&&selectedSlot===sIdx;captureScrollAnchor(el,pointerY(e),'slot',{bIdx,sIdx});selectedBar=bIdx;selectedSlot=sameSlot?-1:sIdx;refreshSelectionUi()});
+      const el=document.createElement('div');el.draggable=edit;el.setAttribute('role','button');el.tabIndex=0;
+      if(fillSlotEl(el,slot,sIdx,query,isSel)&&query)matches++;
+      el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}});
+      el.addEventListener('click',e=>{e.stopPropagation();const same=selectedBar===bIdx&&selectedSlot===sIdx;captureScroll(el,pointerY(e),'slot',{bIdx,sIdx});selectedBar=bIdx;selectedSlot=same?-1:sIdx;editingKey=iconPopoverOpen=false;renderAll()});
       if(edit){
-        el.addEventListener('dragstart',e=>{e.stopPropagation();dragSrc={bIdx,sIdx};e.dataTransfer.effectAllowed='move';el.classList.add('opacity-50')});
-        el.addEventListener('dragend',()=>{el.classList.remove('opacity-50');clearDragIndicators();dragSrc=null});
-        el.addEventListener('dragover',e=>{if(!dragSrc)return;e.preventDefault();e.stopPropagation();clearDragIndicators();el.closest('.wow-bar-frame')?.classList.add('drag-over-bar');autoScrollDuringDrag(row,e.clientX,e.clientY);const r=el.getBoundingClientRect(),isLast=sIdx===slots.length-1;if(e.clientX>r.left+r.width*0.75&&isLast)el.classList.add('drop-after');else if(e.clientX<r.left+r.width*0.25)el.classList.add('drop-before');else el.classList.add('drag-over')});
-        el.addEventListener('dragleave',()=>el.classList.remove('drag-over','drop-before','drop-after'));
-        el.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();clearDragIndicators();if(!dragSrc)return;const r=el.getBoundingClientRect(),dropAfter=sIdx===slots.length-1&&e.clientX>r.left+r.width*0.75;if(dropAfter)moveSlotToBar(dragSrc,bIdx,slots.length);else if(dragSrc.bIdx!==bIdx||dragSrc.sIdx!==sIdx)swapSlots(dragSrc,{bIdx,sIdx});else dragSrc=null});
+        el.addEventListener('dragstart',e=>{e.stopPropagation();dragSrc={bIdx,sIdx};dropPlan=null;if(e.dataTransfer){e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',`${bIdx}:${sIdx}`)}el.classList.add('is-dragging')});
+        el.addEventListener('dragend',()=>{el.classList.remove('is-dragging');clearDrag();dragSrc=dropPlan=null});
+        el.addEventListener('dragover',e=>{if(!dragSrc)return;e.preventDefault();e.stopPropagation();if(e.dataTransfer)e.dataTransfer.dropEffect='move';autoScrollDuringDrag(row,e.clientX,e.clientY);applyDropVisual(row,bIdx,sIdx,getLogicalZone(el,e))});
+        el.addEventListener('drop',e=>{
+          e.preventDefault();e.stopPropagation();const src=dragSrc,plan=dropPlan;clearDrag();dragSrc=dropPlan=null;if(!src)return;
+          if(plan?.type==='swap'){if(src.bIdx!==plan.bIdx||src.sIdx!==plan.sIdx)swapSlots(src,{bIdx:plan.bIdx,sIdx:plan.sIdx})}
+          else if(plan?.type==='move')moveSlotTo(src,plan.bIdx,plan.insertAt);
+          else{const z=getLogicalZone(el,e);if(z==='swap'){if(src.bIdx!==bIdx||src.sIdx!==sIdx)swapSlots(src,{bIdx,sIdx})}else moveSlotTo(src,bIdx,z==='gap-before'?sIdx:sIdx+1)}
+        });
       }
       row.append(el);
     });
-    if(edit&&(slots.length>0||isSelBar)){const addSlotBtn=Object.assign(document.createElement('button'),{type:'button',title:'Crear slot al final',ariaLabel:'Crear slot al final',className:'add-slot-btn',innerHTML:'<i class="fa-solid fa-plus"></i>'});addSlotBtn.addEventListener('click',e=>{e.stopPropagation();createSlotInBar(bIdx,addSlotBtn,pointerY(e))});row.append(addSlotBtn)}
-    wrapper.append(row);group.append(wrapper);frag.append(group);
+    if(edit&&(slots.length||isSel)){
+      const add=Object.assign(document.createElement('button'),{type:'button',title:'Crear slot',ariaLabel:'Crear slot',className:'add-slot-btn',innerHTML:'<i class="fa-solid fa-plus"></i>'});
+      add.addEventListener('click',e=>{e.stopPropagation();createSlot(bIdx,add,pointerY(e))});
+      row.append(add);
+    }
+    frame.append(row);group.append(frame);frag.append(group);
   });
-  syncSearchUi(query,matchCount);container.replaceChildren(frag);
-  if(!visFilters.lineWrap)container.querySelectorAll('.wow-slots-row').forEach((r,i)=>{if(prevScrolls[i])r.scrollLeft=prevScrolls[i]});
-  if(pendingScrollBar!==null){const barIdx=pendingScrollBar;pendingScrollBar=null;requestAnimationFrame(()=>scrollBarIntoView(barIdx))}
-  if(pendingScrollSlot){const{bIdx,sIdx}=pendingScrollSlot;pendingScrollSlot=null;requestAnimationFrame(()=>scrollSlotIntoRowView(bIdx,sIdx))}
+  hide('clearSearchBtn',!query);hide('searchCount',!query);
+  if(query)$('searchCount').textContent=String(matches);
+  container.replaceChildren(frag);
+  if(!visFilters.lineWrap)container.querySelectorAll('.wf-slots-row').forEach((r,i)=>{if(prevScroll[i])r.scrollLeft=prevScroll[i]});
+  if(selectedBar>=0&&selectedSlot>=0)dockInspector(selectedBar);
+  applyScroll();
+  if(pendingScrollBar!==null){const bi=pendingScrollBar;pendingScrollBar=null;requestAnimationFrame(()=>$('barsContainer')?.querySelector(`[data-bar-idx="${bi}"]`)?.scrollIntoView({behavior:'auto',block:'nearest'}))}
+  if(pendingScrollSlot){const{bIdx,sIdx}=pendingScrollSlot;pendingScrollSlot=null;requestAnimationFrame(()=>$('barsContainer')?.querySelector(`[data-bar-idx="${bIdx}"] .wf-slots-row`)?.children?.[sIdx]?.scrollIntoView({behavior:'auto',block:'nearest'}))}
 }
-function setKeyEditMode(active){editingKey=isEditMode()&&active&&Boolean(currentSlot());setHidden('inspKeyBadge',editingKey);setHidden('inspKeyInput',!editingKey);if(editingKey){$('inspKeyInput').value=currentSlot().key||'';$('inspKeyInput').focus();$('inspKeyInput').select()}}
-function setIconPopoverState(open){iconPopoverOpen=isEditMode()&&open&&Boolean(currentSlot());setHidden('iconPopover',!iconPopoverOpen);if(iconPopoverOpen){$('inspIconInput').value=currentSlot().icon||'';$('inspIconInput').focus()}}
-function emptyInspectorMessage(edit,bar,barEmpty){if(bar)return edit?(barEmpty?'Barra sin slots. Pulsa "+" para agregar uno.':'Barra seleccionada sin slot concreto. Pulsa "+" o elige un slot.'):'Barra seleccionada sin slot concreto. Elige un slot o activa el Modo Edición para agregar uno.';if(hasActiveTab())return edit?'Selecciona una barra o usa "Agregar Barra de Accion".':'Selecciona una barra. Activa el Modo Edición para agregar barras de acción.';return 'No hay ningún slot seleccionado. Activa el Modo Edición para crear pestañas y barras.'}
+
 function updateInspector(){
-  const edit=isEditMode(),bar=barsData[selectedBar],slot=currentSlot(),hasSlot=Boolean(bar&&slot),barEmpty=Boolean(bar&&!bar.slots?.length);
-  if(!hasSlot||!edit){editingKey=false;iconPopoverOpen=false}
-  setHidden('inspectorFields',!hasSlot);setHidden('inspectorEmpty',hasSlot);
-  $('deleteSlotBtn').disabled=$('duplicateSlotBtn').disabled=$('inspIconBtn').disabled=$('inspKeyBadge').disabled=!edit||!hasSlot;
-  $('createSlotBtn').disabled=!edit||!bar;$('moveSlotLeftBtn').disabled=!canMoveAbility(-1);$('moveSlotRightBtn').disabled=!canMoveAbility(1);$('slotIoBtn').disabled=!bar;
-  applyInspectorSlotVisibility(edit,hasSlot);
-  if(!hasSlot){$('inspIcon').removeAttribute('src');setHidden('inspIcon',true);$('inspKeyBadge').textContent='—';$('inspBarName').textContent=bar?barHeading(bar,selectedBar):(hasActiveTab()?'Ninguna barra seleccionada':'Primero, creá al menos una pestaña');$('inspectorEmptyMsg').textContent=emptyInspectorMessage(edit,bar,barEmpty);return}
-  const inspSrc=iconUrl(slot.icon);setHidden('inspIcon',!inspSrc);if(inspSrc)$('inspIcon').src=inspSrc;else $('inspIcon').removeAttribute('src');$('inspKeyBadge').textContent=slot.key||'—';
-  if(editingKey)$('inspKeyInput').value=slot.key||'';
-  $('inspTitle').value=slot.name??'';$('inspTitleReadonly').textContent=slot.name||'(Sin nombre)';
-  $('inspTag').value=slot.tag??'';$('inspTagReadonly').textContent=slot.tag||'';
-  $('inspBarName').textContent=barHeading(bar,selectedBar);$('inspIconInput').value=slot.icon||'';$('editMacro').value=slot.macro||'';
+  const bar=barsData[selectedBar],slot=curSlot(),edit=isEdit();
+  if(!bar||!slot)return;
+  const active=document.activeElement;
+  $('createSlotBtn').disabled=!edit;$('moveSlotLeftBtn').disabled=!canMoveAbility(-1);$('moveSlotRightBtn').disabled=!canMoveAbility(1);
+  $('duplicateSlotBtn').disabled=$('deleteSlotBtn').disabled=$('inspIconBtn').disabled=$('inspKeyBadge').disabled=!edit;
+  $('slotIoBtn').disabled=!bar;
+  $('inspBarName').textContent=`${barHeading(bar,selectedBar)} · ${slot.name||`Slot ${selectedSlot+1}`}`;
+  const src=safeUrl(slot.icon);hide('inspIcon',!src);if(src)$('inspIcon').src=src;else $('inspIcon').removeAttribute('src');
+  $('inspKeyBadge').textContent=slot.key||'—';
+  if(editingKey&&active!==$('inspKeyInput'))$('inspKeyInput').value=slot.key||'';
+  if(active!==$('inspTitle'))$('inspTitle').value=slot.name??'';
+  $('inspTitleReadonly').textContent=slot.name||'(Sin nombre)';
+  if(active!==$('inspTag'))$('inspTag').value=slot.tag??'';
+  $('inspTagReadonly').textContent=slot.tag||'';
+  if(active!==$('inspIconInput'))$('inspIconInput').value=slot.icon||'';
+  if(active!==$('editMacro'))$('editMacro').value=slot.macro||'';
 }
-function syncSlotDom(slot,prevKey,prevIcon,prevTag){
-  const el=$('barsContainer')?.querySelector(`[data-bar-idx="${selectedBar}"] .wow-slots-row`)?.children?.[selectedSlot];if(!el)return;
-  const tagText=(slot.tag||'').trim(),keyText=slot.key||'';
-  el.title=[keyText&&`[${keyText}]`,slot.name,tagText&&`(${tagText})`,macro&&`\n\n${macro}`].filter(Boolean).join(' ');
-  const slotIcon=(slot.icon||'').trim(),nextSrc=iconUrl(slotIcon);let img=el.querySelector('img');
-  if(nextSrc){if(!img){img=Object.assign(document.createElement('img'),{alt:slot.name||'',className:'w-full h-full object-cover pointer-events-none'});el.prepend(img)}if(img.src!==nextSrc)img.src=nextSrc}else img?.remove();
-  const showKey=Boolean(keyText&&visFilters.keys);
-  let keyEl=el.querySelector('.wow-key-overlay');
-  if(showKey){if(!keyEl){keyEl=Object.assign(document.createElement('span'),{className:'wow-key-overlay'});el.append(keyEl)}keyEl.className=nextSrc?'wow-key-overlay absolute top-0.5 right-1 font-mono font-bold text-[12px] text-white wow-key-text tracking-tighter pointer-events-none':'wow-key-overlay absolute inset-0 flex items-center justify-center px-1 font-mono font-bold text-[14px] leading-none text-[#e3be76] wow-key-text text-center break-all pointer-events-none';keyEl.textContent=keyText}else keyEl?.remove();
-  const showTag=Boolean(tagText&&visFilters.tags);
-  let tagEl=el.querySelector('.wow-tag-overlay');
-  if(showTag){if(!tagEl){tagEl=Object.assign(document.createElement('span'),{className:'wow-tag-overlay absolute inset-x-0.5 bottom-0.5 text-[9px] leading-tight text-[#f2d492] font-semibold truncate text-center wow-tag-text pointer-events-none'});el.append(tagEl)}tagEl.textContent=tagText}else tagEl?.remove();
-  if($('searchInput').value.trim())renderBars();
+const renderAll=()=>{normalize();syncChrome();renderTabs();renderBars();updateInspector()};
+
+function swapSlots(from,to){
+  if(!isEdit())return;
+  const a=barsData[from.bIdx]?.slots?.[from.sIdx],b=barsData[to.bIdx]?.slots?.[to.sIdx];
+  if(!a||!b||(from.bIdx===to.bIdx&&from.sIdx===to.sIdx))return;
+  swapPayload(a,b);selectedBar=to.bIdx;selectedSlot=to.sIdx;persist();renderAll();toast(`Datos intercambiados (${b.name||b.key||'slot'})`);
 }
-function updateSelectedSlot(notify=false){
-  if(!isEditMode())return;const slot=currentSlot();if(!slot)return;
-  const prevKey=slot.key||'',prevIcon=slot.icon||'',prevTag=slot.tag||'';
-  Object.assign(slot,{key:editingKey?$('inspKeyInput').value:prevKey,name:$('inspTitle').value||'',tag:$('inspTag').value||'',icon:iconPopoverOpen?$('inspIconInput').value:prevIcon,macro:$('editMacro').value});
-  const updSrc=iconUrl(slot.icon);setHidden('inspIcon',!updSrc);if(updSrc)$('inspIcon').src=updSrc;else $('inspIcon').removeAttribute('src');$('inspKeyBadge').textContent=slot.key||'—';
-  syncSlotDom(slot,prevKey,prevIcon,prevTag);persist(notify);
+function moveSlotTo(from,toB,toS){
+  if(!isEdit())return;
+  const src=barsData[from.bIdx],dst=barsData[toB];
+  if(!src?.slots?.[from.sIdx]||!dst)return;
+  dst.slots??=[];const sameBar=from.bIdx===toB,[m]=src.slots.splice(from.sIdx,1);
+  let idx=Math.max(0,Math.min(toS,dst.slots.length));
+  if(sameBar&&from.sIdx<toS)idx=Math.max(0,Math.min(dst.slots.length,toS-1));
+  dst.slots.splice(idx,0,m);selectedBar=toB;selectedSlot=idx;persist();renderAll();toast(`Slot movido con atajo [${m.key||m.name}]`);
 }
-function syncInspectorScroll(){
-  const panel=$('inspectorPanel'),main=$('mainWorkspace');if(!panel||!main)return;
-  panel.style.transform='';if(window.innerWidth<1024)return;
-  const mRect=main.getBoundingClientRect(),pRect=panel.getBoundingClientRect(),topOffset=24,baseTop=mRect.top+window.scrollY;
-  const offset=Math.max(0,Math.min(Math.max(baseTop,window.scrollY+topOffset),Math.max(baseTop,mRect.bottom+window.scrollY-pRect.height))-baseTop);
-  panel.style.transform=offset>0?`translateY(${Math.round(offset)}px)`:'';
+
+function openBarModal(idx){if(!isEdit()||!barsData[idx])return;editBarIdx=idx;const b=barsData[idx];$('barModalTitleText').textContent='Editar Barra';$('barTitleInput').value=b.title||'';$('barBadgeInput').value=b.badge||'';$('barSubtitleInput').value=b.subtitle||'';toggleModal('barModal',true)}
+function dupBar(idx){if(!isEdit()||!barsData[idx])return;selectedBar=cloneArr(barsData,idx);selectedSlot=-1;persist();renderAll();toast('Barra duplicada')}
+function moveBar(idx,d,btn=null){
+  if(!isEdit()||!moveArr(barsData,idx,d))return;
+  const barEl=$('barsContainer')?.querySelector(`[data-bar-idx="${idx}"] .wf-bar-frame`);
+  if(barEl)captureScroll(barEl,null,'bar',{bIdx:idx+d});else if(btn)captureScroll(btn,null,'btn',{btnId:btn.id||null});
+  selectedBar=idx+d;persist();renderAll();toast(d<0?'Barra subida':'Barra bajada');
 }
-const scheduleInspectorScroll=()=>{if(!scrollRaf)scrollRaf=requestAnimationFrame(()=>{scrollRaf=0;syncInspectorScroll()})};
-function downloadJsonFile(){const content=$('exportTextarea').value.trim()||scopeSpec(ioScope).get(),url=URL.createObjectURL(new Blob([content],{type:'application/json'})),fileName=scopeSpec(ioScope).file();Object.assign(document.createElement('a'),{href:url,download:fileName}).click();URL.revokeObjectURL(url);showToast(`Archivo ${fileName} descargado`)}
-function importFromTextarea(){if(!isEditMode())return showToast('Activa el Modo Edición para importar');try{const msg=applyScopedJson(JSON.parse($('exportTextarea').value),ioScope);toggleModal('exportModal',false);showToast(msg)}catch(err){showToast(`Error: ${err?.message||'JSON inválido'}`)}}
-function handleJsonFileUpload(e){if(!isEditMode()){e.target.value='';return showToast('Activa el Modo Edición para importar')}const file=e.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=ev=>{$('exportTextarea').value=ev.target.result;importFromTextarea();e.target.value=''};reader.onerror=()=>showToast('Error al leer el archivo .JSON');reader.readAsText(file)}
-$('tabsContainer').addEventListener('click',e=>{const btn=e.target.closest('.tab-btn');if(!btn)return;const idx=[...$('tabsContainer').children].indexOf(btn);if(idx!==-1&&tabsData[idx]){activeTab=idx;barsData=tabsData[idx].bars||[];selectedBar=selectedSlot=-1;if(isEditMode())persist();renderAll()}});
-$('addTabBtn').addEventListener('click',createTabDirect);$('moveTabLeftBtn').addEventListener('click',()=>moveCurrentTab(-1));$('moveTabRightBtn').addEventListener('click',()=>moveCurrentTab(1));
-$('duplicateTabBtn').addEventListener('click',duplicateCurrentTab);$('editTabBtn').addEventListener('click',()=>openTabModal(activeTab));$('deleteTabBtn').addEventListener('click',deleteCurrentTab);
-$('tabIoBtn').addEventListener('click',()=>openIoModal('tab'));$('slotIoBtn').addEventListener('click',()=>openIoModal('slot'));
-[['closeTabModalBtn','tabModal'],['cancelTabModalBtn','tabModal'],['closeBarModalBtn','barModal'],['cancelBarModalBtn','barModal'],['closeExportBtn','exportModal']].forEach(([b,m])=>$(b).addEventListener('click',()=>toggleModal(m,false)));
-MODALS.forEach(m=>{$(m).addEventListener('click',e=>{if(e.target===$(m))toggleModal(m,false)})});
-$('saveTabModalBtn').addEventListener('click',saveTabFromModal);$('tabNameInput').addEventListener('keydown',e=>{if(e.key==='Enter')saveTabFromModal()});$('saveBarModalBtn').addEventListener('click',saveBarFromModal);
-$('deleteSlotBtn').addEventListener('click',deleteCurrentSlot);$('createSlotBtn').addEventListener('click',e=>{if(selectedBar>=0)createSlotInBar(selectedBar,$('createSlotBtn'),pointerY(e),selectedSlot>=0?selectedSlot+1:null)});
-$('duplicateSlotBtn').addEventListener('click',duplicateCurrentSlot);$('moveSlotLeftBtn').addEventListener('click',()=>moveAbilityAcrossBars(-1,$('moveSlotLeftBtn')));$('moveSlotRightBtn').addEventListener('click',()=>moveAbilityAcrossBars(1,$('moveSlotRightBtn')));
+function delBar(idx){if(!isEdit()||!barsData[idx])return;barsData.splice(idx,1);selectedBar=barsData.length?Math.min(idx,barsData.length-1):-1;selectedSlot=-1;persist();renderAll();toast('Barra borrada')}
+function createBar(at=barsData.length){if(!isEdit()||!hasTab())return;barsData.splice(at,0,{title:'',badge:'',subtitle:'',slots:[]});selectedBar=at;selectedSlot=-1;pendingScrollBar=at;persist();renderAll();toast('Barra creada')}
+function createSlot(bIdx,el=null,clientY=null){if(!isEdit()||!barsData[bIdx])return;captureScroll(el,clientY,'el');const s=barsData[bIdx].slots??=[],idx=selectedBar===bIdx&&selectedSlot>=0?selectedSlot+1:s.length;s.splice(idx,0,{key:KEY_SEQ[idx]??String(idx+1),name:'',tag:'',icon:'',macro:''});selectedBar=bIdx;selectedSlot=idx;pendingScrollSlot={bIdx,sIdx:idx};persist();renderAll();toast('Slot creado')}
+function dupSlot(){if(!isEdit()||!curSlot())return;captureScroll(null,null,'slot',{bIdx:selectedBar,sIdx:selectedSlot});const s=barsData[selectedBar].slots;selectedSlot=cloneArr(s,selectedSlot);pendingScrollSlot={bIdx:selectedBar,sIdx:selectedSlot};persist();renderAll();toast('Slot duplicado')}
+function delSlot(){if(!isEdit()||!curSlot())return;const s=barsData[selectedBar].slots,prev=Math.min(selectedSlot,Math.max(0,s.length-2));captureScroll(null,null,'slot',{bIdx:selectedBar,sIdx:prev});s.splice(selectedSlot,1);selectedSlot=s.length?Math.min(selectedSlot,s.length-1):-1;persist();renderAll();toast('Slot eliminado')}
+
+function updateSlot(notify=false){
+  if(!isEdit())return;const s=curSlot();if(!s)return;
+  Object.assign(s,{key:editingKey?$('inspKeyInput').value:(s.key||''),name:$('inspTitle').value||'',tag:$('inspTag').value||'',icon:iconPopoverOpen?$('inspIconInput').value:(s.icon||''),macro:$('editMacro').value});
+  persist(notify);syncSlotEl(selectedBar,selectedSlot);updateInspector();
+}
+
+const IO={
+  global:{title:'Importar / Exportar Global',desc:f=>`Descarga ${f} o pega un JSON global.`,file:()=>'wow-action-bars.json',get:()=>compactJson(tabsData),apply:p=>{applyProfile(p);return'Configuración global importada'}},
+  tab:{title:'Importar / Exportar Pestaña',desc:f=>`Descarga ${f} o pega un JSON de pestaña.`,file:()=>`pestana-${slug(tabsData[activeTab]?.name||'tab')}.json`,get:()=>hasTab()?tabJson(tabsData[activeTab]):'',apply:p=>{const t=sanitizeTab(Array.isArray(p?.tabs)?p.tabs[0]:p,activeTab);if(hasTab())tabsData[activeTab]=t;else{tabsData.push(t);activeTab=tabsData.length-1}barsData=t.bars;selectedBar=selectedSlot=-1;persist();renderAll();return'Pestaña importada'}},
+  bar:{title:'Importar / Exportar Barra',desc:f=>`Descarga ${f} o pega un JSON de barra.`,file:()=>`barra-${slug(barHeading(barsData[selectedBar],selectedBar))}.json`,get:()=>hasBar()?barJson(barsData[selectedBar]):'',apply:p=>{if(!hasTab())throw new Error('Selecciona una pestaña.');const b=sanitizeBar(Array.isArray(p?.bars)?p.bars[0]:p,selectedBar);if(hasBar())barsData[selectedBar]=b;else{barsData.push(b);selectedBar=barsData.length-1}selectedSlot=-1;persist();renderAll();return'Barra importada'}},
+  slot:{title:'Importar / Exportar Slot',desc:f=>`Descarga ${f} o pega un JSON de slot.`,file:()=>`slot-${slug(curSlot()?.name||curSlot()?.key||'slot')}.json`,get:()=>curSlot()?slotLine(curSlot()):'',apply:p=>{const b=barsData[selectedBar];if(!b)throw new Error('Selecciona una barra.');b.slots??=[];const s=sanitizeSlot(Array.isArray(p?.slots)?p.slots[0]:p,selectedSlot);if(selectedSlot>=0)b.slots[selectedSlot]=s;else{b.slots.push(s);selectedSlot=b.slots.length-1}persist();renderAll();return'Slot importado'}}
+};
+
+function openIo(scope){if(!isEdit())return toast('Activa Edición para importar/exportar');ioScope=scope;const spec=IO[scope]||IO.global,f=spec.file();$('exportModalTitle').textContent=spec.title;$('exportModalDesc').textContent=spec.desc(f);$('downloadJsonLabel').textContent=`Descargar ${f}`;$('exportTextarea').value=spec.get();syncChrome();toggleModal('exportModal',true)}
+function applyProfile(raw){tabsData=sanitizeData(raw);activeTab=tabsData.length?0:-1;barsData=activeTab>=0?tabsData[0].bars:[];selectedBar=selectedSlot=-1;if(isEdit())persist();renderAll()}
+async function fetchJson(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
+
+async function initData(){
+  try{const s=localStorage.getItem(STORAGE_KEY);if(s){applyProfile(JSON.parse(s));toast('Configuración restaurada');return}}catch{}
+  if(location.protocol!=='file:'){try{applyProfile(await fetchJson(`${JSON_FILE}?t=${Date.now()}`));toast('JSON local cargado');return}catch{}}
+  try{applyProfile(await fetchJson(`${REMOTE_JSON_URL}?t=${Date.now()}`));toast('JSON remoto cargado');return}catch{}
+  renderAll();
+}
+
+function renderFilters(){
+  const box=$('visFilters'),frag=document.createDocumentFragment();
+  VIS_DEFS.forEach(([k,lbl])=>{
+    const l=document.createElement('label');l.className='wf-check';
+    const inp=Object.assign(document.createElement('input'),{type:'checkbox',checked:Boolean(visFilters[k])});
+    inp.addEventListener('change',()=>{captureScroll(null,window.innerHeight*0.35,'pointer');visFilters[k]=inp.checked;try{localStorage.setItem(FILTER_KEY,JSON.stringify(visFilters))}catch{};renderAll()});
+    l.append(inp,Object.assign(document.createElement('span'),{className:'wf-check-box'}),Object.assign(document.createElement('span'),{textContent:lbl}));
+    frag.append(l);
+  });
+  box.replaceChildren(frag);
+}
+
+$('tabsContainer').addEventListener('click',e=>{const btn=e.target.closest('.tab-btn');if(!btn)return;const i=[...$('tabsContainer').children].indexOf(btn);if(i>=0){activeTab=i;barsData=tabsData[i].bars||[];selectedBar=selectedSlot=-1;if(isEdit())persist();renderAll()}});
+$('addTabBtn').addEventListener('click',()=>{if(!isEdit())return;const n=tabsData.length+1,name=`Pestaña ${n}`,i=activeTab>=0?activeTab+1:0;tabsData.splice(i,0,{name,longName:name.toUpperCase(),icon:'',bars:[]});activeTab=i;barsData=tabsData[i].bars;selectedBar=selectedSlot=-1;persist();renderAll();toast('Pestaña creada')});
+$('moveTabLeftBtn').addEventListener('click',()=>{if(isEdit()&&moveArr(tabsData,activeTab,-1)){activeTab--;persist();renderAll()}});
+$('moveTabRightBtn').addEventListener('click',()=>{if(isEdit()&&moveArr(tabsData,activeTab,1)){activeTab++;persist();renderAll()}});
+$('duplicateTabBtn').addEventListener('click',()=>{if(!isEdit()||!hasTab())return;activeTab=cloneArr(tabsData,activeTab);barsData=tabsData[activeTab].bars;selectedBar=selectedSlot=-1;persist();renderAll();toast('Pestaña duplicada')});
+$('editTabBtn').addEventListener('click',()=>{if(!isEdit()||!hasTab())return;editTabIdx=activeTab;const t=tabsData[activeTab];$('tabModalTitleText').textContent='Editar Pestaña';$('tabNameInput').value=t.name||'';$('tabLongNameInput').value=t.longName||'';$('tabIconInput').value=t.icon||'';toggleModal('tabModal',true)});
+$('saveTabModalBtn').addEventListener('click',()=>{if(!isEdit()||editTabIdx===null)return;const name=$('tabNameInput').value.trim()||tabsData[editTabIdx].name;Object.assign(tabsData[editTabIdx],{name,longName:$('tabLongNameInput').value.trim()||name.toUpperCase(),icon:$('tabIconInput').value.trim()});editTabIdx=null;toggleModal('tabModal',false);persist();renderAll();toast('Pestaña guardada')});
+$('deleteTabBtn').addEventListener('click',()=>{if(!isEdit()||!hasTab())return;tabsData.splice(activeTab,1);selectedBar=selectedSlot=-1;persist();renderAll();toast('Pestaña borrada')});
+$('saveBarModalBtn').addEventListener('click',()=>{if(!isEdit()||editBarIdx===null)return;Object.assign(barsData[editBarIdx],{title:$('barTitleInput').value.trim(),badge:$('barBadgeInput').value.trim(),subtitle:$('barSubtitleInput').value.trim()});editBarIdx=null;toggleModal('barModal',false);persist();renderAll();toast('Barra guardada')});
+$('createSlotBtn').addEventListener('click',e=>createSlot(selectedBar,$('createSlotBtn'),pointerY(e)));
+$('duplicateSlotBtn').addEventListener('click',dupSlot);$('deleteSlotBtn').addEventListener('click',delSlot);
+$('moveSlotLeftBtn').addEventListener('click',()=>moveAbility(-1,$('moveSlotLeftBtn')));
+$('moveSlotRightBtn').addEventListener('click',()=>moveAbility(1,$('moveSlotRightBtn')));
 $('moveSlotWithKeyCheck').addEventListener('change',e=>{moveWithKey=e.target.checked});
-$('searchInput').addEventListener('input',()=>{renderBars();placeInspectorMobile()});$('clearSearchBtn').addEventListener('click',()=>{$('searchInput').value='';renderBars();placeInspectorMobile();$('searchInput').focus()});
-$('openExportBtn').addEventListener('click',()=>openIoModal('global'));$('uploadJsonBtn').addEventListener('click',()=>$('jsonFileInput').click());$('jsonFileInput').addEventListener('change',handleJsonFileUpload);
-$('applyJsonBtn').addEventListener('click',importFromTextarea);$('copyExportBtn').addEventListener('click',()=>copyText($('exportTextarea').value,'Configuración JSON copiada'));$('downloadJsonBtn').addEventListener('click',downloadJsonFile);$('copyMacroBtn').addEventListener('click',()=>copyText($('editMacro').value,'Macro / Nota copiada'));
-$('inspIconBtn').addEventListener('click',e=>{e.stopPropagation();if(isEditMode()&&currentSlot())setIconPopoverState(!iconPopoverOpen)});
-$('inspIconInput').addEventListener('input',()=>updateSelectedSlot());
-$('inspIconInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();updateSelectedSlot(true);setIconPopoverState(false)}if(e.key==='Escape'){e.stopPropagation();setIconPopoverState(false)}});
-$('inspKeyBadge').addEventListener('click',e=>{e.stopPropagation();if(isEditMode()&&currentSlot())setKeyEditMode(true)});
-$('inspKeyInput').addEventListener('input',()=>updateSelectedSlot());
-$('inspKeyInput').addEventListener('blur',()=>{if(skipKeyBlurSave){skipKeyBlurSave=false;return}updateSelectedSlot(true);setKeyEditMode(false)});
-$('inspKeyInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();skipKeyBlurSave=true;updateSelectedSlot(true);setKeyEditMode(false)}if(e.key==='Escape'){e.stopPropagation();skipKeyBlurSave=true;setKeyEditMode(false)}});
-['inspTitle','inspTag','editMacro'].forEach(id=>$(id).addEventListener('input',()=>updateSelectedSlot()));
+$('openExportBtn').addEventListener('click',()=>openIo('global'));$('tabIoBtn').addEventListener('click',()=>openIo('tab'));$('slotIoBtn').addEventListener('click',()=>openIo('slot'));
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>toggleModal(b.dataset.close,false)));
+MODALS.forEach(m=>$(m).addEventListener('click',e=>{if(e.target===$(m))toggleModal(m,false)}));
+$('uploadJsonBtn').addEventListener('click',()=>$('jsonFileInput').click());
+$('jsonFileInput').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=ev=>{$('exportTextarea').value=ev.target.result;$('applyJsonBtn').click();e.target.value=''};r.readAsText(f)});
+$('applyJsonBtn').addEventListener('click',()=>{if(!isEdit())return;try{const msg=(IO[ioScope]||IO.global).apply(JSON.parse($('exportTextarea').value));toggleModal('exportModal',false);toast(msg)}catch(err){toast(`Error: ${err.message||'JSON inválido'}`)}});
+$('copyExportBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('exportTextarea').value);toast('JSON copiado')}catch{toast('No se pudo copiar')}});
+$('downloadJsonBtn').addEventListener('click',()=>{const spec=IO[ioScope]||IO.global,txt=$('exportTextarea').value.trim()||spec.get(),url=URL.createObjectURL(new Blob([txt],{type:'application/json'}));Object.assign(document.createElement('a'),{href:url,download:spec.file()}).click();URL.revokeObjectURL(url);toast('Archivo descargado')});
+$('copyMacroBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('editMacro').value);toast('Macro copiada')}catch{toast('No se pudo copiar')}});
+$('searchInput').addEventListener('input',()=>renderBars());
+$('clearSearchBtn').addEventListener('click',()=>{$('searchInput').value='';renderBars();$('searchInput').focus()});
+$('inspIconBtn').addEventListener('click',e=>{e.stopPropagation();if(!isEdit()||!curSlot())return;iconPopoverOpen=!iconPopoverOpen;syncChrome();if(iconPopoverOpen)$('inspIconInput').focus()});
+$('inspKeyBadge').addEventListener('click',e=>{e.stopPropagation();if(!isEdit()||!curSlot())return;editingKey=true;syncChrome();$('inspKeyInput').value=curSlot().key||'';$('inspKeyInput').focus();$('inspKeyInput').select()});
+$('inspKeyInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();skipKeyBlur=true;updateSlot(true);editingKey=false;syncChrome()}if(e.key==='Escape'){skipKeyBlur=true;editingKey=false;syncChrome()}});
+$('inspKeyInput').addEventListener('blur',()=>{if(skipKeyBlur){skipKeyBlur=false;return}updateSlot(true);editingKey=false;syncChrome()});
+$('inspIconInput').addEventListener('keydown',e=>{if(e.key==='Enter'){updateSlot(true);iconPopoverOpen=false;syncChrome()}if(e.key==='Escape'){iconPopoverOpen=false;syncChrome()}});
+['inspTitle','inspTag','editMacro','inspIconInput','inspKeyInput'].forEach(id=>$(id).addEventListener('input',()=>updateSlot()));
 document.addEventListener('click',e=>{
-  if(iconPopoverOpen&&!$('iconPopover').contains(e.target)&&!$('inspIconBtn').contains(e.target)){updateSelectedSlot(true);setIconPopoverState(false)}
-  if(editingKey&&!$('inspKeyInput').contains(e.target)&&!$('inspKeyBadge').contains(e.target)){updateSelectedSlot(true);setKeyEditMode(false)}
+  if(iconPopoverOpen&&!$('iconPopover').contains(e.target)&&!$('inspIconBtn').contains(e.target)){updateSlot(true);iconPopoverOpen=false;syncChrome()}
+  if(editingKey&&!$('inspKeyInput').contains(e.target)&&!$('inspKeyBadge').contains(e.target)){updateSlot(true);editingKey=false;syncChrome()}
   const inModal=MODALS.some(m=>!$(m).classList.contains('hidden')&&$(m).contains(e.target));
-  const inBarOrInsp=e.target.closest('.wow-bar-frame,.bar-edit-toolbar,#inspectorPanel,#bottomAddBarWrap,#visFilters');
-  if(!inModal&&!inBarOrInsp){captureScrollAnchor(null,pointerY(e),'pointer');clearBarSelection()}
+  const inUi=e.target.closest('.wf-bar-frame,.bar-edit-toolbar,#inspectorPanel,#bottomAddBarWrap,#visFilters,header');
+  if(!inModal&&!inUi){captureScroll(null,pointerY(e),'pointer');clearSelection()}
 });
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){if(MODALS.some(m=>!$(m).classList.contains('hidden')))return closeAllModals();clearBarSelection()}
-  if(isEditMode()&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)&&e.key==='Delete'&&currentSlot()){e.preventDefault();deleteCurrentSlot()}
+  if(e.key==='Escape'){if(MODALS.some(m=>!$(m).classList.contains('hidden')))return closeModals();clearSelection()}
+  if(isEdit()&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)&&e.key==='Delete'&&curSlot()){e.preventDefault();delSlot()}
 });
-window.addEventListener('scroll',scheduleInspectorScroll,{passive:true});
-window.addEventListener('resize',()=>{placeInspectorMobile();scheduleInspectorScroll();applyEditModeChrome()},{passive:true});
-window.addEventListener('DOMContentLoaded',()=>{renderVisFilters();initData()});
-</script>
-</body>
-</html>
+window.addEventListener('DOMContentLoaded',()=>{renderFilters();initData()});
+</script></body></html>
