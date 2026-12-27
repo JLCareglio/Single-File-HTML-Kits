@@ -27,6 +27,8 @@ body{background:radial-gradient(ellipse 90% 45% at 50% 0%,rgba(27,125,184,.22),t
 .wf-overlay-txt{text-shadow:-1.5px -1.5px 0 #070b0c,1.5px -1.5px 0 #070b0c,-1.5px 1.5px 0 #070b0c,1.5px 1.5px 0 #070b0c,0 2px 3px rgba(0,0,0,.95)}
 textarea.auto-grow{field-sizing:content;resize:vertical;max-height:320px}
 .tab-btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:5px 12px 5px 5px;min-height:40px;border-radius:var(--r-md);border:var(--bw) solid #3c5355;background:#10191c;color:#d6e2dc;font-size:12px;font-weight:700;cursor:pointer;touch-action:manipulation;flex-shrink:0}
+.tab-btn.icon-only{box-sizing:border-box;width:44px;height:44px;min-height:0;padding:0;justify-content:center;gap:0}
+.tab-btn.icon-only .tab-icon{width:36px;height:36px;margin:0}
 .tab-btn:hover{color:#fff;border-color:#9c6f3b;background:#152226}
 .tab-btn.active{background:linear-gradient(180deg,#153242,#0f1c20);border-color:#d9b678;color:#f2d492;box-shadow:0 0 12px rgba(27,125,184,.28)}
 .tab-icon{position:relative;width:40px;height:40px;margin:-7px 0 -7px -5px;border-radius:var(--r-sm);border:var(--bw) solid #6e5332;background:#080e10;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 8px rgba(0,0,0,.85)}
@@ -168,6 +170,7 @@ textarea.auto-grow{field-sizing:content;resize:vertical;max-height:320px}
 <div><label for="tabNameInput" class="wf-label">Nombre corto</label><input type="text" id="tabNameInput" class="wf-input w-full text-white"></div>
 <div><label for="tabLongNameInput" class="wf-label">Nombre largo / Descripción</label><textarea id="tabLongNameInput" rows="2" class="wf-input auto-grow w-full text-[#e3be76]"></textarea></div>
 <div><label for="tabIconInput" class="wf-label">Icono (nombre o URL)</label><input type="text" id="tabIconInput" class="wf-input w-full font-mono text-[#cad6d2]"></div>
+<label class="wf-check w-fit"><input type="checkbox" id="tabShowNameInput" checked><span class="wf-check-box" aria-hidden="true"></span><span>Mostrar nombre en la pestaña</span></label>
 <div class="wf-modal-actions border-t border-[#293a3c] pt-3"><button data-close="tabModal" type="button" class="wf-btn wf-neutral">Cancelar</button><button id="saveTabModalBtn" type="button" class="wf-btn wf-edit">Guardar</button></div>
 </div>
 </div>
@@ -279,11 +282,11 @@ function sanitizeNode(item,req,def,lbl){
 }
 const sanitizeSlot=(s,i=0)=>sanitizeNode(s,['key','name'],{key:'',name:'',tag:'',icon:'',macro:''},`Slot #${i+1}`);
 const sanitizeBar=(b,i=0)=>{if(!Array.isArray(b?.slots))throw new Error(`Barra #${i+1} sin "slots".`);return{...sanitizeNode(b,[],{title:'',badge:'',subtitle:''},`Barra #${i+1}`),slots:b.slots.map(sanitizeSlot)}};
-const sanitizeTab=(t,i=0)=>{if(!Array.isArray(t?.bars))throw new Error(`Pestaña #${i+1} sin "bars".`);const name=String(t.name||t.longName||`Pestaña ${i+1}`);return{...sanitizeNode(t,[],{name,longName:'',icon:''},`Pestaña #${i+1}`),name,bars:t.bars.map(sanitizeBar)}};
+const sanitizeTab=(t,i=0)=>{if(!Array.isArray(t?.bars))throw new Error(`Pestaña #${i+1} sin "bars".`);const name=String(t.name||t.longName||`Pestaña ${i+1}`);return{...sanitizeNode(t,[],{name,longName:'',icon:''},`Pestaña #${i+1}`),name,showName:t.showName!==false,bars:t.bars.map(sanitizeBar)}};
 const sanitizeData=d=>{if(!d||typeof d!=='object'||!Array.isArray(d.tabs))throw new Error('JSON inválido: falta "tabs".');return d.tabs.map(sanitizeTab)};
 const slotLine=s=>JSON.stringify({key:s.key,name:s.name,tag:s.tag,icon:s.icon,macro:s.macro});
 const barJson=b=>`{"title":${JSON.stringify(b.title)},"badge":${JSON.stringify(b.badge)},"subtitle":${JSON.stringify(b.subtitle)},"slots":[${(b.slots||[]).map(slotLine).join(',\n  ')}]}`;
-const tabJson=t=>`{"name":${JSON.stringify(t.name)},"longName":${JSON.stringify(t.longName)},"icon":${JSON.stringify(t.icon)},"bars":[${(t.bars||[]).map(barJson).join(',\n ')}]}`;
+const tabJson=t=>`{"name":${JSON.stringify(t.name)},"longName":${JSON.stringify(t.longName)},"icon":${JSON.stringify(t.icon)},"showName":${t.showName!==false},"bars":[${(t.bars||[]).map(barJson).join(',\n ')}]}`;
 const compactJson=tabs=>`{"tabs":[${tabs.map(tabJson).join(',')}]}`;
 
 function persist(notify=false){
@@ -339,13 +342,14 @@ function renderTabs(){
   if(!tabsData.length)return nav.replaceChildren();
   const frag=document.createDocumentFragment();
   tabsData.forEach((tab,idx)=>{
-    const label=tab.name||tab.longName||`Pestaña ${idx+1}`;
-    const btn=Object.assign(document.createElement('button'),{type:'button',className:`tab-btn${idx===activeTab?' active':''}`});
+    const label=tab.name||tab.longName||`Pestaña ${idx+1}`,showName=tab.showName!==false;
+    const btn=Object.assign(document.createElement('button'),{type:'button',className:`tab-btn${idx===activeTab?' active':''}${showName?'':' icon-only'}`,ariaLabel:label,title:label});
     const icon=Object.assign(document.createElement('span'),{className:'tab-icon font-mono text-[10px] font-bold text-[#e3be76]'});
     const src=safeUrl(tab.icon);
-    if(src){const img=Object.assign(document.createElement('img'),{src,alt:label});img.addEventListener('error',()=>img.replaceWith(label.slice(0,4)),{once:true});icon.append(img)}
-    else icon.textContent=label.slice(0,4);
-    btn.append(icon,Object.assign(document.createElement('span'),{textContent:label}));
+    if(src){const img=Object.assign(document.createElement('img'),{src,alt:''});img.addEventListener('error',()=>{icon.replaceChildren();if(showName)icon.textContent=label.slice(0,4);else icon.innerHTML='<i class="fa-solid fa-layer-group" aria-hidden="true"></i>'},{once:true});icon.append(img)}
+    else if(showName)icon.textContent=label.slice(0,4);
+    else icon.innerHTML='<i class="fa-solid fa-layer-group" aria-hidden="true"></i>';
+    btn.append(icon);if(showName)btn.append(Object.assign(document.createElement('span'),{textContent:label}));
     frag.append(btn);
   });
   nav.replaceChildren(frag);
@@ -579,12 +583,12 @@ function renderFilters(){
 }
 
 $('tabsContainer').addEventListener('click',e=>{const btn=e.target.closest('.tab-btn');if(!btn)return;const i=[...$('tabsContainer').children].indexOf(btn);if(i>=0){activeTab=i;barsData=tabsData[i].bars||[];selectedBar=selectedSlot=-1;if(isEdit())persist();renderAll()}});
-$('addTabBtn').addEventListener('click',()=>{if(!isEdit())return;const n=tabsData.length+1,name=`Pestaña ${n}`,i=activeTab>=0?activeTab+1:0;tabsData.splice(i,0,{name,longName:name.toUpperCase(),icon:'',bars:[]});activeTab=i;barsData=tabsData[i].bars;selectedBar=selectedSlot=-1;persist();renderAll();toast('Pestaña creada')});
+$('addTabBtn').addEventListener('click',()=>{if(!isEdit())return;const n=tabsData.length+1,name=`Pestaña ${n}`,i=activeTab>=0?activeTab+1:0;tabsData.splice(i,0,{name,longName:name.toUpperCase(),icon:'',showName:true,bars:[]});activeTab=i;barsData=tabsData[i].bars;selectedBar=selectedSlot=-1;persist();renderAll();toast('Pestaña creada')});
 $('moveTabLeftBtn').addEventListener('click',()=>{if(isEdit()&&moveArr(tabsData,activeTab,-1)){activeTab--;persist();renderAll()}});
 $('moveTabRightBtn').addEventListener('click',()=>{if(isEdit()&&moveArr(tabsData,activeTab,1)){activeTab++;persist();renderAll()}});
 $('duplicateTabBtn').addEventListener('click',()=>{if(!isEdit()||!hasTab())return;activeTab=cloneArr(tabsData,activeTab);barsData=tabsData[activeTab].bars;selectedBar=selectedSlot=-1;persist();renderAll();toast('Pestaña duplicada')});
-$('editTabBtn').addEventListener('click',()=>{if(!isEdit()||!hasTab())return;editTabIdx=activeTab;const t=tabsData[activeTab];$('tabModalTitleText').textContent='Editar Pestaña';$('tabNameInput').value=t.name||'';$('tabLongNameInput').value=t.longName||'';$('tabIconInput').value=t.icon||'';toggleModal('tabModal',true)});
-$('saveTabModalBtn').addEventListener('click',()=>{if(!isEdit()||editTabIdx===null)return;const name=$('tabNameInput').value.trim()||tabsData[editTabIdx].name;Object.assign(tabsData[editTabIdx],{name,longName:$('tabLongNameInput').value.trim()||name.toUpperCase(),icon:$('tabIconInput').value.trim()});editTabIdx=null;toggleModal('tabModal',false);persist();renderAll();toast('Pestaña guardada')});
+$('editTabBtn').addEventListener('click',()=>{if(!isEdit()||!hasTab())return;editTabIdx=activeTab;const t=tabsData[activeTab];$('tabModalTitleText').textContent='Editar Pestaña';$('tabNameInput').value=t.name||'';$('tabLongNameInput').value=t.longName||'';$('tabIconInput').value=t.icon||'';$('tabShowNameInput').checked=t.showName!==false;toggleModal('tabModal',true)});
+$('saveTabModalBtn').addEventListener('click',()=>{if(!isEdit()||editTabIdx===null)return;const name=$('tabNameInput').value.trim()||tabsData[editTabIdx].name;Object.assign(tabsData[editTabIdx],{name,longName:$('tabLongNameInput').value.trim()||name.toUpperCase(),icon:$('tabIconInput').value.trim(),showName:$('tabShowNameInput').checked});editTabIdx=null;toggleModal('tabModal',false);persist();renderAll();toast('Pestaña guardada')});
 $('deleteTabBtn').addEventListener('click',()=>{if(!isEdit()||!hasTab())return;tabsData.splice(activeTab,1);selectedBar=selectedSlot=-1;persist();renderAll();toast('Pestaña borrada')});
 $('saveBarModalBtn').addEventListener('click',()=>{if(!isEdit()||editBarIdx===null)return;Object.assign(barsData[editBarIdx],{title:$('barTitleInput').value.trim(),badge:$('barBadgeInput').value.trim(),subtitle:$('barSubtitleInput').value.trim()});editBarIdx=null;toggleModal('barModal',false);persist();renderAll();toast('Barra guardada')});
 $('createSlotBtn').addEventListener('click',e=>createSlot(selectedBar,$('createSlotBtn'),pointerY(e)));
