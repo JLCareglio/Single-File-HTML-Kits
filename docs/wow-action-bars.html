@@ -516,11 +516,12 @@ function updateInspector(){
 }
 const renderAll=()=>{normalize();syncChrome();renderTabs();renderBars();updateInspector()};
 
+const finishDrag=(msg)=>{persist();renderAll();toast(msg)}
 function swapSlots(from,to){
   if(!isEdit())return;
   const a=barsData[from.bIdx]?.slots?.[from.sIdx],b=barsData[to.bIdx]?.slots?.[to.sIdx];
   if(!a||!b||(from.bIdx===to.bIdx&&from.sIdx===to.sIdx))return;
-  swapPayload(a,b);selectedBar=to.bIdx;selectedSlot=to.sIdx;persist();renderAll();toast(`Datos intercambiados (${b.name||b.key||'slot'})`);
+  swapPayload(a,b);finishDrag(`Datos intercambiados (${b.name||b.key||'slot'})`);
 }
 function moveSlotTo(from,toB,toS){
   if(!isEdit())return;
@@ -529,9 +530,8 @@ function moveSlotTo(from,toB,toS){
   dst.slots??=[];const sameBar=from.bIdx===toB,[m]=src.slots.splice(from.sIdx,1);
   let idx=Math.max(0,Math.min(toS,dst.slots.length));
   if(sameBar&&from.sIdx<toS)idx=Math.max(0,Math.min(dst.slots.length,toS-1));
-  dst.slots.splice(idx,0,m);selectedBar=toB;selectedSlot=idx;persist();renderAll();toast(`Slot movido con atajo [${m.key||m.name}]`);
+  dst.slots.splice(idx,0,m);finishDrag(`Slot movido con atajo [${m.key||m.name}]`);
 }
-
 function openBarModal(idx){if(!isEdit()||!barsData[idx])return;editBarIdx=idx;const b=barsData[idx];$('barModalTitleText').textContent='Editar Barra';$('barTitleInput').value=b.title||'';$('barBadgeInput').value=b.badge||'';$('barSubtitleInput').value=b.subtitle||'';toggleModal('barModal',true)}
 function dupBar(idx){if(!isEdit()||!barsData[idx])return;selectedBar=cloneArr(barsData,idx);selectedSlot=-1;persist();renderAll();toast('Barra duplicada')}
 function moveBar(idx,d,btn=null){
